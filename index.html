@@ -1035,7 +1035,7 @@ function svgIcon(kind){
   var px={tetris:"icon-penetris",gun:"icon-chuter",paint:"icon-pint",
           snake:"icon-piton",blob:"icon-clicker",bean:"icon-faloguys",
           player:"icon-player"}; /* Medio Player: ícone aprovado pelo Rodrigo */
-  if(px[kind])return '<img class="px" data-asset-src="assets/'+px[kind]+'.png" alt="" draggable="false">';
+  if(px[kind])return '<img class="px" data-asset-src="'+ASSET_MAP['assets/'+px[kind]+'.png']+'" alt="" draggable="false">';
   var m={
    trash:'<svg viewBox="0 0 50 50"><rect x="14" y="4" width="22" height="7" fill="#e00000"/><rect x="9" y="11" width="32" height="6" fill="#b00000"/><path d="M13 17h24l-3 29H16z" fill="#e00000"/><rect x="20" y="21" width="4" height="20" fill="#800000"/><rect x="27" y="21" width="4" height="20" fill="#800000"/></svg>',
    tetris:'<svg viewBox="0 0 50 50" fill="#bfefff" stroke="#008080" stroke-width="2.5"><rect x="20" y="3" width="11" height="11"/><rect x="20" y="16" width="11" height="11"/><rect x="6" y="31" width="11" height="11"/><rect x="20" y="31" width="11" height="11"/><rect x="34" y="31" width="11" height="11"/></svg>',
