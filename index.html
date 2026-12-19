@@ -9,19 +9,19 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#028283">
-<link rel="icon" type="image/png" sizes="512x512" data-asset-href=ASSET_MAP["assets/icon-512.png"]>
-<link rel="apple-touch-icon" sizes="180x180" data-asset-href=ASSET_MAP["assets/apple-touch-icon.png"]>
-<link rel="preload" as="image" data-asset-href=ASSET_MAP["assets/tower-vertical.webp"]>
-<link rel="preload" as="image" data-asset-href=ASSET_MAP["assets/clouds-desktop.jpg"] media="(min-aspect-ratio:1/1)">
-<link rel="preload" as="image" data-asset-href=ASSET_MAP["assets/clouds-mobile.jpg"] media="(max-aspect-ratio:1/1)">
-<link rel="preload" as="image" data-asset-href=ASSET_MAP["assets/pintows69-logo-sky.png"]>
-<link rel="preload" as="image" data-asset-href=ASSET_MAP["assets/pintows69-logo.png"]>
-<link rel="preload" as="image" data-asset-href=ASSET_MAP["assets/vin-fechada.png"]>
-<link rel="preload" as="image" data-asset-href=ASSET_MAP["assets/vin-aberta.png"]>
-<link rel="preload" as="image" data-asset-href=ASSET_MAP["assets/the-cock-fechada.png"]>
-<link rel="preload" as="image" data-asset-href=ASSET_MAP["assets/the-cock-aberta.png"]>
-<link rel="preload" as="image" data-asset-href=ASSET_MAP["assets/pint-cursor.png"]>
-<link rel="preload" as="image" data-asset-href=ASSET_MAP["assets/pint-borracha.png"]>
+<link rel="icon" type="image/png" sizes="512x512" data-asset-href="assets/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" data-asset-href="assets/apple-touch-icon.png">
+<link rel="preload" as="image" data-asset-href="assets/tower-vertical.webp">
+<link rel="preload" as="image" data-asset-href="assets/clouds-desktop.jpg" media="(min-aspect-ratio:1/1)">
+<link rel="preload" as="image" data-asset-href="assets/clouds-mobile.jpg" media="(max-aspect-ratio:1/1)">
+<link rel="preload" as="image" data-asset-href="assets/pintows69-logo-sky.png">
+<link rel="preload" as="image" data-asset-href="assets/pintows69-logo.png">
+<link rel="preload" as="image" data-asset-href="assets/vin-fechada.png">
+<link rel="preload" as="image" data-asset-href="assets/vin-aberta.png">
+<link rel="preload" as="image" data-asset-href="assets/the-cock-fechada.png">
+<link rel="preload" as="image" data-asset-href="assets/the-cock-aberta.png">
+<link rel="preload" as="image" data-asset-href="assets/pint-cursor.png">
+<link rel="preload" as="image" data-asset-href="assets/pint-borracha.png">
 <title>Pintows69</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -543,19 +543,19 @@ canvas.game{display:block;margin:0 auto;max-width:100%;touch-action:none;image-r
      beep, iniciar e Vin retornavam mudos ou ficavam pendentes
      pra sempre, sem reserva). Aqui cada som é um <audio> e o
      play() do clique/ventoinha sai direto no gesto do power. -->
-<audio id="auClique" data-asset-src=ASSET_MAP["assets/som-clique.mp3"] preload="auto" playsinline hidden></audio>
+<audio id="auClique" data-asset-src="assets/som-clique.mp3" preload="auto" playsinline hidden></audio>
 <!-- ventoinha SEM loop: o arquivo antigo tinha 6s em loop e o
      reinício do loop no iPhone abria um buraco de silêncio bem
      aos 6s — exatamente quando a linha do DURO aparece na BIOS.
      Agora é uma faixa contínua de 14,1s, com crossfades internos
      sem emenda, que atravessa a BIOS e desvanece suave a partir
      de 10,65s, já dentro do loading, embaixo do som de iniciar. -->
-<audio id="auVentoinha" data-asset-src=ASSET_MAP["assets/som-ventoinha.mp3"] preload="auto" playsinline hidden></audio>
-<audio id="auBeep" data-asset-src=ASSET_MAP["assets/som-beep.mp3"] preload="auto" playsinline hidden></audio>
-<audio id="auIniciar" data-asset-src=ASSET_MAP["assets/som-iniciar.mp3"] preload="auto" playsinline hidden></audio>
-<audio id="auDesligar" data-asset-src=ASSET_MAP["assets/som-desligar.mp3"] preload="auto" playsinline hidden></audio>
-<audio id="auVin" data-asset-src=ASSET_MAP["assets/vin/vin-000.mp3"] preload="auto" playsinline hidden></audio>
-<audio id="auPlayer" data-asset-src=ASSET_MAP["assets/musica-title.mp3"] preload="metadata" playsinline hidden></audio>
+<audio id="auVentoinha" data-asset-src="assets/som-ventoinha.mp3" preload="auto" playsinline hidden></audio>
+<audio id="auBeep" data-asset-src="assets/som-beep.mp3" preload="auto" playsinline hidden></audio>
+<audio id="auIniciar" data-asset-src="assets/som-iniciar.mp3" preload="auto" playsinline hidden></audio>
+<audio id="auDesligar" data-asset-src="assets/som-desligar.mp3" preload="auto" playsinline hidden></audio>
+<audio id="auVin" data-asset-src="assets/vin/vin-000.mp3" preload="auto" playsinline hidden></audio>
+<audio id="auPlayer" data-asset-src="assets/musica-title.mp3" preload="metadata" playsinline hidden></audio>
 
 <!-- LIGAR: gabinete bege velho vertical (o mesmo do projeto XP), sem
      texto — só a torre e o botão power. Tocar no power destrava o
@@ -563,7 +563,7 @@ canvas.game{display:block;margin:0 auto;max-width:100%;touch-action:none;image-r
 <section id="powerScreen" class="screen on" aria-label="Computador desligado">
   <div class="towerStage" id="towerStage">
     <div class="towerShake">
-      <img class="towerImg" data-asset-src=ASSET_MAP["assets/tower-vertical.webp"] alt="">
+      <img class="towerImg" data-asset-src="assets/tower-vertical.webp" alt="">
       <div id="towerDisplay" aria-hidden="true"></div>
       <span class="tLed" id="ledCd" aria-hidden="true"></span>
       <span class="tLed" id="ledHdd" aria-hidden="true"></span>
@@ -584,7 +584,7 @@ canvas.game{display:block;margin:0 auto;max-width:100%;touch-action:none;image-r
      no lugar do Microsoft Windows 95, barrinha alternando embaixo -->
 <section id="loading95" class="screen win95img" aria-label="Carregando o Pintows69">
   <div class="cloudLayer" aria-hidden="true"></div>
-  <img class="bootLogo" data-asset-src=ASSET_MAP["assets/pintows69-logo-sky.png"] alt="Micro Pintows69">
+  <img class="bootLogo" data-asset-src="assets/pintows69-logo-sky.png" alt="Micro Pintows69">
   <div class="filetinho" aria-hidden="true"></div>
 </section>
 
@@ -667,8 +667,8 @@ canvas.game{display:block;margin:0 auto;max-width:100%;touch-action:none;image-r
   <div id="vinHelper" data-quem="vin" role="button" tabindex="0" aria-label="Vin Diesel, o helper. Toque pra ele falar, arraste pra mover.">
     <div id="vinBalao" aria-live="polite"><div id="vinNome">Vin Diesel</div><span id="vinTexto"></span></div>
     <div class="cabeca" aria-hidden="true">
-      <img class="fechada" data-asset-src=ASSET_MAP["assets/vin-fechada.png"] alt="" draggable="false">
-      <img class="aberta" data-asset-src=ASSET_MAP["assets/vin-aberta.png"] alt="" draggable="false">
+      <img class="fechada" data-asset-src="assets/vin-fechada.png" alt="" draggable="false">
+      <img class="aberta" data-asset-src="assets/vin-aberta.png" alt="" draggable="false">
     </div>
   </div>
 
@@ -698,7 +698,7 @@ canvas.game{display:block;margin:0 auto;max-width:100%;touch-action:none;image-r
 <!-- BROXAR / desligar: espera, mesma imagem do loading, mensagem aleatória, sem BIOS -->
 <div id="broxando">
   <div class="cloudLayer" aria-hidden="true"></div>
-  <img class="bootLogo" data-asset-src=ASSET_MAP["assets/pintows69-logo-sky.png"] alt="" aria-hidden="true">
+  <img class="bootLogo" data-asset-src="assets/pintows69-logo-sky.png" alt="" aria-hidden="true">
   <div class="centerBox" id="broxandoCenter">
     <div>
       <div class="big" id="broxandoTxt">Broxando...</div>
@@ -1832,7 +1832,7 @@ menu.innerHTML=
  '<button class="item" data-act="bsod">'+svgIcon("tetris")+'<span>Tela azul (coragem)</span></button>'+
  '</div>'+
  '<button class="item" id="broxarItem" data-act="broxar">'+
-   '<img data-asset-src=ASSET_MAP["assets/broxar-icon.png"] alt=""><span>BROXAR</span></button>';
+   '<img data-asset-src="assets/broxar-icon.png" alt=""><span>BROXAR</span></button>';
 /* nome do usuário editável: começa MAMADOR, troca tocando nele */
 (function(){
   var nome=$("#userName");
@@ -2412,9 +2412,9 @@ function appPint(abrirSalvo){
        ' aria-valuemin="1" aria-valuemax="10" aria-valuenow="4">'+
        '<div class="pintTrack"></div><div class="pintThumb"></div></div>'+
      '<button class="pintTool sel" data-tool="lapis" aria-label="Lápis" aria-pressed="true">'+
-       '<span class="toolArt"><img data-asset-src=ASSET_MAP["assets/pint-cursor.png"] alt="" draggable="false"></span></button>'+
+       '<span class="toolArt"><img data-asset-src="assets/pint-cursor.png" alt="" draggable="false"></span></button>'+
      '<button class="pintTool" data-tool="borracha" aria-label="Borracha" aria-pressed="false">'+
-       '<span class="toolArt"><img data-asset-src=ASSET_MAP["assets/pint-borracha.png"] alt="" draggable="false"></span></button>'+
+       '<span class="toolArt"><img data-asset-src="assets/pint-borracha.png" alt="" draggable="false"></span></button>'+
      '<div class="pintColors"></div>'+
    '</div>'+
    '<div class="pintCanvasWrap"><canvas id="pintCanvas" width="1000" height="760"'+
@@ -3362,8 +3362,8 @@ function appLabi(){
 (function(){
   var cur=$("#pinCursor"),inner=cur.querySelector(".pinIn"),layer=$("#pinTrail");
   var clickLayer=cur.querySelector(".pinClick"),clickTimer=0;
-  inner.innerHTML='<img data-asset-src=ASSET_MAP["assets/cursor-base.png"] alt="" draggable="false">';
-  clickLayer.innerHTML='<img data-asset-src=ASSET_MAP["assets/cursor-click.png"] alt="" draggable="false">';
+  inner.innerHTML='<img data-asset-src="assets/cursor-base.png" alt="" draggable="false">';
+  clickLayer.innerHTML='<img data-asset-src="assets/cursor-click.png" alt="" draggable="false">';
   var x=window.innerWidth*.8,y=window.innerHeight*.36;
   function place(){
     /* dentro do Pint a ponta do pinto ciano é o ponto exato do traço */
