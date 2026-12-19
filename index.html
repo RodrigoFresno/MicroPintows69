@@ -2065,8 +2065,8 @@ function appClicker(){
   w.dataset.bound=1;
   var cv=w.querySelector("#ckCv"),ctx=cv.getContext("2d");
   var W=640,H=460,META=400;
-  var cookie=new Image();cookie.data-asset-src=ASSET_MAP["assets/cookie-clicker.png"];
-  var vin=new Image();vin.data-asset-src=ASSET_MAP["assets/vin-fechada.png"];
+  var cookie=new Image();cookie.src=ASSET_MAP["assets/cookie-clicker.png"];
+  var vin=new Image();vin.src=ASSET_MAP["assets/vin-fechada.png"];
   var silhueta=null;
   cookie.onload=function(){
     silhueta=document.createElement("canvas");
@@ -2528,7 +2528,7 @@ function appPint(abrirSalvo){
   }
   function cursorPintSai(){
     pinCur.classList.remove("pintMode","drawing");
-    pinImg.data-asset-src=ASSET_MAP["assets/cursor-base.png"];
+    pinImg.src=ASSET_MAP["assets/cursor-base.png"];
   }
   titulo.querySelector('[data-a="close"]').addEventListener("click",cursorPintSai);
 
@@ -2839,8 +2839,8 @@ function appChuter(){
     return c;
   }
   var vinFechada=new Image(),vinAberta=new Image();
-  vinFechada.data-asset-src=ASSET_MAP["assets/vin-fechada.png"];
-  vinAberta.data-asset-src=ASSET_MAP["assets/vin-aberta.png"];
+  vinFechada.src=ASSET_MAP["assets/vin-fechada.png"];
+  vinAberta.src=ASSET_MAP["assets/vin-aberta.png"];
   var eu,ele,tiros,efeitos,estado,fimTexto,raf=null,ultimo=0,vinBocaAte=0;
   function lutador(x,corIdx){
     return {x:x,lane:1,y:0,deY:0,paraY:0,movendo:0,cor:corIdx,
