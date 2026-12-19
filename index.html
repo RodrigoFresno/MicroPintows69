@@ -1,0 +1,3458 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="application-name" content="Pintows69">
+<meta name="apple-mobile-web-app-title" content="Pintows69">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#028283">
+<link rel="icon" type="image/png" sizes="512x512" data-asset-href=ASSET_MAP["assets/icon-512.png"]>
+<link rel="apple-touch-icon" sizes="180x180" data-asset-href=ASSET_MAP["assets/apple-touch-icon.png"]>
+<link rel="preload" as="image" data-asset-href=ASSET_MAP["assets/tower-vertical.webp"]>
+<link rel="preload" as="image" data-asset-href=ASSET_MAP["assets/clouds-desktop.jpg"] media="(min-aspect-ratio:1/1)">
+<link rel="preload" as="image" data-asset-href=ASSET_MAP["assets/clouds-mobile.jpg"] media="(max-aspect-ratio:1/1)">
+<link rel="preload" as="image" data-asset-href=ASSET_MAP["assets/pintows69-logo-sky.png"]>
+<link rel="preload" as="image" data-asset-href=ASSET_MAP["assets/pintows69-logo.png"]>
+<link rel="preload" as="image" data-asset-href=ASSET_MAP["assets/vin-fechada.png"]>
+<link rel="preload" as="image" data-asset-href=ASSET_MAP["assets/vin-aberta.png"]>
+<link rel="preload" as="image" data-asset-href=ASSET_MAP["assets/the-cock-fechada.png"]>
+<link rel="preload" as="image" data-asset-href=ASSET_MAP["assets/the-cock-aberta.png"]>
+<link rel="preload" as="image" data-asset-href=ASSET_MAP["assets/pint-cursor.png"]>
+<link rel="preload" as="image" data-asset-href=ASSET_MAP["assets/pint-borracha.png"]>
+<title>Pintows69</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+/* ===== Pintows69 — pixelado Win98, igual aos frames ===== */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;border-radius:0!important;
+  image-rendering:pixelated;-webkit-font-smoothing:none;font-smooth:never;
+  -webkit-touch-callout:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:"VT323",monospace;
+  user-select:none;-webkit-user-select:none;cursor:default;touch-action:manipulation}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation;
+  user-select:none;-webkit-user-select:none}
+.screen{position:fixed;inset:0;display:none}
+.screen.on{display:block}
+.bevel{background:#c0c0c0;border:2px solid;border-color:#fff #000 #000 #fff;
+  box-shadow:inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf}
+.bevel:active,.bevel.pressed{border-color:#000 #fff #fff #000;
+  box-shadow:inset 2px 2px 0 #808080,inset -2px -2px 0 #dfdfdf}
+.sunken{background:#fff;border:2px solid;border-color:#808080 #fff #fff #808080;
+  box-shadow:inset 2px 2px 0 #000,inset -2px -2px 0 #dfdfdf}
+
+
+/* ---------- TELA DE LIGAR: gabinete bege velho vertical, igual ao
+   projeto XP — sem texto, só a torre e o botão power da foto.
+   O toque no power é o gesto que destrava TODO o áudio no iPhone:
+   sem ele, BIOS/loading nasciam mudos e o som só saía ao tocar
+   em alguma coisa já no desktop. ---------- */
+#powerScreen{background:#000;overflow:hidden;z-index:92}
+#powerScreen,#powerScreen button{cursor:pointer!important}
+.towerStage{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:min(100vw,calc(100dvh*.5625));aspect-ratio:1152/2048}
+@media (max-aspect-ratio:3/4){
+  /* celular em pé: cobre a tela inteira, cortando só o fundo preto */
+  .towerStage{width:max(100vw,calc(100dvh*.5625))}
+}
+.towerShake{position:absolute;inset:0}
+.towerImg{width:100%;height:100%;display:block;object-fit:cover;image-rendering:auto;
+  filter:brightness(.9) saturate(.94);transition:filter .6s ease}
+.towerStage.running .towerImg{filter:brightness(1.03) saturate(1.02)}
+/* vibração das ventoinhas: forte na partida, zumbido leve depois */
+.towerStage.spinup .towerShake{animation:towerSpin .085s linear infinite alternate}
+.towerStage.running:not(.spinup) .towerShake{animation:towerHum .13s linear infinite alternate}
+@keyframes towerSpin{from{transform:translate(.7px,.45px)}to{transform:translate(-.7px,-.5px)}}
+@keyframes towerHum{from{transform:translate(.32px,.2px)}to{transform:translate(-.32px,-.22px)}}
+/* botão físico da foto: afunda e trava pra dentro */
+#powerBtn.towerBtn{position:absolute;left:41.4%;top:41%;width:16.7%;height:9.9%;
+  border:none;border-radius:11%/19%!important;background:transparent;padding:0;margin:0;
+  box-shadow:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#powerBtn.towerBtn:after{content:"";position:absolute;inset:-14% -20%}
+.powerPress{position:absolute;inset:0;border-radius:inherit!important;pointer-events:none;
+  transition:transform .09s ease,box-shadow .09s ease,background .09s ease;
+  animation:powerInvite 3s ease-in-out infinite}
+@keyframes powerInvite{0%,100%{box-shadow:inset 0 0 0 rgba(255,214,140,0),0 0 0 rgba(255,200,110,0)}
+  50%{box-shadow:inset 0 0 14px rgba(255,214,140,.16),0 0 16px rgba(255,200,110,.14)}}
+#powerBtn.towerBtn:active .powerPress{animation:none;transform:translateY(1.6%) scale(.962);
+  background:linear-gradient(180deg,rgba(74,56,24,.20),rgba(74,56,24,.08) 55%,rgba(255,244,214,.10));
+  box-shadow:inset 0 7px 15px rgba(52,38,14,.60),inset 0 -2px 4px rgba(255,246,220,.35),
+   inset 5px 0 9px rgba(52,38,14,.35),inset -5px 0 9px rgba(52,38,14,.30)}
+#powerBtn.towerBtn.pressed{pointer-events:none}
+#powerBtn.towerBtn.pressed .powerPress{animation:none;transform:translateY(1.2%) scale(.972);
+  background:linear-gradient(180deg,rgba(74,56,24,.17),rgba(74,56,24,.06) 55%,rgba(255,244,214,.08));
+  box-shadow:inset 0 6px 13px rgba(52,38,14,.55),inset 0 -2px 4px rgba(255,246,220,.30),
+   inset 4px 0 8px rgba(52,38,14,.32),inset -4px 0 8px rgba(52,38,14,.28)}
+/* luzinhas sobre as da foto: apagadas cobrem o brilho impresso, acesas brilham */
+.tLed{position:absolute;transform:translate(-50%,-50%);pointer-events:none;
+  transition:opacity .07s ease,box-shadow .07s ease}
+#ledHdd{left:40.6%;top:55.45%;width:3%;height:1.3%;border-radius:42%!important;
+  background:radial-gradient(ellipse at 42% 38%,#571410,#2a0705 72%);opacity:.96;box-shadow:none}
+#ledHdd.blink{background:radial-gradient(ellipse at 42% 38%,#ffd9c9,#ff3520 52%,#a31206);opacity:1;
+  box-shadow:0 0 10px 3px rgba(255,48,26,.85),0 0 28px 9px rgba(255,64,32,.34)}
+#ledPower{left:40.6%;top:59%;width:2.5%;height:1.4%;border-radius:50%!important;
+  background:radial-gradient(circle at 42% 36%,#1d3a1c,#0c1c0b 72%);opacity:.96;box-shadow:none}
+#ledPower.on{background:radial-gradient(circle at 42% 36%,#dcffd2,#35e83e 52%,#0d6e14);opacity:1;
+  box-shadow:0 0 10px 3px rgba(56,255,78,.80),0 0 28px 9px rgba(56,255,78,.30)}
+#ledPower.sag{opacity:.3;box-shadow:0 0 3px 1px rgba(56,255,78,.35)}
+#ledCd{left:35.6%;top:35.5%;width:2%;height:1.15%;border-radius:42%!important;
+  background:radial-gradient(ellipse at 42% 38%,#1d3a1c,#0c1c0b 72%);opacity:.95;box-shadow:none}
+#ledCd.on{background:radial-gradient(ellipse at 42% 38%,#dcffd2,#35e83e 52%,#0d6e14);opacity:1;
+  box-shadow:0 0 8px 2px rgba(56,255,78,.75),0 0 20px 6px rgba(56,255,78,.26)}
+/* display 133 MHz: escuro desligado, acende tremulando e fica laranja */
+#towerDisplay{position:absolute;left:48.8%;top:58.8%;width:15.6%;height:4.3%;
+  border-radius:5px!important;pointer-events:none;background:rgba(9,4,2,.92);
+  transition:background .16s ease,box-shadow .16s ease}
+#towerDisplay.lit{background:rgba(24,7,0,.10);
+  box-shadow:0 0 18px 2px rgba(255,92,10,.38),inset 0 0 13px rgba(255,112,20,.30)}
+#towerDisplay.flicker{animation:displayFlicker .5s steps(1) both}
+@keyframes displayFlicker{0%{background:rgba(9,4,2,.92)}18%{background:rgba(24,7,0,.12)}
+  34%{background:rgba(9,4,2,.78)}52%{background:rgba(24,7,0,.10)}68%{background:rgba(9,4,2,.55)}
+  100%{background:rgba(24,7,0,.10)}}
+@media (prefers-reduced-motion:reduce){
+  .towerStage.spinup .towerShake,.towerStage.running:not(.spinup) .towerShake,
+  .powerPress,#towerDisplay.flicker{animation:none}}
+
+/* ---------- BIOS engraçada + loading estilo Windows 95 ---------- */
+#bios{background:#000;color:#c8c8c8;padding:5vh 6vw;font-size:clamp(19px,4.6vw,27px);
+  line-height:1.55;cursor:pointer;z-index:90}
+#bios .biosHead{color:#fff}
+#bios .ok{color:#7dff7d}
+#bios .hot{color:#ffd21a}
+#biosLines div{white-space:pre-wrap}
+#bios .cursorBlink{animation:blink 0.8s steps(1) infinite;color:#fff}
+@keyframes blink{50%{opacity:0}}
+/* tela de entrada/saída igual ao vídeo HD do Rodrigo, sem Microsoft/Windows 95:
+   só o fundo de nuvens da imagem dele andando pra frente (zoom lento com
+   leve deslize, ~6s) e a logo Micro Pintows69 parada no lugar da logo antiga */
+.win95img{background:#3a8dde;cursor:pointer;z-index:91;overflow:hidden}
+.cloudLayer{position:absolute;inset:-8%;pointer-events:none;
+  background:var(--asset0) center/cover no-repeat;
+  animation:nuvens 6.5s ease-out forwards;will-change:transform}
+@media (max-aspect-ratio:1/1){.cloudLayer{background-image:var(--asset1)}}
+@keyframes nuvens{from{transform:scale(1.02) translate(0.6%,0.4%)}
+  to{transform:scale(1.17) translate(-1.4%,-1%)}}
+.bootLogo{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);
+  width:min(60vw,700px);height:auto;pointer-events:none;
+  filter:drop-shadow(0 2px 10px rgba(0,40,90,.25))}
+@media (max-aspect-ratio:1/1){.bootLogo{width:88vw;top:42%}}
+/* no broxar as nuvens e a logo só aparecem na etapa da tela de saída */
+#broxando .cloudLayer,#broxando .bootLogo{display:none}
+#broxando.win95img .cloudLayer,#broxando.win95img .bootLogo{display:block}
+#broxando .bootLogo{top:38%}
+@media (prefers-reduced-motion:reduce){.cloudLayer{animation:none}}
+/* barrinha igual à do vídeo do Rodrigo (frames medidos um a um), em HD e
+   sem glitch: NÃO é barra que completa nem segmento crescendo. É a faixa
+   fina do Windows 95 embaixo da tela, largura toda, com um gradiente em
+   tons frios (cinza-azulado claro #a5b0c0 até o azul escuro #3c6eb4)
+   DESLIZANDO/alternando sem parar: a faixa escura atravessa a tela,
+   some de um lado, volta do outro e repete em loop (~2,2s por volta,
+   ritmo medido nos frames), sem nunca encher nem terminar.
+   Vale igual pro loading e pro broxar. */
+.filetinho{position:absolute;left:0;right:0;height:12px;pointer-events:none;overflow:hidden;
+  bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  box-shadow:0 -1px 0 rgba(0,0,0,.25);
+  background-image:repeating-linear-gradient(90deg,
+    #a5b0c0 0,#8fa8c2 18vw,#5b84b8 35vw,#3c6eb4 50vw,
+    #5b84b8 65vw,#8fa8c2 82vw,#a5b0c0 100vw);
+  background-size:100vw 100%;background-repeat:repeat-x;
+  animation:barrinha 2.2s linear infinite}
+@keyframes barrinha{from{background-position-x:0}to{background-position-x:100vw}}
+#splash{background:#0a0a0a;color:#eee;display:none;place-items:center;z-index:90;pointer-events:none}
+#splash.on{display:grid;position:fixed;inset:0}
+#splash .labi{display:flex;align-items:center;gap:26px;font-size:clamp(28px,8vw,50px);font-weight:bold}
+#splash svg{width:clamp(90px,26vw,160px);height:auto}
+
+/* ---------- DESKTOP ---------- */
+#desktop{background:#008080;overflow:hidden}
+/* os papéis recuperados pelo Rodrigo: cachorro e Bliss pixelada,
+   com versão portabilizada pra mobile */
+#desktop.bg-bliss{background:#4a90e0 var(--asset2) center/cover no-repeat}
+#desktop.bg-dog{background:#b8ab94 var(--asset3) center/cover no-repeat}
+@media (max-aspect-ratio:1/1){
+  #desktop.bg-bliss{background-image:var(--asset4)}
+  #desktop.bg-dog{background-image:var(--asset5)}
+}
+#desktop.bg-pink{background:repeating-conic-gradient(#c2185b 0 25%,#880e4f 0 50%) 0 0/44px 44px}
+/* clássicos do Windows 98, recriados pixelados */
+#desktop.bg-nuvens{background:linear-gradient(180deg,#1a7ac8 0%,#57b6e8 55%,#bfe8f8 100%)}
+#desktop.bg-bolhas{background:
+  radial-gradient(circle at 22% 30%,#bff3ff 0 26px,#35b6d9 27px 34px,transparent 35px),
+  radial-gradient(circle at 72% 18%,#dffaff 0 18px,#35b6d9 19px 25px,transparent 26px),
+  radial-gradient(circle at 84% 62%,#bff3ff 0 34px,#2a9ec4 35px 44px,transparent 45px),
+  radial-gradient(circle at 38% 76%,#dffaff 0 15px,#35b6d9 16px 21px,transparent 22px),
+  radial-gradient(circle at 58% 44%,#bff3ff 0 11px,#2a9ec4 12px 16px,transparent 17px),
+  linear-gradient(180deg,#0d6e9e,#083f63)}
+#desktop.bg-triangulos{background:
+  conic-gradient(from 45deg at 50% 50%,#3d2b8f 0 25%,#6a4fd0 0 50%,#2a1a66 0 75%,#5538b8 0) 0 0/72px 72px}
+#desktop.bg-ondas{background:
+  repeating-radial-gradient(circle at 50% 115%,#0e7d86 0 34px,#0a5c66 35px 68px,#128a94 69px 102px)}
+#desktop.bg-xadrez{background:repeating-conic-gradient(#0b3d2e 0 25%,#06231a 0 50%) 0 0/36px 36px}
+#desktop.bg-dunas{background:linear-gradient(180deg,#7ec8e8 0 42%,#e8c87a 42% 100%)}
+#desktop.bg-flamengo{background:#f4f4f4}
+.bgArt{position:absolute;inset:0;z-index:0;display:none;pointer-events:none}
+.bgArt svg{width:100%;height:100%}
+#desktop.bg-nuvens #nuvensArt,#desktop.bg-dunas #dunasArt,
+#desktop.bg-flamengo #flamengoArt{display:block}
+#desktop.bg-nuvens .pinkside,#desktop.bg-bolhas .pinkside,#desktop.bg-triangulos .pinkside,
+#desktop.bg-ondas .pinkside,#desktop.bg-xadrez .pinkside,#desktop.bg-dunas .pinkside,
+#desktop.bg-flamengo .pinkside,#desktop.bg-dog .pinkside{display:none}
+#desktop.bg-nuvens #taskbar,#desktop.bg-bolhas #taskbar,#desktop.bg-ondas #taskbar{
+  background:#00c8c8;border-top-color:#8ff5f5}
+#desktop.bg-nuvens #taskBtns button,#desktop.bg-bolhas #taskBtns button,
+#desktop.bg-ondas #taskBtns button{background:#009a9a;border-color:#bfffff #005f5f #005f5f #bfffff}
+/* papel de parede principal: imagem em alta resolução do Rodrigo,
+   horizontal no desktop, vertical (logo centralizado) no mobile */
+#desktop.bg-teal{background:#028283 var(--asset6) center/cover no-repeat}
+@media (max-aspect-ratio:1/1){
+  #desktop.bg-teal{background-image:var(--asset7)}
+}
+#desktop.bg-teal .pinkside{display:none}
+#logo{display:none!important}
+.pinkside{position:absolute;top:0;bottom:0;width:clamp(0px,7vw,110px);z-index:0;pointer-events:none;
+  background:
+   repeating-radial-gradient(circle at 30% 20%,#ff5c9e 0 14px,#d81b60 15px 30px,#8e0038 31px 46px),
+   #c2185b;opacity:.95}
+#pinkL{left:0}#pinkR{right:0}
+#desktop.bg-bliss .pinkside,#desktop.bg-pink .pinkside{display:none}
+#blissArt,#dogArt{display:none!important}
+#blissArt svg,#dogArt svg{width:100%;height:100%}
+
+/* logo fálico de quadradinhos + Micro Pintows69 */
+#logo{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);z-index:1;pointer-events:none;
+  width:min(430px,72vw);text-align:left}
+#desktop:not(.bg-teal) #logo{display:none}
+#logo svg{width:100%;height:auto;display:block;shape-rendering:crispEdges}
+#logo .micro{color:#fff;font-size:clamp(17px,3.4vw,24px);margin:2px 0 0 17%;line-height:1}
+#logo .name{font-family:"Press Start 2P",monospace;font-size:clamp(19px,5.2vw,34px);
+  color:#000;margin-left:17%;line-height:1.15;white-space:nowrap}
+#logo .name b{color:#fff;font-weight:normal}
+
+/* ícones nas posições do print — um pouco menores, e dá pra arrastar
+   cada um pra onde quiser (um toque abre, arrastar move) */
+#icons{position:absolute;inset:0 0 56px 0;z-index:2;pointer-events:none}
+.icon{position:absolute;transform:translate(-50%,0);width:104px;background:none;border:2px dotted transparent;
+  pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  color:#000;font-size:18px;line-height:1.02;padding:2px 0 4px;text-align:center}
+.icon .art{height:44px;display:grid;place-items:center;pointer-events:none}
+.icon svg{width:40px;height:40px;shape-rendering:crispEdges}
+.icon img.px{width:44px;height:44px;object-fit:contain;image-rendering:pixelated}
+.icon .lbl{display:inline-block;padding:0 3px;pointer-events:none;max-width:100%;overflow-wrap:anywhere}
+.icon:active,.icon:focus-visible{outline:none;border-color:#fff}
+.icon:active .lbl,.icon:focus-visible .lbl{background:#000080;color:#fff}
+.icon.arrastando{z-index:40;border-color:#fff;opacity:.92}
+.icon.arrastando .lbl{background:#000080;color:#fff}
+
+/* HELPER: a cabecinha pixelada do Vin Diesel flutuando na tela,
+   igual assistente do XP — arrasta pra onde quiser, um toque e ele
+   fala mexendo só a boquinha cortada, estilo South Park */
+#vinHelper{position:absolute;z-index:55;width:96px;display:none;left:84%;top:46%;
+  transform:translateX(-50%);
+  touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#vinHelper.on{display:block}
+#vinHelper .cabeca{position:relative;width:96px;height:127px;pointer-events:none}
+#vinHelper .cabeca img{position:absolute;inset:0;width:100%;height:100%;
+  image-rendering:pixelated;filter:drop-shadow(5px 6px 0 rgba(0,0,0,.45))}
+#vinHelper .cabeca img.aberta{opacity:0}
+#vinHelper.falando .cabeca img.aberta{opacity:1}
+#vinHelper.falando .cabeca img.fechada{opacity:0}
+#vinHelper.arrastando{opacity:.92}
+#vinBalao{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);
+  width:max-content;max-width:min(230px,72vw);background:#ffffe1;color:#000;
+  border:2px solid #000;box-shadow:4px 4px 0 rgba(0,0,0,.4);
+  font-size:19px;line-height:1.15;padding:8px 10px;display:none;pointer-events:none}
+#vinBalao.on{display:block}
+#vinNome{font-family:"Press Start 2P",monospace;font-size:10px;
+  line-height:1.4;margin-bottom:5px}
+#vinBalao::after{content:"";position:absolute;top:100%;left:50%;margin-left:-7px;
+  border:7px solid transparent;border-top-color:#000;border-bottom:none}
+#vinBalao.embaixo{bottom:auto;top:calc(100% + 10px)}
+#vinBalao.embaixo::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#000}
+#vinBalao.esq{left:0;transform:none}
+#vinBalao.esq::after{left:34px}
+#vinBalao.dir{left:auto;right:0;transform:none}
+#vinBalao.dir::after{left:auto;right:27px}
+*,*::before,*::after{cursor:none!important}
+/* o mouse só entra quando o sistema liga: nada de cursor na BIOS,
+   no loading, na tela azul ou broxando — só no desktop */
+#pinTrail{position:fixed;inset:0;z-index:9998;pointer-events:none;width:100%;height:100%;display:none}
+/* cursor: a imagem que o Rodrigo mandou, sem fundo, com a sombra preta */
+#pinCursor{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;width:34px;height:55px;will-change:transform;display:none}
+body.system-on #pinTrail,body.system-on #pinCursor{display:block}
+/* Piton: dentro da arena o cursor some por completo (nem rastro
+   fantasma) pra não interferir no arrastar da cobrinha; ele volta
+   ao sair da arena ou fechar o jogo */
+body.piton-arena #pinCursor,body.piton-arena #pinTrail{display:none!important}
+/* cursor normal: só o negocinho vermelho com a sombra, sem as três
+   coisinhas de cima e sem efeito nenhum. Ao clicar, as três coisinhas
+   aparecem BRANCAS em cima — só isso, nenhum efeito a mais. */
+#pinCursor .pinIn,#pinCursor .pinClick{position:absolute;inset:0}
+#pinCursor .pinIn img,#pinCursor .pinClick img{width:100%;height:100%;display:block}
+#pinCursor .pinClick{opacity:0}
+#pinCursor.clicked .pinClick{opacity:1}
+@media (max-width:640px){#pinCursor{width:31px;height:50px}}
+/* menu de configurações: NÃO fica na tela — só segurando 1s ou botão direito */
+/* igual ao print: botões cinza chanfrados empilhados, separados por
+   faixas cinza — MUDAR BG / FANTASMA / HELPER / MUDAR HE */
+#ctxMenu{position:fixed;z-index:9000;width:min(240px,80vw);display:none;
+  background:#8f8f8f;border:2px solid #6f6f6f;padding:0}
+#ctxMenu.on{display:block}
+#ctxMenu button.item{display:block;width:100%;text-align:center;color:#111;
+  font-family:"Press Start 2P",monospace;font-size:14px;padding:17px 8px;margin:0 0 7px;
+  background:linear-gradient(180deg,#fdfdfd,#dcdcdc 55%,#c2c2c2);
+  border:2px solid;border-color:#fff #555 #555 #fff}
+#ctxMenu button.item:last-child{margin-bottom:0}
+#ctxMenu button.item:active,#ctxMenu button.item.pressed{
+  background:linear-gradient(180deg,#b8b8b8,#d4d4d4 55%,#ececec);
+  border-color:#555 #fff #fff #555}
+#ctxMenu button.item.voz{font-size:12px;padding:19px 4px}
+#ctxMenu button.item.helper{font-size:11px;padding:19px 4px}
+#desktop{-webkit-touch-callout:none}
+
+/* barra vermelha INICIAR + relógio, igual ao print */
+#taskbar{position:absolute;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:stretch;
+  height:calc(54px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  background:#e00000;border-top:3px solid #ff6b6b}
+#desktop.bg-bliss #taskbar,#desktop.bg-dog #taskbar{background:#00c8c8;border-top-color:#8ff5f5}
+#startBtn{font-family:"Press Start 2P",monospace;font-size:16px;padding:0 14px;color:#222;
+  display:flex;align-items:center;gap:9px;background:#ececec}
+#startBtn svg{width:62px;height:44px;flex:none;shape-rendering:crispEdges}
+#taskBtns{flex:1;display:flex;gap:5px;padding:7px;overflow:hidden}
+#taskBtns button{background:#b00000;color:#fff;border:2px solid;border-color:#ffb3b3 #600000 #600000 #ffb3b3;
+  font-size:19px;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+#desktop.bg-bliss #taskBtns button,#desktop.bg-dog #taskBtns button{background:#009a9a;border-color:#bfffff #005f5f #005f5f #bfffff}
+#tray{background:#e8e8e8;color:#000;display:flex;align-items:center;gap:10px;padding:2px 14px;
+  border-left:3px solid #999}
+#tray svg{width:24px;height:24px;shape-rendering:crispEdges}
+#clock{font-size:21px;line-height:1;text-align:center;min-width:74px;cursor:pointer;
+  padding:6px 2px;margin:-6px -2px;-webkit-tap-highlight-color:transparent}
+
+/* menu INICIAR igual ao print: topo cinza claro com a foto e o nome
+   do usuário, meio teal com os aplicativos, BROXAR embaixo no cinza
+   com o ícone vermelho pixelado */
+#startMenu{position:absolute;left:0;z-index:61;width:min(320px,88vw);display:none;padding:0;
+  background:#ececec;
+  bottom:calc(54px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#startMenu.on{display:flex;flex-direction:column;
+  height:min(640px,calc(100dvh - 62px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))))}
+#startMenu .menuUser{background:linear-gradient(180deg,#fdfdfd,#e6e6e6);
+  display:flex;align-items:center;gap:14px;padding:10px 14px;
+  border-bottom:3px solid #9a9a9a;flex:none}
+#avatarBtn{width:62px;height:62px;flex:none;padding:0;background:#dfe7ec;
+  border:2px solid;border-color:#fff #8a97a0 #8a97a0 #fff}
+#avatarBtn:active{border-color:#8a97a0 #fff #fff #8a97a0}
+#avatarBtn img{width:100%;height:100%;display:block;image-rendering:pixelated}
+#userName{flex:1;min-width:0;background:transparent;border:none;outline:none;
+  font-family:"Press Start 2P",monospace;font-size:15px;color:#111;
+  text-transform:uppercase;padding:6px 2px}
+#userName:focus{background:#fff;box-shadow:inset 2px 2px 0 #808080}
+#startMenu .menuApps{flex:1;background:#0f7280;overflow-y:auto;padding:8px 4px}
+#startMenu button.item{display:flex;width:100%;gap:11px;align-items:center;background:none;border:none;
+  font-size:22px;padding:5px 12px;text-align:left;color:#fff;white-space:nowrap;
+  text-shadow:2px 2px 0 rgba(0,0,0,.4)}
+#startMenu button.item svg{width:26px;height:26px;flex:none;shape-rendering:crispEdges}
+#startMenu button.item img.px{width:26px;height:26px;flex:none;object-fit:contain;image-rendering:pixelated}
+#startMenu button.item:active{background:#000080;color:#fff}
+@media (hover:hover) and (pointer:fine){
+  #startMenu .menuApps button.item:hover{background:#000080;color:#fff}
+  #startMenu button#broxarItem:hover{background:#dcdcdc}
+}
+#startMenu hr{border:none;border-top:2px groove #35a0ae;margin:5px 8px}
+#startMenu button#broxarItem{background:#f0f0f0;color:#000;font-family:"Press Start 2P",monospace;
+  font-size:17px;padding:10px 14px;gap:16px;text-shadow:none;flex:none;
+  border-top:3px solid #9a9a9a}
+#startMenu button#broxarItem img{width:50px;height:50px;flex:none;image-rendering:pixelated}
+#startMenu button#broxarItem:active{background:#c8c8c8;color:#000}
+
+/* ---------- JANELAS Win98 ---------- */
+.winbox{position:absolute;z-index:10;padding:3px;display:flex;flex-direction:column;
+  max-height:calc(100dvh - 72px)}
+.winbox .title{background:#000080;color:#fff;font-size:22px;padding:3px 4px 3px 10px;
+  display:flex;align-items:center;gap:8px;cursor:grab;touch-action:none;flex:none}
+.winbox.err .title{background:#800000}
+.winbox.cyan .title{background:#00a8a8}
+.winbox.dark .title{background:#800000}
+.winbox .title span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.winbox .title button{width:34px;height:30px;background:#c0c0c0;border:2px solid;
+  border-color:#fff #000 #000 #fff;box-shadow:inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf;
+  font-size:17px;line-height:1;color:#000;padding:0}
+.winbox .title button:active{border-color:#000 #fff #fff #000}
+.winbox .body{padding:12px;overflow:auto;font-size:21px;color:#000}
+.winbox.max{left:0!important;top:0!important;width:100%!important;
+  height:calc(100dvh - 54px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
+.btn{font-size:21px;padding:5px 16px;color:#000;min-height:38px}
+.pad{display:grid;grid-template-columns:repeat(3,58px);gap:5px;justify-content:center;margin-top:10px}
+.pad button{height:52px;font-size:24px;color:#000}
+canvas.game{display:block;margin:0 auto;max-width:100%;touch-action:none;image-rendering:pixelated}
+.score{font-family:"Press Start 2P",monospace;font-size:13px;text-align:center;margin:2px 0 10px}
+.floaty{position:absolute;font-family:"Press Start 2P",monospace;color:#e00000;pointer-events:none;
+  animation:up .8s steps(8) forwards;z-index:5}
+@keyframes up{to{transform:translateY(-70px);opacity:0}}
+
+/* CockClicker — igual ao print/vídeo: janela vermelha "CockClicker",
+   fundo vinho, COCKS CLICKED branco pixelado no topo, cookie fálico
+   laranja de gotas pretas no centro, cabeça do Vin à direita e o
+   leite cinza subindo do fundo conforme clica */
+.winbox.clickerWin .body{background:#4d0006;padding:8px}
+#ckCv{width:min(100%,calc((100dvh - 160px)*1.3913));height:auto;touch-action:none}
+/* Piton — igual à gravação: janela vermelha, título "Piton" preto
+   pixelado, arena vinho escuro com borda de bolinhas laranjas */
+.winbox.pitonWin{background:#c40000}
+.winbox.pitonWin .title{background:#e00000;color:#000;padding:5px 5px 5px 10px;gap:5px;
+  font-family:"Press Start 2P",monospace;font-size:clamp(9px,2.6vw,14px)}
+.winbox.pitonWin .title button{width:28px;height:28px;flex:none;border:2px solid #000;
+  box-shadow:inset -2px -2px 0 rgba(0,0,0,.35),inset 2px 2px 0 rgba(255,255,255,.45);
+  font-size:15px;font-weight:bold;color:#000}
+.winbox.pitonWin .title button[data-a="max"]{background:#ff8c1a}
+.winbox.pitonWin .title button[data-a="close"]{background:#a80000;color:#fff}
+.winbox.pitonWin .body{padding:8px;background:#2b0008;flex:1;display:flex;
+  align-items:center;justify-content:center;overflow:hidden}
+#snCv{width:min(100%,calc((100dvh - 160px)*1.3636));height:auto;cursor:pointer}
+/* Penetris — igual ao print: janela vermelha, título "Penetris"
+   preto pixelado, arena branca larga com borda de bolinhas
+   laranjas (herda o título/botões do Piton) */
+.winbox.penetrisWin .body{background:#fff;padding:8px}
+#ptCv{width:min(100%,calc((100dvh - 160px)*1.5238));height:auto}
+/* Pint — igual à gravação: título ciano com salvar/maximizar/fechar
+   coloridos no topo direito, barra lateral cinza à esquerda com
+   slider de espessura, lápis e borracha em forma de pinto e a
+   grade de cores embaixo; o resto é a folha branca */
+.winbox.pintWin{height:min(660px,calc(100dvh - 86px))}
+.winbox.pintWin .title{background:#00bfc6;color:#000;padding:5px 5px 5px 10px;gap:5px;
+  font-family:"Press Start 2P",monospace;font-size:clamp(8px,2.3vw,13px)}
+.winbox.pintWin .title button{width:27px;height:27px;flex:none;display:grid;place-items:center;
+  border:2px solid #000;box-shadow:inset -2px -2px 0 rgba(0,0,0,.35),inset 2px 2px 0 rgba(255,255,255,.45);
+  font-size:15px;font-weight:bold;color:#000}
+.winbox.pintWin .title button:active{box-shadow:inset 2px 2px 0 rgba(0,0,0,.35)}
+.winbox.pintWin .title .pintSaveBtn{background:#2456e0}
+.winbox.pintWin .title .pintSaveBtn svg{width:17px;height:17px;shape-rendering:crispEdges}
+.winbox.pintWin .title button[data-a="max"]{background:#ff8c1a}
+.winbox.pintWin .title button[data-a="close"]{background:#e00000;color:#fff}
+.winbox.pintWin .body{padding:0;display:flex;flex:1;min-height:0;overflow:hidden;background:#7f7f7f}
+.pintSide{width:54px;flex:none;background:#7f7f7f;border-right:2px solid #4d4d4d;
+  display:flex;flex-direction:column;align-items:center;padding:9px 4px;gap:9px}
+.pintSlider{position:relative;width:44px;height:122px;flex:none;touch-action:none;outline:none}
+.pintSlider .pintTrack{position:absolute;left:50%;top:4px;bottom:4px;width:4px;margin-left:-2px;
+  background:#1c1c1c;box-shadow:2px 0 0 #b5b5b5}
+.pintSlider .pintThumb{position:absolute;left:50%;width:30px;height:13px;background:#f4f4f4;
+  border:2px solid #000;box-shadow:inset -2px -2px 0 #9a9a9a;transform:translate(-50%,-50%)}
+.pintSlider:focus-visible .pintThumb{outline:2px dotted #fff;outline-offset:2px}
+.pintTool{width:44px;height:44px;flex:none;padding:0;background:#7f7f7f;overflow:hidden;
+  border:2px solid;border-color:#b8b8b8 #3d3d3d #3d3d3d #b8b8b8;display:grid;place-items:center}
+.pintTool.sel{background:#666;border-color:#3d3d3d #e8e8e8 #e8e8e8 #3d3d3d;
+  box-shadow:inset 0 0 0 2px #f0f0f0}
+.pintTool .toolArt{display:block;width:34px;height:42px;overflow:hidden;pointer-events:none}
+.pintTool .toolArt img{width:34px;height:55px;display:block;margin-top:-18px;image-rendering:pixelated}
+.pintTool[data-tool="lapis"] .toolArt{transform:rotate(-38deg)}
+.pintTool[data-tool="borracha"] .toolArt{transform:rotate(38deg)}
+.pintColors{display:grid;grid-template-columns:22px 22px;flex:none;border:1px solid #222}
+.pintColors button{width:22px;height:22px;padding:0;border:1px solid #222;position:relative}
+.pintColors button.sel{box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px #000;z-index:1}
+.pintCanvasWrap{flex:1;min-width:0;position:relative;background:#fff}
+#pintCanvas{position:absolute;inset:0;background:#fff;width:100%;height:100%;
+  touch-action:none;display:block}
+/* cursor dentro do Pint: o pinto CIANO pixelado com sombra preta.
+   Em pé no modo normal; desenhando, inclina igual ao vídeo com a
+   ponta no ponto do traço e um circulozinho do tamanho da
+   espessura; na borracha ele é rosa, igual borracha de verdade */
+#pinCursor .pinTip{position:absolute;left:50%;top:35%;width:12px;height:12px;
+  border:2px solid #000;border-radius:50%!important;transform:translate(-50%,-50%);
+  display:none;box-sizing:border-box}
+#pinCursor.pintMode .pinClick{opacity:0!important}
+#pinCursor.pintMode .pinIn{transform-origin:50% 35%}
+#pinCursor.pintMode.drawing .pinIn{transform:rotate(-125deg)}
+#pinCursor.pintMode.drawing .pinTip{display:block}
+/* ícone do desenho salvo: miniatura de verdade na área de trabalho */
+.icon .art img.thumb{width:46px;height:35px;object-fit:cover;background:#fff;
+  border:2px solid #000;image-rendering:pixelated}
+.icon.novo{animation:pintNovo .5s steps(3) 3}
+@keyframes pintNovo{50%{background:rgba(255,255,255,.75)}}
+/* Medio Player */
+.viz{display:flex;align-items:flex-end;gap:4px;height:64px;background:#000;padding:6px}
+.viz i{flex:1;background:repeating-linear-gradient(0deg,#69f0ae 0 8px,#ffca28 8px 16px,#ff5252 16px 24px);height:12%}
+.playing .viz i{animation:viz .45s steps(4) infinite alternate}
+@keyframes viz{from{height:10%}to{height:92%}}
+.track{display:flex;width:100%;justify-content:space-between;gap:8px;font-size:20px;
+  padding:7px 10px;margin-top:6px;color:#000;text-align:left;font-family:inherit}
+.track.sel{background:#000080;color:#fff}
+#progWrap{height:18px;margin:10px 0;padding:2px;background:#fff}
+#prog{height:100%;width:0;background:repeating-linear-gradient(90deg,#008080 0 12px,#fff 12px 15px)}
+/* Pinto Chuter — igual ao vídeo: janela vermelha "Pinto Chuter",
+   fundo vinho escuro, 3 linhas vermelhas numeradas 1/2/3 dos dois
+   lados, nomes + corações embaixo e a cabeça do Vin no centro.
+   Duelo você x máquina: arrasta pra cima/baixo pra trocar de
+   linha, toca/clica pra atirar a bolinha branca. */
+.winbox.chuterWin .body{background:#16000b;padding:0}
+#chCv{width:min(100%,calc((100dvh - 160px)*1.3913));height:auto;touch-action:none}
+/* Helper / cabeça careca */
+#helperFace{display:grid;place-items:center}
+#helperFace svg{width:120px;height:120px;shape-rendering:crispEdges}
+
+/* BSOD + broxar */
+#bsod{background:#0000aa;color:#fff;padding:8vh 7vw;font-size:clamp(20px,5.4vw,30px);
+  line-height:1.45;cursor:pointer;z-index:95}
+#bsod .tag{background:#aaa;color:#0000aa;display:inline-block;padding:0 14px;font-weight:bold}
+#broxando{display:none;text-align:center;cursor:pointer}
+#broxando.on{display:block;position:fixed;inset:0;z-index:96}
+#broxando.wait{background:#008080;color:#fff}
+#broxando.off{background:#000;color:#ff9a3c}
+#broxando .centerBox{position:absolute;inset:0;display:grid;place-items:center;padding:24px}
+#broxando .big{font-family:"Press Start 2P",monospace;font-size:clamp(15px,4.6vw,25px);line-height:1.9;
+  text-shadow:2px 2px 0 rgba(0,0,0,.45)}
+#broxando small{font-size:22px;color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,.5)}
+#broxando .msgBox{background:#c0c0c0;color:#000;border:2px solid;border-color:#fff #000 #000 #fff;
+  box-shadow:inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf;max-width:min(480px,88vw);padding:3px}
+#broxando .msgBox .t{background:#000080;color:#fff;font-size:21px;text-align:left;padding:3px 10px}
+#broxando .msgBox p{margin:0;padding:16px 18px;font-size:25px;line-height:1.25}
+#broxando.win95img .centerBox{align-items:end;padding-bottom:calc(52px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+
+@media (max-width:640px){
+  .pinkside{width:14px}
+  .icon{width:78px;font-size:14px}
+  .icon .art{height:36px}.icon svg{width:33px;height:33px}.icon img.px{width:36px;height:36px}
+  #vinHelper{width:80px}
+  #vinHelper .cabeca{width:80px;height:105px}
+  #vinBalao{font-size:17px}
+  #icons .icon:nth-child(3),#icons .icon:nth-child(9){left:83%!important}
+  #icons .icon:nth-child(2){left:37%!important}
+  #icons .icon:nth-child(5){top:57%!important}
+  #icons .icon:nth-child(6){left:16%!important}
+  #icons .icon:nth-child(7){left:41%!important}
+  #icons .icon:nth-child(8){left:67%!important}
+  #logo{left:44%}
+  #logo .micro,#logo .name{margin-left:8%}
+  #taskBtns{display:none}
+  #tray{margin-left:auto}
+  #logo{width:76vw;top:41%}
+  #startBtn{font-size:13px;padding:0 10px;gap:7px}
+  #startBtn svg{width:54px;height:38px}
+  #clock{font-size:18px;min-width:62px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>window.ASSET_MAP={};</script><script src="assets1.js"></script><script src="assets2.js"></script><script src="assets3.js"></script><script src="assets4.js"></script><script src="assets5.js"></script><script src="assets6.js"></script><script src="assets7.js"></script></head>
+<body>
+<!-- MOTOR DE ÁUDIO: elementos <audio> nativos no DOM, igual ao XP.
+     Nada de AudioContext/decode/gain no caminho: era esse o ponto
+     único de falha que matou TODOS os sons no iPhone (contexto
+     criado e com resume() tentado antes do toque, na carga da
+     página; se ele nunca chegava a "running", clique, ventoinha,
+     beep, iniciar e Vin retornavam mudos ou ficavam pendentes
+     pra sempre, sem reserva). Aqui cada som é um <audio> e o
+     play() do clique/ventoinha sai direto no gesto do power. -->
+<audio id="auClique" data-asset-src=ASSET_MAP["assets/som-clique.mp3"] preload="auto" playsinline hidden></audio>
+<!-- ventoinha SEM loop: o arquivo antigo tinha 6s em loop e o
+     reinício do loop no iPhone abria um buraco de silêncio bem
+     aos 6s — exatamente quando a linha do DURO aparece na BIOS.
+     Agora é uma faixa contínua de 14,1s, com crossfades internos
+     sem emenda, que atravessa a BIOS e desvanece suave a partir
+     de 10,65s, já dentro do loading, embaixo do som de iniciar. -->
+<audio id="auVentoinha" data-asset-src=ASSET_MAP["assets/som-ventoinha.mp3"] preload="auto" playsinline hidden></audio>
+<audio id="auBeep" data-asset-src=ASSET_MAP["assets/som-beep.mp3"] preload="auto" playsinline hidden></audio>
+<audio id="auIniciar" data-asset-src=ASSET_MAP["assets/som-iniciar.mp3"] preload="auto" playsinline hidden></audio>
+<audio id="auDesligar" data-asset-src=ASSET_MAP["assets/som-desligar.mp3"] preload="auto" playsinline hidden></audio>
+<audio id="auVin" data-asset-src=ASSET_MAP["assets/vin/vin-000.mp3"] preload="auto" playsinline hidden></audio>
+<audio id="auPlayer" data-asset-src=ASSET_MAP["assets/musica-title.mp3"] preload="metadata" playsinline hidden></audio>
+
+<!-- LIGAR: gabinete bege velho vertical (o mesmo do projeto XP), sem
+     texto — só a torre e o botão power. Tocar no power destrava o
+     áudio no iPhone e começa o sistema: BIOS → loading → desktop. -->
+<section id="powerScreen" class="screen on" aria-label="Computador desligado">
+  <div class="towerStage" id="towerStage">
+    <div class="towerShake">
+      <img class="towerImg" data-asset-src=ASSET_MAP["assets/tower-vertical.webp"] alt="">
+      <div id="towerDisplay" aria-hidden="true"></div>
+      <span class="tLed" id="ledCd" aria-hidden="true"></span>
+      <span class="tLed" id="ledHdd" aria-hidden="true"></span>
+      <span class="tLed" id="ledPower" aria-hidden="true"></span>
+      <button id="powerBtn" class="towerBtn" type="button" aria-label="Ligar o Pintows69" aria-pressed="false">
+        <span class="powerPress" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- BIOS: a engraçada, com piadinhas -->
+<section id="bios" class="screen" aria-label="BIOS do Pintows69">
+  <div id="biosLines"></div>
+</section>
+
+<!-- LOADING igual ao vídeo HD: nuvens andando pra frente, logo Pintows69
+     no lugar do Microsoft Windows 95, barrinha alternando embaixo -->
+<section id="loading95" class="screen win95img" aria-label="Carregando o Pintows69">
+  <div class="cloudLayer" aria-hidden="true"></div>
+  <img class="bootLogo" data-asset-src=ASSET_MAP["assets/pintows69-logo-sky.png"] alt="Micro Pintows69">
+  <div class="filetinho" aria-hidden="true"></div>
+</section>
+
+<div id="splash"><div class="labi"><span id="splashHead"></span><span>labipinto...</span></div></div>
+
+<!-- DESKTOP -->
+<section id="desktop" class="screen bg-teal" aria-label="Área de trabalho">
+  <div class="pinkside" id="pinkL"></div><div class="pinkside" id="pinkR"></div>
+
+  <div id="blissArt" aria-hidden="true"><svg viewBox="0 0 800 500" preserveAspectRatio="none" shape-rendering="crispEdges">
+    <rect width="800" height="500" fill="#3a6fd8"/>
+    <g fill="#fff"><rect x="60" y="60" width="130" height="26"/><rect x="90" y="40" width="70" height="22"/>
+    <rect x="430" y="90" width="160" height="28"/><rect x="470" y="68" width="80" height="24"/>
+    <rect x="640" y="40" width="110" height="24"/><rect x="220" y="150" width="100" height="22"/></g>
+    <path d="M0 330 Q260 240 520 310 T800 300 V500 H0Z" fill="#4e9a26"/>
+    <path d="M0 380 Q300 320 800 370 V500 H0Z" fill="#3c7d1c"/>
+  </svg></div>
+
+  <div id="dogArt" aria-hidden="true"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
+    <!-- cachorro grande pixelado + cabeça careca, igual ao wallpaper do vídeo -->
+    <g>
+      <rect x="300" y="70" width="150" height="120" fill="#2b2b2b"/>
+      <rect x="270" y="120" width="80" height="90" fill="#1c1c1c"/>
+      <rect x="255" y="185" width="55" height="34" fill="#111"/>
+      <rect x="420" y="60" width="60" height="130" fill="#3a3a3a"/>
+      <rect x="330" y="180" width="170" height="190" fill="#262626"/>
+      <rect x="345" y="360" width="42" height="140" fill="#1c1c1c"/>
+      <rect x="445" y="360" width="42" height="140" fill="#1c1c1c"/>
+      <rect x="330" y="110" width="26" height="26" fill="#d8cfc0"/>
+      <rect x="338" y="118" width="12" height="12" fill="#000"/>
+      <rect x="285" y="215" width="34" height="16" fill="#c2185b"/>
+    </g>
+    <g id="dogHead"></g>
+  </svg></div>
+
+  <div class="bgArt" id="nuvensArt" aria-hidden="true"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
+    <g fill="#fff"><rect x="70" y="90" width="180" height="34"/><rect x="105" y="62" width="105" height="30"/>
+    <rect x="420" y="60" width="220" height="38"/><rect x="465" y="30" width="125" height="32"/>
+    <rect x="610" y="180" width="160" height="30"/><rect x="645" y="154" width="90" height="28"/>
+    <rect x="180" y="230" width="150" height="28"/><rect x="212" y="206" width="85" height="26"/>
+    <rect x="40" y="360" width="190" height="32"/><rect x="80" y="334" width="105" height="28"/>
+    <rect x="520" y="350" width="200" height="34"/><rect x="562" y="322" width="115" height="30"/></g>
+    <g fill="#d8f2fc"><rect x="70" y="116" width="180" height="8"/><rect x="420" y="90" width="220" height="8"/>
+    <rect x="610" y="202" width="160" height="8"/><rect x="40" y="384" width="190" height="8"/>
+    <rect x="520" y="376" width="200" height="8"/></g>
+  </svg></div>
+
+  <div class="bgArt" id="dunasArt" aria-hidden="true"><svg viewBox="0 0 800 500" preserveAspectRatio="none" shape-rendering="crispEdges">
+    <rect width="800" height="215" fill="#7ec8e8"/>
+    <g fill="#fff"><rect x="90" y="60" width="130" height="24"/><rect x="120" y="40" width="72" height="22"/>
+    <rect x="540" y="90" width="150" height="26"/><rect x="578" y="68" width="80" height="24"/></g>
+    <rect x="660" y="36" width="52" height="52" fill="#ffd21a"/>
+    <path d="M0 240 Q220 175 460 232 T800 225 V500 H0Z" fill="#e8c87a"/>
+    <path d="M0 330 Q280 265 560 322 T800 315 V500 H0Z" fill="#d9ae55"/>
+    <path d="M0 425 Q320 370 800 418 V500 H0Z" fill="#c2943c"/>
+  </svg></div>
+
+  <div class="bgArt" id="flamengoArt" aria-hidden="true"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges">
+    <rect width="800" height="500" fill="#f4f4f4"/>
+    <text x="400" y="130" text-anchor="middle" font-family="VT323,monospace" font-size="118"
+      font-weight="bold" fill="#d40000" transform="rotate(-2 400 110)">FLAMENGO</text>
+    <path d="M300 205 H500 Q492 330 400 392 Q308 330 300 205Z" fill="#111" stroke="#d40000" stroke-width="14"/>
+    <g fill="#111"><circle cx="120" cy="300" r="9"/><circle cx="165" cy="318" r="9"/><circle cx="210" cy="300" r="9"/>
+    <circle cx="590" cy="300" r="9"/><circle cx="635" cy="318" r="9"/><circle cx="680" cy="300" r="9"/>
+    <circle cx="105" cy="185" r="9"/><circle cx="695" cy="175" r="9"/></g>
+    <g stroke="#111" stroke-width="9"><path d="M70 245 L150 228"/><path d="M650 245 L732 228"/>
+    <path d="M80 355 L160 372"/><path d="M640 355 L722 372"/></g>
+  </svg></div>
+
+  <div id="logo" aria-hidden="true">
+    <svg id="logoSvg" viewBox="0 0 360 250" role="img" aria-label="Micro Pintows69"></svg>
+    <div class="micro">Micro</div>
+    <div class="name">Pintows<b>69</b></div>
+  </div>
+
+  <nav id="icons" aria-label="Programas"></nav>
+
+  <!-- HELPER: cabecinha do Vin Diesel recortada do vídeo do Rodrigo;
+       boca fechada/aberta trocando = boquinha cortada estilo South Park -->
+  <div id="vinHelper" data-quem="vin" role="button" tabindex="0" aria-label="Vin Diesel, o helper. Toque pra ele falar, arraste pra mover.">
+    <div id="vinBalao" aria-live="polite"><div id="vinNome">Vin Diesel</div><span id="vinTexto"></span></div>
+    <div class="cabeca" aria-hidden="true">
+      <img class="fechada" data-asset-src=ASSET_MAP["assets/vin-fechada.png"] alt="" draggable="false">
+      <img class="aberta" data-asset-src=ASSET_MAP["assets/vin-aberta.png"] alt="" draggable="false">
+    </div>
+  </div>
+
+  <div id="startMenu" class="bevel" role="menu"></div>
+
+  <footer id="taskbar">
+    <button id="startBtn" class="bevel" aria-haspopup="menu"></button>
+    <div id="taskBtns"></div>
+    <div id="tray">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M16 8q4 4 0 8M18.5 5.5q6 6.5 0 13" fill="none" stroke="#000" stroke-width="2"/></svg>
+      <div id="clock" role="button" tabindex="0" title="Ouvir a hora" aria-label="Relógio: 3:40. Toque pra ouvir a hora.">3:40<br>26/5/21</div>
+    </div>
+  </footer>
+</section>
+<div id="ctxMenu" role="menu" aria-label="Configurações"></div>
+<canvas id="pinTrail" aria-hidden="true"></canvas>
+<div id="pinCursor" aria-hidden="true"><div class="pinIn"></div><div class="pinClick"></div><div class="pinTip"></div></div>
+
+<!-- BSOD -->
+<section id="bsod" class="screen" aria-label="Tela azul">
+  <p style="text-align:center"><span class="tag">Pintows69</span></p>
+  <p>Um erro fatal 0E ocorreu em 0028:C06969 no módulo TESAO.VXD. O sistema ficou excitado demais e precisou deitar um pouco.</p>
+  <p>* Aperte qualquer tecla pra fingir que resolveu<br>* Ou espera uns segundinhos que ele volta sozinho, envergonhado</p>
+  <p style="text-align:center">Aperte uma tecla para continuar <span id="bsodBlink">_</span></p>
+</section>
+
+<!-- BROXAR / desligar: espera, mesma imagem do loading, mensagem aleatória, sem BIOS -->
+<div id="broxando">
+  <div class="cloudLayer" aria-hidden="true"></div>
+  <img class="bootLogo" data-asset-src=ASSET_MAP["assets/pintows69-logo-sky.png"] alt="" aria-hidden="true">
+  <div class="centerBox" id="broxandoCenter">
+    <div>
+      <div class="big" id="broxandoTxt">Broxando...</div>
+      <br><small id="broxandoSub">aguenta firme. ou não.</small>
+    </div>
+  </div>
+  <div class="filetinho" id="broxandoFilete" aria-hidden="true" style="display:none"></div>
+</div>
+
+<script>(function(){var M=window.ASSET_MAP;var vars={"--asset0": "assets/clouds-desktop.jpg", "--asset1": "assets/clouds-mobile.jpg", "--asset2": "assets/wallpaper-bliss.jpg", "--asset3": "assets/wallpaper-dog.jpg", "--asset4": "assets/wallpaper-bliss-mobile.jpg", "--asset5": "assets/wallpaper-dog-mobile.jpg", "--asset6": "assets/wallpaper-desktop.jpg", "--asset7": "assets/wallpaper-mobile.jpg"};for(var v in vars)document.documentElement.style.setProperty(v,'url("'+M[vars[v]]+'")');document.querySelectorAll('[data-asset-src]').forEach(function(e){e.src=M[e.getAttribute('data-asset-src')]});document.querySelectorAll('[data-asset-href]').forEach(function(e){e.href=M[e.getAttribute('data-asset-href')]});})();</script><script>
+"use strict";
+var $=function(s){return document.querySelector(s)};
+
+/* ---------- MOTOR DE ÁUDIO (simples, igual ao XP) ----------
+   CAUSA DA MORTE TOTAL DO SOM: tudo dependia de um único
+   AudioContext criado na carga da página, antes de qualquer
+   toque, com resume() tentado fora do gesto (audioCtx() chamava
+   resume sozinho) e fetch+decodeAudioData dos arquivos. Clique,
+   ventoinha e beep retornavam em silêncio se o contexto não
+   estivesse "running"; o som de iniciar ficava pendente pra
+   sempre esperando esse contexto; a voz do Vin idem, sem cair
+   pra reserva. Um contexto travado = silêncio total, mesmo
+   clicando rápido. E o destrave antigo ainda disparava play
+   mudo + pause em pointerdown, touchend E click, três vezes
+   no mesmo toque, brigando entre si.
+   AGORA: cada som é um <audio> nativo no DOM (ver topo do body).
+   No toque do power, clique e ventoinha tocam com play() direto
+   dentro do gesto — igual ao bootAudio do XP — e os demais
+   elementos são destravados uma única vez, nesse mesmo gesto.
+   Depois disso, BIOS beep, iniciar no loading, Vin e player
+   tocam pelo elemento, sem AudioContext, sem decode, sem gain,
+   sem ducking zerando volume. */
+var poweredOn=false;
+var auClique=$("#auClique"),auVentoinha=$("#auVentoinha"),auBeep=$("#auBeep"),
+    auIniciar=$("#auIniciar"),auDesligar=$("#auDesligar"),auVin=$("#auVin"),
+    mpAudio=$("#auPlayer");
+var somEls={iniciar:auIniciar,desligar:auDesligar};
+var pendingIniciar=false,iniciarJaTocou=false;
+function sessaoPlayback(){
+  /* categoria playback: ignora a chavinha de silencioso, igual XP */
+  try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+}
+function tocaEl(a){
+  if(!a)return null;
+  a.muted=false;
+  try{a.volume=1}catch(e){}
+  var pr=null;
+  try{pr=a.play()}catch(e){}
+  if(pr&&pr.catch)pr.catch(function(){});
+  return pr;
+}
+/* destrave ÚNICO, dentro do gesto do power, de TODOS os elementos
+   que vão tocar depois por timer (beep da BIOS, iniciar no loading,
+   desligar, voz do Vin, player): cada <audio> precisa do SEU play()
+   dentro do gesto no iPhone — destravar um não destrava os outros.
+   E o destrave NÃO pode ser mudo: play() com muted=true é autoplay
+   permitido sem gesto, então o iPhone não registra destrave nenhum
+   e o play() de verdade, minutos depois no loading, é recusado em
+   silêncio (era isso: clique/ventoinha tocavam, iniciar e Vin não).
+   Play SEM mudo + pause() no mesmo instante: registra o gesto em
+   cada elemento e não sai som nenhum. */
+var audioDestravado=false;
+function destravaElementos(){
+  if(audioDestravado)return;
+  audioDestravado=true;
+  sessaoPlayback();
+  [auBeep,auIniciar,auDesligar,auVin,mpAudio].forEach(function(a){
+    if(!a)return;
+    a._wantPlay=false;
+    a.muted=false;
+    try{a.volume=1}catch(e){}
+    try{a.load()}catch(e){} /* já baixa o arquivo pro timer */
+    var pr=null;
+    try{pr=a.play()}catch(e){}
+    try{a.pause();a.currentTime=0}catch(e){}
+    if(pr&&pr.catch)pr.catch(function(){});
+  });
+}
+/* sons de iniciar/desligar: os arquivos extraídos dos vídeos do
+   Rodrigo, tocando direto pelo elemento */
+function playSom(nome,tentativa){
+  var a=somEls[nome];
+  if(!a)return;
+  if(nome==="iniciar"&&iniciarJaTocou)return;
+  tentativa=tentativa||0;
+  a._wantPlay=true;
+  if(tentativa===0){try{a.currentTime=0}catch(e){}}
+  var pr=tocaEl(a);
+  function recusou(){
+    /* iPhone segurou o play: tenta de novo sozinho enquanto a tela
+       de loading (ou a de broxar) estiver na frente, e também fica
+       pendente pro próximo toque. Nunca desiste em silêncio. */
+    if(nome==="iniciar")pendingIniciar=true;
+    if(tentativa<8)setTimeout(function(){
+      if(nome==="iniciar"&&iniciarJaTocou)return;
+      if(!a.paused&&a.currentTime>0)return; /* já está tocando */
+      playSom(nome,tentativa+1);
+    },800);
+  }
+  if(pr&&pr.then)pr.then(function(){
+    if(nome==="iniciar"){pendingIniciar=false;iniciarJaTocou=true}
+  }).catch(recusou);
+  else if(nome==="iniciar"){pendingIniciar=false;iniciarJaTocou=true}
+}
+function somIniciar(){playSom("iniciar")}
+function somDesligar(){playSom("desligar")}
+function flushPendingIniciar(){
+  if(pendingIniciar&&!iniciarJaTocou){pendingIniciar=false;somIniciar()}
+}
+/* toque depois do power tenta de novo o que ficou pendente.
+   O Vin só é retomado no click (depois dos handlers do alvo):
+   retomar no pointerdown fazia a frase velha começar e o clique
+   no ícone interromper ela no mesmo toque, e ele ficava travado
+   na frase de chegada sem falar a nova. */
+function retentaPendentes(){
+  sessaoPlayback();
+  flushPendingIniciar();
+}
+document.addEventListener("pointerdown",retentaPendentes,{passive:true});
+document.addEventListener("click",function(){
+  retentaPendentes();
+  if(typeof vinFlushPendente==="function")vinFlushPendente();
+});
+document.addEventListener("keydown",retentaPendentes);
+/* barulho do computador: clique do power + ventoinha contínua,
+   arquivos tocando pelo elemento, direto no gesto.
+   A ventoinha NÃO é mais loop de 6s: aquele reinício caía bem
+   na linha do DURO e abria um silêncio estranho no meio da BIOS.
+   A faixa atual (14,1s) já vem com crossfades internos sem
+   emenda e com o fade-out gravado a partir de 10,65s — ou seja,
+   ela atravessa a BIOS inteira, entra no loading junto com o
+   som de iniciar e some suave por baixo dele, sem corte seco.
+   O fade vai gravado no arquivo porque no iPhone o volume do
+   <audio> não é ajustável por JS (só no botão físico). */
+var FAN_FADE_EM=10.65; /* segundo do arquivo onde o fade começa */
+var fanLigada=false,fanPauseTimer=null;
+function startFan(){
+  if(fanLigada||biosDone||!poweredOn)return;
+  fanLigada=true;
+  if(fanPauseTimer){clearTimeout(fanPauseTimer);fanPauseTimer=null}
+  try{auVentoinha.currentTime=0}catch(e){}
+  tocaEl(auVentoinha);
+}
+function stopFan(){
+  /* chamado quando o loading entra: NÃO pausa na hora (era o
+     corte seco). No tempo normal a faixa já está chegando no
+     fade gravado; se ele pulou a BIOS tocando na tela, busca
+     direto o ponto do fade pra ventoinha desvanecer junto com
+     a entrada do som de iniciar, que mascara a busca. Só pausa
+     depois que o fade acabou e já é silêncio. */
+  if(!fanLigada)return;
+  fanLigada=false;
+  try{
+    if(Math.abs(auVentoinha.currentTime-FAN_FADE_EM)>0.6)
+      auVentoinha.currentTime=FAN_FADE_EM;
+  }catch(e){}
+  fanPauseTimer=setTimeout(function(){
+    fanPauseTimer=null;
+    try{auVentoinha.pause()}catch(e){}
+  },3400);
+}
+var cliquePowerFeito=false;
+function cliquePower(){
+  if(cliquePowerFeito)return;
+  cliquePowerFeito=true;
+  try{auClique.currentTime=0}catch(e){}
+  tocaEl(auClique);
+}
+/* beep: arquivo de 880Hz, playbackRate muda o tom (sem preservar
+   pitch) — POST da BIOS e beepzinhos da interface, sem oscilador */
+function beep(f,d,type){
+  if(!auBeep)return;
+  auBeep._wantPlay=true;
+  try{
+    auBeep.preservesPitch=false;
+    auBeep.webkitPreservesPitch=false;
+    auBeep.playbackRate=Math.min(3,Math.max(.3,(f||880)/880));
+    auBeep.currentTime=0;
+  }catch(e){}
+  tocaEl(auBeep);
+}
+function show(id){document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("on")});
+  $("#"+id).classList.add("on");
+  /* cursor só com o sistema ligado (desktop) */
+  document.body.classList.toggle("system-on",id==="desktop");
+  if(id!=="desktop"){var tr=$("#pinTrail");
+    if(tr)tr.getContext("2d").clearRect(0,0,tr.width,tr.height);
+    var cm=$("#ctxMenu");if(cm)cm.classList.remove("on")}}
+
+/* ===== cabeça careca pixelada (helper / wallpaper / labipinto) ===== */
+function headSVG(skin,shirt){
+  skin=skin||"#d9a066";shirt=shirt||"#222";
+  return '<svg viewBox="0 0 100 100" shape-rendering="crispEdges" aria-hidden="true">'+
+  '<rect x="30" y="6" width="40" height="10" fill="'+skin+'"/>'+
+  '<rect x="22" y="16" width="56" height="34" fill="'+skin+'"/>'+
+  '<rect x="26" y="50" width="48" height="22" fill="'+skin+'"/>'+
+  '<rect x="34" y="72" width="32" height="10" fill="'+skin+'"/>'+
+  '<rect x="18" y="34" width="8" height="16" fill="'+skin+'"/>'+
+  '<rect x="74" y="34" width="8" height="16" fill="'+skin+'"/>'+
+  '<rect x="34" y="38" width="9" height="6" fill="#111"/>'+
+  '<rect x="57" y="38" width="9" height="6" fill="#111"/>'+
+  '<rect x="32" y="32" width="13" height="4" fill="#3a2a1a"/>'+
+  '<rect x="55" y="32" width="13" height="4" fill="#3a2a1a"/>'+
+  '<rect x="46" y="46" width="8" height="12" fill="#b97f45"/>'+
+  '<rect x="40" y="64" width="20" height="4" fill="#7a4a28"/>'+
+  '<rect x="24" y="84" width="52" height="16" fill="'+shirt+'"/></svg>';
+}
+$("#splashHead").innerHTML=headSVG("#c98d54","#111");
+$("#dogHead").innerHTML='<g transform="translate(585,120) scale(1.5)">'+
+  headSVG().replace(/<\/?svg[^>]*>/g,"")+'</g>';
+
+/* ===== logo fálico: quadradinhos coloridos + janela 4 cores ===== */
+(function buildLogo(){
+  var cols=["#ff7a1a","#111","#00c8c8","#ffd21a","#111","#1a9be0","#ff7a1a","#111","#00c8c8","#7ac74f"];
+  var s="",seed=7;
+  function rnd(){seed=(seed*37+11)%97;return seed/97}
+  /* haste curva subindo pra esquerda, feita de quadradinhos */
+  for(var t=0;t<12;t++){
+    var cx=202-t*13, cy=132-t*9-Math.sin(t/11*Math.PI)*14;
+    var half=t>9?1:2; /* afina na ponta */
+    for(var k=-half;k<=half;k++){
+      var x=cx+k*9, y=cy+k*13.5;
+      var c=(t%3===2&&k!==0)?"#111":cols[Math.floor(rnd()*cols.length)];
+      if(t>10)c=["#ff7a1a","#ff9a3c","#111"][Math.abs(k)%3];
+      s+='<rect x="'+(x-9.5)+'" y="'+(y-9.5)+'" width="19" height="19" fill="'+c+'" stroke="#000" stroke-width="2.5"/>';
+    }
+  }
+  /* cabeça: janela colorida de 4 lobos com contorno preto grosso */
+  s+='<g transform="rotate(24 258 150)">'+
+    '<path d="M258 150 L258 84 Q258 62 232 66 Q204 72 208 108 Q211 140 258 150Z" fill="#ff7a1a" stroke="#000" stroke-width="9"/>'+
+    '<path d="M258 150 L258 84 Q258 62 284 66 Q312 72 308 108 Q305 140 258 150Z" fill="#7ac74f" stroke="#000" stroke-width="9"/>'+
+    '<path d="M258 150 L258 216 Q258 238 232 234 Q204 228 208 192 Q211 160 258 150Z" fill="#1a9be0" stroke="#000" stroke-width="9"/>'+
+    '<path d="M258 150 L258 216 Q258 238 284 234 Q312 228 308 192 Q305 160 258 150Z" fill="#ffd21a" stroke="#000" stroke-width="9"/>'+
+    '</g>';
+  $("#logoSvg").innerHTML=s;
+})();
+
+/* ---------- BIOS engraçada -> loading 95 -> desktop ---------- */
+var BIOS_LINES=[
+ '<span class="biosHead">Micro Pintows69 BIOS v6.9</span> — Energy Star? Nunca ouvi falar.',
+ 'CPU: Pentium do Tesão 69MHz ............ <span class="ok">OK</span>',
+ 'Memória RAM: 69 MB (suficiente pra época, relaxa)',
+ 'Detectando HD: C:\PINTAO .............. <span class="ok">OK</span>',
+ 'Testando a firmeza do sistema .......... <span class="hot">DURO</span>',
+ 'Placa de vídeo: 69 cores, todas safadas . <span class="ok">OK</span>',
+ 'Teclado detectado. Mouse? Também. O resto é imaginação.',
+ 'Iniciando o Pintows69<span class="cursorBlink">_</span>'
+];
+var biosDone=false,biosStarted=false,biosTimers=[];
+/* sem pressa: cada linha da BIOS espera o seu tempinho, igual PC velho */
+var biosPausas=[250,850,1100,850,1000,850,1100,900];
+function startBios(){
+  if(biosStarted)return;biosStarted=true;
+  var biosT=100;
+  BIOS_LINES.forEach(function(line,i){
+    biosT+=biosPausas[i]||900;
+    biosTimers.push(setTimeout(function(){
+      var d=document.createElement("div");d.innerHTML=line;$("#biosLines").appendChild(d);
+      if(i===0)beep(880,.16); /* beep do POST, com a ventoinha já rodando */
+    },biosT));
+  });
+  /* terminou de escrever, respira mais um pouco antes do loading */
+  biosTimers.push(setTimeout(finishBios,biosT+1600));
+}
+function finishBios(){
+  if(biosDone||!biosStarted)return;biosDone=true;
+  stopFan();
+  biosTimers.forEach(clearTimeout);
+  show("loading95");
+  /* som de iniciar AQUI, na tela de loading: céu, logo Pintows69
+     e a barrinha embaixo carregando — não depois, no desktop.
+     Como o power já destravou o elemento, ele toca na hora,
+     sem precisar tocar em volume nem em nada. */
+  somIniciar();
+  /* tela de loading com calma, filetinho frio passando embaixo */
+  setTimeout(finishLoading,5600);
+}
+/* ---------- LIGAR: o toque no power destrava tudo ---------- */
+function ligarSistema(){
+  if(poweredOn)return;poweredOn=true;
+  var st=$("#towerStage"),pb=$("#powerBtn"),lp=$("#ledPower"),
+      cd=$("#ledCd"),hdd=$("#ledHdd"),dp=$("#towerDisplay");
+  pb.classList.add("pressed"); /* botão afunda e trava pra dentro */
+  pb.setAttribute("aria-pressed","true");
+  st.classList.add("running","spinup"); /* gabinete vibra na partida */
+  try{if(navigator.vibrate)navigator.vibrate(16)}catch(e){}
+  /* DENTRO do gesto, igual ao XP: play() direto do clique e da
+     ventoinha, e o destrave único dos demais elementos. É isso
+     que libera beep da BIOS, iniciar no loading, Vin e player
+     pros timers que vêm depois — sem depender de AudioContext. */
+  sessaoPlayback();
+  cliquePower();
+  startFan();
+  destravaElementos();
+  /* luzinhas no ritmo da partida, igual ao gabinete do XP */
+  setTimeout(function(){lp.classList.add("on")},60);
+  setTimeout(function(){dp.classList.add("lit","flicker")},150);
+  setTimeout(function(){dp.classList.remove("flicker")},700);
+  [[230,310],[470,540]].forEach(function(w){ /* queda de tensão */
+    setTimeout(function(){lp.classList.add("sag")},w[0]);
+    setTimeout(function(){lp.classList.remove("sag")},w[1]);
+  });
+  [[300,560],[760,1040],[1280,1620]].forEach(function(w){ /* CD procura o disco */
+    setTimeout(function(){cd.classList.add("on")},w[0]);
+    setTimeout(function(){cd.classList.remove("on")},w[1]);
+  });
+  [[190,430],[540,790],[920,1260],[1420,1640],[1780,2100]].forEach(function(w){
+    setTimeout(function(){hdd.classList.add("blink")},w[0]); /* HD lendo */
+    setTimeout(function(){hdd.classList.remove("blink")},w[1]);
+  });
+  setTimeout(function(){st.classList.remove("spinup")},1500);
+  /* gabinete ligado e fazendo barulho: aí sim a BIOS entra */
+  setTimeout(function(){show("bios");startBios()},1950);
+}
+$("#powerBtn").addEventListener("click",ligarSistema);
+var loadingDone=false;
+function finishLoading(){
+  if(loadingDone)return;loadingDone=true;
+  show("desktop");
+  vinPreloadTudo(); /* frases do Vin pra memória, sem tocar na entrada */
+  /* o Vin entra falando logo depois de o desktop abrir */
+  setTimeout(function(){vinLiga(true,
+    "Família! Cheguei. Me arrasta pra onde quiser e toca em mim pra eu falar.")},1400);
+}
+$("#bios").addEventListener("click",finishBios);
+$("#loading95").addEventListener("click",function(){if(biosDone)finishLoading()});
+
+/* ---------- ÍCONES pixelados, posições do print ---------- */
+function svgIcon(kind){
+  /* ícones que o Rodrigo refez e mandou (fundo branco/quadriculado
+     removido, transparente); o Piton foi redesenhado fiel à
+     referência pequena dele: cobra em "2", linguinha e bolinhas
+     vermelhas com azul no vão */
+  var px={tetris:"icon-penetris",gun:"icon-chuter",paint:"icon-pint",
+          snake:"icon-piton",blob:"icon-clicker",bean:"icon-faloguys",
+          player:"icon-player"}; /* Medio Player: ícone aprovado pelo Rodrigo */
+  if(px[kind])return '<img class="px" data-asset-src="assets/'+px[kind]+'.png" alt="" draggable="false">';
+  var m={
+   trash:'<svg viewBox="0 0 50 50"><rect x="14" y="4" width="22" height="7" fill="#e00000"/><rect x="9" y="11" width="32" height="6" fill="#b00000"/><path d="M13 17h24l-3 29H16z" fill="#e00000"/><rect x="20" y="21" width="4" height="20" fill="#800000"/><rect x="27" y="21" width="4" height="20" fill="#800000"/></svg>',
+   tetris:'<svg viewBox="0 0 50 50" fill="#bfefff" stroke="#008080" stroke-width="2.5"><rect x="20" y="3" width="11" height="11"/><rect x="20" y="16" width="11" height="11"/><rect x="6" y="31" width="11" height="11"/><rect x="20" y="31" width="11" height="11"/><rect x="34" y="31" width="11" height="11"/></svg>',
+   gun:'<svg viewBox="0 0 50 50"><path d="M8 10h28l8 10H26l-4 20h-11l4-20H8z" fill="#1a2fb0"/><rect x="8" y="10" width="28" height="7" fill="#2b4be0"/><circle cx="42" cy="12" r="6" fill="#e00000"/><rect x="13" y="34" width="9" height="7" fill="#ff7a1a"/></svg>',
+   paint:'<svg viewBox="0 0 50 50"><rect x="15" y="5" width="26" height="30" fill="#fff" stroke="#000" stroke-width="2.5"/><rect x="20" y="11" width="5" height="5" fill="#e00000"/><rect x="29" y="10" width="5" height="5" fill="#1a9be0"/><rect x="25" y="19" width="5" height="5" fill="#ffd21a"/><path d="M8 44q-4-16 12-24l6 7q-10 6-9 14z" fill="#1a2fb0"/><rect x="30" y="32" width="14" height="6" fill="#ffd21a"/><rect x="36" y="38" width="5" height="9" fill="#e00000"/></svg>',
+   spiral:'<svg viewBox="0 0 50 50"><g transform="rotate(14 25 25)"><rect x="8" y="8" width="34" height="34" fill="#e83a1a" stroke="#7f1400" stroke-width="2.5"/><path d="M25 25m-3 0a3 3 0 1 1 6 0a7 7 0 1 1-14 0a12 12 0 1 1 24 0" fill="none" stroke="#8f1d00" stroke-width="3.5"/></g></svg>',
+   snake:'<svg viewBox="0 0 50 50"><path d="M38 8q8 10-4 15t-16 8q-9 6 0 11h16" fill="none" stroke="#c40000" stroke-width="9"/><circle cx="39" cy="8" r="6" fill="#e00000"/><rect x="41" y="5" width="3" height="3" fill="#fff"/><circle cx="38" cy="43" r="5" fill="#e00000"/></svg>',
+   blob:'<svg viewBox="0 0 50 50"><path d="M25 4q10 8 6 17 12 2 11 12t-12 9q-2 7-9 5t-7-9q-11-1-10-11t11-9q-1-10 10-14z" fill="#c97a2e" stroke="#5d2d05" stroke-width="2.5"/><circle cx="20" cy="18" r="3.4" fill="#4a2403"/><circle cx="33" cy="30" r="3.4" fill="#4a2403"/><circle cx="19" cy="36" r="2.8" fill="#4a2403"/><circle cx="28" cy="12" r="2.4" fill="#4a2403"/></svg>',
+   bean:'<svg viewBox="0 0 50 50"><path d="M16 14q0-8 9-8t9 8v24q0 8-9 8t-9-8z" fill="#e91e63" stroke="#7a0030" stroke-width="2.5"/><ellipse cx="25" cy="19" rx="7.5" ry="6" fill="#fff"/><rect x="21" y="17" width="3" height="4" fill="#111"/><rect x="27" y="17" width="3" height="4" fill="#111"/><path d="M14 30q-6 4-2 10M36 30q6 4 2 10" stroke="#c2185b" stroke-width="6" fill="none"/></svg>',
+   file:'<svg viewBox="0 0 50 50"><path d="M12 4h18l9 10v32H12z" fill="#fff" stroke="#000" stroke-width="2.5"/><path d="M30 4v10h9" fill="#ffd21a" stroke="#000" stroke-width="2.5"/><path d="M17 32q6-12 12 0t6-8" stroke="#e00000" stroke-width="3.5" fill="none"/></svg>',
+   broxar:'<svg viewBox="0 0 50 50"><rect x="6" y="6" width="38" height="38" fill="#e00000"/><path d="M25 25m-3 0a3 3 0 1 1 6 0a7 7 0 1 1-14 0a12 12 0 1 1 24 0" fill="none" stroke="#7f0000" stroke-width="3.5"/></svg>'
+  };
+  return m[kind]||"";
+}
+/* x,y em % — conferido no print do Rodrigo */
+var APPS=[
+ {id:"trash",   label:"Lixeira",              art:"trash",  x:16,y:3},
+ {id:"penetris",label:"Penetris.sex",         art:"tetris", x:34,y:3},
+ {id:"chuter",  label:"Pinto<br>Chuter.sex",  art:"gun",    x:85,y:3},
+ {id:"pint",    label:"Pint.sex",             art:"paint",  x:16,y:27},
+ {id:"labipinto",label:"Labipinto.sex",       art:"spiral", x:16,y:52},
+ {id:"piton",   label:"Piton.sex",            art:"snake",  x:22,y:76},
+ {id:"clicker", label:"CockClicker.sex",      art:"blob",   x:44,y:76},
+ {id:"faloguys",label:"Faloguys.sex",         art:"bean",   x:66,y:76},
+ {id:"media",   label:"Pintows<br>Medio<br>Player.sex",art:"player",x:86,y:64}
+];
+var iconsEl=$("#icons"),iconEls={};
+/* arrastar livre: um toque abre, arrastar move e a posição fica
+   onde ele soltou (na sessão). Só vira arrasto depois de andar
+   9px, pra o toque único continuar abrindo de primeira. */
+function tornaArrastavel(el,aoSoltar){
+  var ini=null,arrastou=false;
+  el.addEventListener("pointerdown",function(e){
+    if(e.pointerType==="mouse"&&e.button!==0)return;
+    var r=el.getBoundingClientRect();
+    ini={x:e.clientX,y:e.clientY,centroX:r.left+r.width/2,topo:r.top,
+         dx:e.clientX-(r.left+r.width/2),dy:e.clientY-r.top,larg:r.width,alt:r.height};
+    arrastou=false;
+  });
+  /* move/up no documento: arrasto rápido de mouse não escapa do ícone */
+  document.addEventListener("pointermove",function(e){
+    if(!ini)return;
+    if(!arrastou&&Math.hypot(e.clientX-ini.x,e.clientY-ini.y)<9)return;
+    if(!arrastou){arrastou=true;el.classList.add("arrastando");
+      try{el.setPointerCapture(e.pointerId)}catch(err){}}
+    var cx=Math.min(Math.max(e.clientX-ini.dx,ini.larg/2-6),window.innerWidth-ini.larg/2+6);
+    var topo=Math.min(Math.max(e.clientY-ini.dy,0),window.innerHeight-ini.alt-58);
+    /* !important inline vence as posições fixas do mobile */
+    el.style.setProperty("left",cx+"px","important");
+    el.style.setProperty("top",topo+"px","important");
+    if(aoSoltar)aoSoltar(true);
+  });
+  function solta(){
+    if(arrastou){el.dataset.arrastouAte=Date.now()+400;
+      el.classList.remove("arrastando");if(aoSoltar)aoSoltar(false)}
+    ini=null;arrastou=false;
+  }
+  document.addEventListener("pointerup",solta);
+  document.addEventListener("pointercancel",solta);
+}
+APPS.forEach(function(a){
+  var b=document.createElement("button");b.className="icon";
+  b.style.left=a.x+"%";b.style.top=a.y+"%";
+  if(a.hidden)b.style.display="none";
+  b.innerHTML='<span class="art">'+svgIcon(a.art)+'</span><span class="lbl">'+a.label+'</span>';
+  tornaArrastavel(b);
+  b.addEventListener("click",function(){
+    if(Date.now()<(+(b.dataset.arrastouAte||0)))return; /* soltou do arrasto: não abre */
+    beep(1200,.05);openApp(a.id)});
+  iconsEl.appendChild(b);iconEls[a.id]=b;
+});
+
+/* ---------- GERENCIADOR DE JANELAS ---------- */
+var zTop=20,winCount=0,openWins={};
+function makeWin(id,title,html,width,cls){
+  if(openWins[id]){focusWin(openWins[id]);return openWins[id]}
+  var w=document.createElement("div");w.className="winbox bevel"+(cls?" "+cls:"");
+  var vw=Math.min(width||380,window.innerWidth-14);
+  w.style.width=vw+"px";
+  var off=(winCount++%5)*24;
+  w.style.left=Math.max(4,(window.innerWidth-vw)/2+off-36)+"px";
+  w.style.top=(36+off)+"px";
+  w.innerHTML='<div class="title"><span>'+title+'</span>'+
+    '<button data-a="max" aria-label="Maximizar">▢</button>'+
+    '<button data-a="close" aria-label="Fechar">✕</button></div><div class="body">'+html+'</div>';
+  $("#desktop").appendChild(w);
+  openWins[id]=w;focusWin(w);refreshTasks();
+  w.addEventListener("pointerdown",function(){focusWin(w)});
+  w.querySelector('[data-a="close"]').addEventListener("click",function(e){e.stopPropagation();closeWin(id);
+    /* Pint: fala o nome do programa, igual ao "Abrindo Pint.sex." —
+       o título da janela não tem frase gravada na voz do Vin */
+    vinNarra("Fechou "+(id==="pint"?"Pint.sex":title)+".")});
+  w.querySelector('[data-a="max"]').addEventListener("click",function(e){e.stopPropagation();
+    var max=w.classList.toggle("max");
+    vinNarra(max?"Janela maximizada.":"Janela restaurada.")});
+  var bar=w.querySelector(".title"),drag=null;
+  bar.addEventListener("pointerdown",function(e){
+    if(e.target.tagName==="BUTTON"||w.classList.contains("max"))return;
+    drag={x:e.clientX-w.offsetLeft,y:e.clientY-w.offsetTop};
+    try{bar.setPointerCapture(e.pointerId)}catch(err){}
+  });
+  bar.addEventListener("pointermove",function(e){
+    if(!drag)return;
+    w.style.left=Math.min(Math.max(-vw+90,e.clientX-drag.x),window.innerWidth-70)+"px";
+    w.style.top=Math.min(Math.max(0,e.clientY-drag.y),window.innerHeight-110)+"px";
+  });
+  bar.addEventListener("pointerup",function(){drag=null});
+  return w;
+}
+function focusWin(w){w.style.zIndex=++zTop}
+function closeWin(id){var w=openWins[id];if(w){w.remove();delete openWins[id];refreshTasks();beep(600,.05);
+  if(id==="media"&&typeof mpAudio!=="undefined")mpAudio.pause()}}
+function refreshTasks(){
+  var t=$("#taskBtns");t.innerHTML="";
+  Object.keys(openWins).forEach(function(id){
+    if(id.indexOf("err")===0)return;
+    var b=document.createElement("button");
+    b.textContent=openWins[id].querySelector(".title span").textContent;
+    b.addEventListener("click",function(){focusWin(openWins[id])});
+    t.appendChild(b);
+  });
+}
+
+/* ---------- ERROS / BSOD ---------- */
+var errN=0;
+var errTitles=["Erro inesperado","TESAO.VXD","Ele caiu!","Ops...","Falha na ereção do sistema","DLL sumiu"];
+var errMsgs=[
+ "O programa brochou no meio da operação. Tenta de novo com mais carinho.",
+ "Não foi possível levantar o servidor. Ele tá cansado hoje.",
+ "Erro 69: o arquivo entrou no lugar errado.",
+ "A operação foi interrompida porque alguém bateu na porta.",
+ "Memória insuficiente pra tanta safadeza.",
+ "O sistema gozou de alegria e esqueceu o que tava fazendo."
+];
+function spawnError(title,msg,onLogin){
+  errN++;
+  if(errN>=12&&!onLogin){errN=0;bsod();return}
+  var titulo=title||errTitles[errN%errTitles.length];
+  var texto=msg||errMsgs[errN%errMsgs.length];
+  var id="err"+Date.now()+errN;
+  var w=makeWin(id,titulo,
+    '<div style="display:flex;gap:12px;align-items:flex-start">'+
+    '<span style="font-size:42px;line-height:1;color:#e00000">⛔</span>'+
+    '<p style="margin:4px 0">'+texto+'</p></div>'+
+    '<p style="text-align:center"><button class="btn bevel" data-ok>OK, foi mal</button></p>',330,"err");
+  if(onLogin)document.body.appendChild(w);
+  w.style.left=(16+Math.random()*Math.max(24,window.innerWidth-360))+"px";
+  w.style.top=(44+Math.random()*Math.max(36,window.innerHeight-330))+"px";
+  w.querySelector("[data-ok]").addEventListener("click",function(){closeWin(id);if(errN>0)errN--});
+  beep(220,.18,"sawtooth");
+  vinNarra("Erro: "+titulo+". "+texto);
+}
+var bsodTimer=null;
+function bsod(){
+  Object.keys(openWins).forEach(function(id){if(id.indexOf("err")===0)closeWin(id)});
+  show("bsod");beep(140,.5,"sawtooth");
+  vinFala("Tela azul! O sistema ficou excitado demais e precisou deitar um pouco.");
+  clearTimeout(bsodTimer);bsodTimer=setTimeout(backFromBsod,7000);
+}
+function backFromBsod(){clearTimeout(bsodTimer);show("desktop");
+  openHelper("Pronto, voltei. Foi só um sustinho, acontece com todo sistema.")}
+$("#bsod").addEventListener("click",backFromBsod);
+setInterval(function(){var b=$("#bsodBlink");if(b)b.style.visibility=b.style.visibility==="hidden"?"visible":"hidden"},500);
+setInterval(function(){if($("#desktop").classList.contains("on")&&Math.random()<.5)spawnError()},75000);
+
+/* ---------- CONFIGURAÇÕES: sem barra fixa — segura 1s na tela ou botão direito ---------- */
+/* só os três papéis: o logo teal, o cachorro e a Bliss pixelada */
+var bgs=["bg-teal","bg-dog","bg-bliss"],bgN=0;
+var bgNomes=["logo do Pintows69","cachorro","Bliss pixelada"];
+function mudarBg(){
+  bgN=(bgN+1)%bgs.length;
+  $("#desktop").className="screen on "+bgs[bgN];
+  beep(900,.06);
+  vinNarra("Papel de parede trocado: "+bgNomes[bgN]+".");
+}
+var headSkins=["#d9a066","#b97f45","#e8b98a","#8a5a30"],headN=0;
+/* MUDAR HE: gira o tom da cabecinha do Vin */
+var vinTons=["","hue-rotate(35deg) saturate(1.5) ",
+  "hue-rotate(-30deg) brightness(1.15) ","sepia(.75) hue-rotate(-15deg) "];
+function mudarHe(){
+  headN=(headN+1)%vinTons.length;
+  document.querySelectorAll("#vinHelper .cabeca img").forEach(function(img){
+    img.style.filter=vinTons[headN]+"drop-shadow(5px 6px 0 rgba(0,0,0,.45))"});
+  beep(1000,.06);
+  if(vinOn)vinFala("Mudei o HE. Ficou bom? Seja sincero, família.");
+}
+/* menu de configurações (tipo botão direito): função fantasma = rastro
+   do cursor; nada de fantasma desenhado na tela */
+var ctxMenu=$("#ctxMenu");
+/* igual ao print dele: MUDAR BG / FANTASMA / VOZ / MUDAR HE.
+   VOZ gira os três modos do Vin: FALAR TUDO (voz de IA narrando
+   tudo, estilo acessibilidade de velhinho) / SÓ BALÃO / DESATIVADO */
+ctxMenu.innerHTML=
+ '<button class="item" data-ctx="bg">MUDAR BG</button>'+
+ '<button class="item" data-ctx="ghost" aria-pressed="false">FANTASMA</button>'+
+ '<button class="item voz pressed" data-ctx="voz" aria-pressed="true">VOZ: FALAR TUDO</button>'+
+ '<button class="item helper" data-ctx="helper" aria-pressed="false">HELPER: VIN DIESEL</button>'+
+ '<button class="item" data-ctx="face">MUDAR HE</button>';
+function syncGhostState(){
+  var b=ctxMenu.querySelector('[data-ctx="ghost"]');
+  var on=!!(window.pintowsGhost&&window.pintowsGhost.isOn());
+  if(b){b.classList.toggle("pressed",on);b.setAttribute("aria-pressed",on?"true":"false")}
+}
+var ctxSuppressClickUntil=0;
+function openCtxMenu(x,y){
+  syncGhostState();syncVozState();syncHelperState();
+  ctxMenu.classList.add("on");
+  var w=ctxMenu.offsetWidth,h=ctxMenu.offsetHeight;
+  ctxMenu.style.left=Math.max(4,Math.min(x,window.innerWidth-w-4))+"px";
+  ctxMenu.style.top=Math.max(4,Math.min(y,window.innerHeight-h-62))+"px";
+  beep(700,.05);
+}
+function closeCtxMenu(){ctxMenu.classList.remove("on")}
+ctxMenu.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.ctx==="ghost"){ /* liga/desliga o rastro, menu continua aberto */
+    var fantasmaOn=window.pintowsGhost?window.pintowsGhost.toggle():false;
+    syncGhostState();
+    vinNarra(fantasmaOn?"Função fantasma ligada. Rastro do cursor ativado.":
+                         "Função fantasma desligada.");
+    return;
+  }
+  if(b.dataset.ctx==="bg"){mudarBg();return} /* gira os papéis sem fechar */
+  if(b.dataset.ctx==="voz"){ /* gira FALAR TUDO / SÓ BALÃO / DESATIVADO, menu continua aberto */
+    vinCiclaModo();
+    return;
+  }
+  closeCtxMenu();
+  if(b.dataset.ctx==="helper"){trocaHelper();return}
+  if(b.dataset.ctx==="face")mudarHe();
+});
+/* botão direito abre; segurar 1 segundo no fundo da tela também */
+$("#desktop").addEventListener("contextmenu",function(e){
+  e.preventDefault();
+  if(!document.body.classList.contains("system-on"))return;
+  if(e.target.closest("#taskbar,#startMenu,#ctxMenu,input,textarea"))return;
+  openCtxMenu(e.clientX,e.clientY);
+});
+var pressTimer=0,pressStart=null,pressFired=false;
+function pressCancel(){clearTimeout(pressTimer);pressTimer=0;pressStart=null}
+$("#desktop").addEventListener("pointerdown",function(e){
+  pressFired=false;
+  if(!document.body.classList.contains("system-on"))return;
+  /* só no fundo da área de trabalho: não atrapalha ícone, janela,
+     jogo, desenho nem arrastar janela */
+  if(e.target.closest("button,.winbox,#taskbar,#startMenu,#ctxMenu,#vinHelper,canvas,input,a"))return;
+  pressStart={x:e.clientX,y:e.clientY};
+  clearTimeout(pressTimer);
+  pressTimer=setTimeout(function(){
+    pressFired=true;
+    openCtxMenu(pressStart.x,pressStart.y);
+    if(navigator.vibrate)try{navigator.vibrate(25)}catch(err){}
+  },1000);
+});
+document.addEventListener("pointermove",function(e){
+  if(pressStart&&Math.hypot(e.clientX-pressStart.x,e.clientY-pressStart.y)>14)pressCancel();
+},{passive:true});
+document.addEventListener("pointerup",function(){
+  if(pressFired)ctxSuppressClickUntil=Date.now()+500; /* o clique do soltar não fecha o menu */
+  pressCancel();
+},{passive:true});
+document.addEventListener("pointercancel",pressCancel,{passive:true});
+document.addEventListener("click",function(e){
+  if(Date.now()<ctxSuppressClickUntil)return;
+  if(!ctxMenu.contains(e.target))closeCtxMenu();
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeCtxMenu()});
+/* ---------- HELPER: cabecinha do Vin Diesel flutuando ----------
+   Igual assistente do XP, mas é ele: arrasta pra onde quiser,
+   um toque e ele fala mexendo só a boquinha cortada (boca
+   aberta/fechada trocando, estilo South Park). Liga/desliga
+   no HELPER do menu de segurar na tela. */
+var helperTips=[
+ "Família é tudo. E esse sistema também, aparentemente.",
+ "Parece que você tá tentando usar o Pintows69. Quer ajuda ou só companhia?",
+ "Você pode me arrastar pra onde quiser. Eu aguento. Sou careca e forte.",
+ "Dá pra arrastar os ícones também. Organiza essa bagunça, família.",
+ "Dica: no CockClicker, comprar Viagra dobra seus cliques. Não me pergunta como eu sei.",
+ "Dica: clicar 12 vezes em erro chama a tela azul. Não testa. (testa)",
+ "Dica: segura 1 segundo na tela e toca em VOZ pra escolher: eu falo tudo, só balão, ou me desativa.",
+ "Dica: pra desligar é INICIAR → BROXAR. Eu não julgo. Todo mundo broxa um dia.",
+ "Erro 69? Acontece nas melhores famílias.",
+ "Essa cabeça aqui já viu Velozes e Furiosos 69. Spoiler: tem carro.",
+ "Se o sistema travar, finge que foi de propósito. Funciona desde 69.",
+ "MUDAR BG gira os papéis de parede. O do cachorro é meu favorito, não conta pra ninguém.",
+ "FANTASMA liga o rastro do cursor. Assustador. Igual minha careca no escuro."
+];
+var vinEl=$("#vinHelper"),vinBalao=$("#vinBalao"),vinOn=false;
+var vinNome=$("#vinNome"),vinTexto=$("#vinTexto");
+/* HELPER alterna Vin Diesel / The Cock (menu de segurar na tela):
+   mesma cabeca arrastavel, mesma boquinha, mesma voz gravada e
+   mesmos modos VOZ — so troca o sprite (132x174 igual) e o nome
+   no balao. */
+var HELPERS={
+ vin:{nome:"Vin Diesel",fechada:ASSET_MAP["assets/vin-fechada.png"],
+      aberta:ASSET_MAP["assets/vin-aberta.png"]},
+ cock:{nome:"The Cock",fechada:ASSET_MAP["assets/the-cock-fechada.png"],
+       aberta:ASSET_MAP["assets/the-cock-aberta.png"]}};
+var helperQuem="vin";
+function syncHelperState(){
+  var b=ctxMenu.querySelector('[data-ctx="helper"]');if(!b)return;
+  b.textContent="HELPER: "+HELPERS[helperQuem].nome.toUpperCase();
+  b.classList.toggle("pressed",helperQuem==="cock");
+  b.setAttribute("aria-pressed",helperQuem==="cock"?"true":"false");
+  b.setAttribute("aria-label","Helper atual: "+HELPERS[helperQuem].nome+
+    ". Toque para trocar para "+
+    HELPERS[helperQuem==="vin"?"cock":"vin"].nome+".");
+}
+function trocaHelper(){
+  helperQuem=helperQuem==="vin"?"cock":"vin";
+  var h=HELPERS[helperQuem];
+  vinEl.querySelector("img.fechada").src=h.fechada;
+  vinEl.querySelector("img.aberta").src=h.aberta;
+  vinEl.dataset.quem=helperQuem;
+  vinNome.textContent=h.nome;
+  vinEl.setAttribute("aria-label",h.nome+
+    ", o helper. Toque pra ele falar, arraste pra mover.");
+  syncHelperState();syncVozState();
+  beep(1000,.06);
+  /* VOZ DESATIVADO respeitado: ele continua escondido e mudo, so
+     troca quem aparece quando a voz voltar. Nos outros modos ele
+     entra falando a frase de chegada (gravada, mesma voz). */
+  if(vinModo!=="off"){
+    vinOn=true;vinEl.classList.add("on");
+    vinFala("Família! Cheguei. Me arrasta pra onde quiser e toca em mim pra eu falar.");
+  }
+}
+/* modos da VOZ (menu de segurar na tela):
+   "tudo"  = voz de IA narrando tudo que acontece, boca mexendo,
+             estilo acessibilidade de celular de velhinho;
+   "balao" = só o balãozinho, sem som;
+   "off"   = ele some e não fala nada. */
+var vinModo="tudo";
+var vinTimers=[],vinUltima=-1,vinFalaId=0,vinSegTimer=0;
+var vinOcupado=false,vinMsgAtual=null,vinFilaMsg=null,vinGapTimer=0;
+var vinBlob={},vinBaixando={},vinPreloadFila=[],vinPreloadAtivos=0,
+    vinPreloadComecou=false;
+var vinSynth=("speechSynthesis" in window)?window.speechSynthesis:null;
+var vinUtteranceAtual=null,vinFalaPendente=null;
+/* POR QUE ELE NÃO FALAVA: speechSynthesis no webview do iPhone só
+   aceita speak() dentro do gesto do toque, e o código antigo
+   envenenava isso — um speak mudo de "destrave" no pointerdown
+   ocupava a fila, a fala de verdade cancelava ele e esperava
+   220ms num setTimeout, ou seja, falava FORA do gesto e o iPhone
+   engolia em silêncio, sem erro. Narração de timer (boot, erro)
+   idem. Correção definitiva: a voz dele é ÁUDIO EMBARCADO
+   (assets/vin-voz.mp3, voz grave pt-BR gerada frase a frase,
+   baixada mais um tom) tocando pelo AudioContext — o mesmo canal
+   do som de iniciar, que o iPhone libera no primeiro toque e
+   continua liberado pros timers. Tocar no Vin fala na hora,
+   dentro do gesto; frase de timer também sai. (Hoje quem toca
+   é o <audio> nativo #auVin destravado no power — ver motor de
+   áudio no topo do script.) speechSynthesis
+   sobra só de reserva pra frase fora do roteiro, chamada direto
+   e síncrona, sem prime, sem cancel colado, sem setTimeout. */
+/* mapa frase -> [arquivo, duração]: cada frase é um MP3 próprio em
+   assets/vin/ (recortado do vin-voz.mp3 original). Nada de seek num
+   arquivo de 5 minutos: no iPhone o seek em trecho não baixado
+   travava a fila e ele ficava preso na frase de chegada. Frases
+   montadas (Abrindo X, Erro: título. texto...) tocam os arquivos
+   em sequência, um depois do outro. */
+var VIN_CLIPS={"Família! Cheguei. Me arrasta pra onde quiser e toca em mim pra eu falar.": [ASSET_MAP["assets/vin/vin-000.mp3"], 5.083], "Janela maximizada.": [ASSET_MAP["assets/vin/vin-001.mp3"], 1.834], "Janela restaurada.": [ASSET_MAP["assets/vin/vin-002.mp3"], 1.809], "Tela azul! O sistema ficou excitado demais e precisou deitar um pouco.": [ASSET_MAP["assets/vin/vin-003.mp3"], 5.281], "Pronto, voltei. Foi só um sustinho, acontece com todo sistema.": [ASSET_MAP["assets/vin/vin-004.mp3"], 4.694], "Mudei o HE. Ficou bom? Seja sincero, família.": [ASSET_MAP["assets/vin/vin-005.mp3"], 3.77], "Função fantasma ligada. Rastro do cursor ativado.": [ASSET_MAP["assets/vin/vin-006.mp3"], 3.935], "Função fantasma desligada.": [ASSET_MAP["assets/vin/vin-007.mp3"], 2.371], "Voz de IA ativada, família. Agora eu falo tudo.": [ASSET_MAP["assets/vin/vin-008.mp3"], 3.346], "Agora eu só falo por balão. Silêncio, família.": [ASSET_MAP["assets/vin/vin-009.mp3"], 3.916], "Menu Iniciar aberto.": [ASSET_MAP["assets/vin/vin-010.mp3"], 2.082], "Menu Iniciar fechado.": [ASSET_MAP["assets/vin/vin-011.mp3"], 2.189], "Desejas broxar?": [ASSET_MAP["assets/vin/vin-012.mp3"], 1.944], "Ufa. Continua duro... digo, ligado. Boa escolha.": [ASSET_MAP["assets/vin/vin-013.mp3"], 4.403], "Broxando. Fechando tudo, sem pressa. Aguenta firme. Ou não.": [ASSET_MAP["assets/vin/vin-014.mp3"], 5.581], "Agora você pode broxar o computador com segurança.": [ASSET_MAP["assets/vin/vin-015.mp3"], 3.436], "Essa faixa não carregou. Toca em outra.": [ASSET_MAP["assets/vin/vin-016.mp3"], 2.751], "Música pausada.": [ASSET_MAP["assets/vin/vin-017.mp3"], 1.788], "Música parada.": [ASSET_MAP["assets/vin/vin-018.mp3"], 1.314], "Família é tudo. E esse sistema também, aparentemente.": [ASSET_MAP["assets/vin/vin-019.mp3"], 3.537], "Parece que você tá tentando usar o Pintows69. Quer ajuda ou só companhia?": [ASSET_MAP["assets/vin/vin-020.mp3"], 5.772], "Você pode me arrastar pra onde quiser. Eu aguento. Sou careca e forte.": [ASSET_MAP["assets/vin/vin-021.mp3"], 4.708], "Dá pra arrastar os ícones também. Organiza essa bagunça, família.": [ASSET_MAP["assets/vin/vin-022.mp3"], 4.136], "Dica: no CockClicker, comprar Viagra dobra seus cliques. Não me pergunta como eu sei.": [ASSET_MAP["assets/vin/vin-023.mp3"], 5.815], "Dica: clicar 12 vezes em erro chama a tela azul. Não testa. (testa)": [ASSET_MAP["assets/vin/vin-024.mp3"], 6.385], "Dica: segura 1 segundo na tela e toca em VOZ pra escolher: eu falo tudo, só balão, ou me desativa.": [ASSET_MAP["assets/vin/vin-025.mp3"], 7.588], "Dica: pra desligar é INICIAR → BROXAR. Eu não julgo. Todo mundo broxa um dia.": [ASSET_MAP["assets/vin/vin-026.mp3"], 5.993], "Erro 69? Acontece nas melhores famílias.": [ASSET_MAP["assets/vin/vin-027.mp3"], 4.375], "Essa cabeça aqui já viu Velozes e Furiosos 69. Spoiler: tem carro.": [ASSET_MAP["assets/vin/vin-028.mp3"], 5.933], "Se o sistema travar, finge que foi de propósito. Funciona desde 69.": [ASSET_MAP["assets/vin/vin-029.mp3"], 5.454], "MUDAR BG gira os papéis de parede. O do cachorro é meu favorito, não conta pra ninguém.": [ASSET_MAP["assets/vin/vin-030.mp3"], 5.803], "FANTASMA liga o rastro do cursor. Assustador. Igual minha careca no escuro.": [ASSET_MAP["assets/vin/vin-031.mp3"], 5.8], "O sistema broxou com sucesso. Acontece com todo mundo, relaxa.": [ASSET_MAP["assets/vin/vin-032.mp3"], 4.266], "Desligando... ele deu tudo de si. Literalmente tudo.": [ASSET_MAP["assets/vin/vin-033.mp3"], 4.781], "Pintows69 entrando em repouso. Nem Viagra resolve agora.": [ASSET_MAP["assets/vin/vin-034.mp3"], 5.201], "Foi bom pra você? Pro sistema foi. Até a próxima, safado.": [ASSET_MAP["assets/vin/vin-035.mp3"], 4.057], "Encerrando os trabalhos: o tesão acabou, o sono venceu.": [ASSET_MAP["assets/vin/vin-036.mp3"], 4.199], "O sistema pede um cigarrinho e cinco minutinhos.": [ASSET_MAP["assets/vin/vin-037.mp3"], 3.397], "Broxando sem vergonha nenhuma. Amanhã ele acorda duro de novo.": [ASSET_MAP["assets/vin/vin-038.mp3"], 4.43], "Salvando as preliminares... pronto, pode ir dormir.": [ASSET_MAP["assets/vin/vin-039.mp3"], 3.216], "Abrindo:": [ASSET_MAP["assets/vin/vin-040.mp3"], 1.375], "Fechou:": [ASSET_MAP["assets/vin/vin-041.mp3"], 0.748], "Erro:": [ASSET_MAP["assets/vin/vin-042.mp3"], 0.528], "Tocando:": [ASSET_MAP["assets/vin/vin-043.mp3"], 1.405], "Papel de parede trocado:": [ASSET_MAP["assets/vin/vin-044.mp3"], 1.823], "Lixeira": [ASSET_MAP["assets/vin/vin-045.mp3"], 0.839], "Penetris.sex": [ASSET_MAP["assets/vin/vin-046.mp3"], 2.302], "Pinto Chuter.sex": [ASSET_MAP["assets/vin/vin-047.mp3"], 2.333], "Pint.sex": [ASSET_MAP["assets/vin/vin-048.mp3"], 1.977], "Labipinto.sex": [ASSET_MAP["assets/vin/vin-049.mp3"], 2.345], "Piton.sex": [ASSET_MAP["assets/vin/vin-050.mp3"], 2.255], "CockClicker.sex": [ASSET_MAP["assets/vin/vin-051.mp3"], 2.114], "Faloguys.sex": [ASSET_MAP["assets/vin/vin-052.mp3"], 1.814], "Pintows Medio Player.sex": [ASSET_MAP["assets/vin/vin-053.mp3"], 2.978], "desenho0.penisge": [ASSET_MAP["assets/vin/vin-054.mp3"], 2.992], "Erro inesperado": [ASSET_MAP["assets/vin/vin-056.mp3"], 1.856], "TESAO.VXD": [ASSET_MAP["assets/vin/vin-057.mp3"], 2.623], "Ele caiu!": [ASSET_MAP["assets/vin/vin-058.mp3"], 1.366], "Ops...": [ASSET_MAP["assets/vin/vin-059.mp3"], 0.639], "Falha na ereção do sistema": [ASSET_MAP["assets/vin/vin-060.mp3"], 2.932], "DLL sumiu": [ASSET_MAP["assets/vin/vin-061.mp3"], 1.584], "logo do Pintows69": [ASSET_MAP["assets/vin/vin-062.mp3"], 2.875], "cachorro": [ASSET_MAP["assets/vin/vin-063.mp3"], 0.769], "Bliss pixelada": [ASSET_MAP["assets/vin/vin-064.mp3"], 1.688], "pintows69 theme — 8Bit Title Screen.mp3": [ASSET_MAP["assets/vin/vin-065.mp3"], 5.755], "lunar moth (a mariposa do sistema).mp3": [ASSET_MAP["assets/vin/vin-066.mp3"], 5.07], "re-sow — semeando de novo.mp3": [ASSET_MAP["assets/vin/vin-067.mp3"], 4.119], "cunning plan (plano safado).mp3": [ASSET_MAP["assets/vin/vin-068.mp3"], 3.759], "Fechou Broxar.": [ASSET_MAP["assets/vin/vin-069.mp3"], 1.32], "Não deu": [ASSET_MAP["assets/vin/vin-070.mp3"], 0.734], "A vergonha na cara não pode ser apagada. Ela volta sozinha.": [ASSET_MAP["assets/vin/vin-071.mp3"], 4.062], "Sem grana": [ASSET_MAP["assets/vin/vin-072.mp3"], 0.866], "Precisa de 50 cliques pra comprar o Viagra. Clica mais, campeão.": [ASSET_MAP["assets/vin/vin-073.mp3"], 4.201], "Salvo!": [ASSET_MAP["assets/vin/vin-074.mp3"], 0.807], "desenho0.penisge salvo na área de trabalho. Obra de arte, sem dúvida.": [ASSET_MAP["assets/vin/vin-075.mp3"], 5.949], "Você chegou!": [ASSET_MAP["assets/vin/vin-076.mp3"], 1.309], "Primeiro lugar no Faloguys. A coroa é sua, feijãozinho.": [ASSET_MAP["assets/vin/vin-077.mp3"], 4.17], "Você saiu!": [ASSET_MAP["assets/vin/vin-078.mp3"], 1.901], "Achou a saída do labipinto. Poucos conseguem. Orgulho da família.": [ASSET_MAP["assets/vin/vin-079.mp3"], 4.637], "O programa brochou no meio da operação. Tenta de novo com mais carinho.": [ASSET_MAP["assets/vin/vin-080.mp3"], 4.88], "Não foi possível levantar o servidor. Ele tá cansado hoje.": [ASSET_MAP["assets/vin/vin-081.mp3"], 4.148], "Erro 69: o arquivo entrou no lugar errado.": [ASSET_MAP["assets/vin/vin-082.mp3"], 4.006], "A operação foi interrompida porque alguém bateu na porta.": [ASSET_MAP["assets/vin/vin-083.mp3"], 4.58], "Memória insuficiente pra tanta safadeza.": [ASSET_MAP["assets/vin/vin-084.mp3"], 3.486], "O sistema gozou de alegria e esqueceu o que tava fazendo.": [ASSET_MAP["assets/vin/vin-085.mp3"], 4.223]};
+/* HORA FALADA: peças gravadas na mesma voz grave (baixadas de tom,
+   aparadas nas pontas pra emendar sem buraco). 24 peças de hora
+   ("São três,") + 60 de minuto ("e quarenta." / "em ponto.") em
+   assets/vin/hora-XX.mp3 e minuto-XX.mp3; a frase do balão é
+   "São três e quarenta." e toca as duas peças em sequência, pelo
+   mesmo motor sem picote das outras frases montadas. */
+var VIN_HORA_TXT=["É meia-noite","É uma","São duas","São três","São quatro",
+ "São cinco","São seis","São sete","São oito","São nove","São dez","São onze",
+ "É meio-dia","São treze","São quatorze","São quinze","São dezesseis",
+ "São dezessete","São dezoito","São dezenove","São vinte","São vinte e uma",
+ "São vinte e duas","São vinte e três"];
+var VIN_MIN_TXT=["em ponto","e um","e dois","e três","e quatro","e cinco",
+ "e seis","e sete","e oito","e nove","e dez","e onze","e doze","e treze",
+ "e quatorze","e quinze","e dezesseis","e dezessete","e dezoito","e dezenove",
+ "e vinte","e vinte e um","e vinte e dois","e vinte e três","e vinte e quatro",
+ "e vinte e cinco","e vinte e seis","e vinte e sete","e vinte e oito",
+ "e vinte e nove","e trinta","e trinta e um","e trinta e dois","e trinta e três",
+ "e trinta e quatro","e trinta e cinco","e trinta e seis","e trinta e sete",
+ "e trinta e oito","e trinta e nove","e quarenta","e quarenta e um",
+ "e quarenta e dois","e quarenta e três","e quarenta e quatro",
+ "e quarenta e cinco","e quarenta e seis","e quarenta e sete",
+ "e quarenta e oito","e quarenta e nove","e cinquenta","e cinquenta e um",
+ "e cinquenta e dois","e cinquenta e três","e cinquenta e quatro",
+ "e cinquenta e cinco","e cinquenta e seis","e cinquenta e sete",
+ "e cinquenta e oito","e cinquenta e nove"];
+var VIN_HORA_DUR=[2.039,1.557,1.94,1.255,1.27,1.655,1.437,1.499,1.164,1.557,1.525,1.58,1.153,1.075,1.992,0.982,1.739,1.688,1.313,1.707,2.253,1.773,1.865,1.696];
+var VIN_MIN_DUR=[0.677,1.017,1.479,1.23,0.706,1.042,1.948,1.122,1.37,1.705,1.203,1.269,1.295,1.31,1.179,0.932,1.888,1.525,1.574,1.522,1.537,1.357,1.298,1.313,1.603,1.387,1.069,1.692,1.322,1.078,0.686,1.276,1.883,1.373,1.127,1.861,1.429,1.381,1.283,1.458,1.556,1.06,2.031,1.82,1.676,1.616,1.87,1.424,1.487,1.738,1.005,1.248,1.6,1.41,1.564,1.548,1.548,1.485,1.814,1.482];
+function vinPad2(n){return (n<10?"0":"")+n}
+VIN_HORA_TXT.forEach(function(t,i){
+  VIN_CLIPS[t+","]=[ASSET_MAP["assets/vin/hora-"+vinPad2(i)+".mp3"],VIN_HORA_DUR[i]]});
+VIN_MIN_TXT.forEach(function(t,i){
+  VIN_CLIPS[t+"."]=[ASSET_MAP["assets/vin/minuto-"+vinPad2(i)+".mp3"],VIN_MIN_DUR[i]]});
+/* totalMin = minutos do relógio da barra (3:40 = 220) */
+function vinHoraSegmentos(totalMin){
+  var h=Math.floor(totalMin/60)%24,m=((totalMin%60)+60)%60;
+  return [VIN_HORA_TXT[h]+",",VIN_MIN_TXT[m]+"."];
+}
+function vinHoraTexto(totalMin){
+  var s=vinHoraSegmentos(totalMin);
+  return s[0].slice(0,-1)+" "+s[1];
+}
+/* a voz toca pelo <audio> nativo #auVin: troca o src pro arquivo
+   da frase e play(), sem seek, sem fetch, sem decode, sem
+   AudioContext. O elemento foi destravado (sem mudo) no power. */
+/* quebra a frase nos pedaços que existem no arquivo de voz */
+function vinSegmentos(msg){
+  if(VIN_CLIPS[msg])return [msg];
+  var m;
+  if((m=msg.match(/^Abrindo (.+)\.$/))&&VIN_CLIPS[m[1]])
+    return ["Abrindo:",m[1]];
+  if((m=msg.match(/^Fechou (.+)\.$/))&&VIN_CLIPS[m[1]])
+    return ["Fechou:",m[1]];
+  if((m=msg.match(/^Erro: (.+?)\. (.+)$/))&&VIN_CLIPS[m[1]]&&VIN_CLIPS[m[2]])
+    return ["Erro:",m[1],m[2]];
+  if((m=msg.match(/^Papel de parede trocado: (.+)\.$/))&&VIN_CLIPS[m[1]])
+    return ["Papel de parede trocado:",m[1]];
+  if((m=msg.match(/^Tocando (.+)\.$/))&&VIN_CLIPS[m[1]])
+    return ["Tocando:",m[1]];
+  /* hora falada: "São vinte e três e cinquenta e nove." quebra na
+     peça de hora conhecida + peça de minuto ("e ... ." / "em ponto.") */
+  for(var hi=0;hi<VIN_HORA_TXT.length;hi++){
+    var pref=VIN_HORA_TXT[hi]+" ";
+    if(msg.indexOf(pref)===0&&VIN_CLIPS[msg.slice(pref.length)])
+      return [VIN_HORA_TXT[hi]+",",msg.slice(pref.length)];
+  }
+  return null;
+}
+/* ---------- MOTOR DA VOZ: sem picote, sem travada ----------
+   POR QUE PICOTAVA/TRAVAVA: (1) nada era pré-carregado — cada
+   frase trocava o src, dava load()+play() na hora e o arquivo
+   baixava no meio da fala; em frase montada ("Abrindo: X") o
+   segundo arquivo só começava a baixar depois que o primeiro
+   acabava, abrindo um buraco no meio. (2) O avanço forçado era
+   duração+0,7s contado do play(), não do início real: se o
+   buffer atrasasse mais de ~0,6s, o timeout cortava a palavra
+   no meio e pulava pro próximo trecho (as durações do mapa
+   ainda são 0,1s menores que os arquivos). (3) play() recusado
+   tentava de novo a cada 600ms, podendo reiniciar áudio que já
+   estava tocando. (4) Fala nova cortava a anterior na hora, e
+   boca/digitação mexiam em timers separados mesmo com o áudio
+   ainda no buffer — parecia travado e depois cortado.
+   AGORA: as frases são pré-carregadas em segundo plano pra
+   memória (blob), as prováveis primeiro, começando só quando o
+   desktop abre pra não competir com clique/ventoinha/beep/
+   iniciar. A narração entra numa fila que deixa a frase atual
+   TERMINAR (a nova substitui só a que está esperando, sem
+   acúmulo de frase velha); toque direto no Vin, BROXAR, VOZ e
+   tela azul trocam na hora, limpo, sem picote. O trecho avança
+   pelo evento ended; a segurança é generosa e contada do
+   evento playing (início real), nunca corta no meio. Retry só
+   se o áudio nunca começou, sem load() e sem reiniciar o que
+   já toca. Boca e balão andam num timer leve só, sincronizados
+   ao currentTime real: se o áudio esperar buffer, a boca fecha
+   e espera junto. Os sons de entrada não mudam nada. */
+if(auVin)auVin._vinSrc=ASSET_MAP["assets/vin/vin-000.mp3"]; /* src inicial do HTML */
+function vinPreloadPaths(paths,frente){
+  if(!window.fetch||!window.URL||!URL.createObjectURL)return;
+  var novos=[];
+  paths.forEach(function(p){
+    if(p&&!vinBlob[p]&&!vinBaixando[p]&&vinPreloadFila.indexOf(p)<0&&
+       novos.indexOf(p)<0)novos.push(p);
+  });
+  if(!novos.length)return;
+  vinPreloadFila=frente?novos.concat(vinPreloadFila)
+                       :vinPreloadFila.concat(novos);
+  vinPreloadPump();
+}
+function vinPreloadPump(){
+  while(vinPreloadAtivos<5&&vinPreloadFila.length){
+    (function(path){
+      vinPreloadAtivos++;vinBaixando[path]=true;
+      function fim(){delete vinBaixando[path];vinPreloadAtivos--;
+        vinPreloadPump()}
+      fetch(path).then(function(r){
+        if(!r.ok)throw new Error(r.status);
+        return r.blob();
+      }).then(function(b){vinBlob[path]=URL.createObjectURL(b)})
+        .then(fim,fim); /* falhou: toca pelo caminho direto, como antes */
+    })(vinPreloadFila.shift());
+  }
+}
+function vinPreloadMsg(msg){
+  var segs=vinSegmentos(msg);
+  if(segs)vinPreloadPaths(segs.map(function(s){return VIN_CLIPS[s][0]}),true);
+}
+function vinPreloadTudo(){
+  if(vinPreloadComecou)return;
+  vinPreloadComecou=true;
+  /* prováveis primeiro: chegada, menu, broxar, modos, prefixos e
+     nomes dos programas, dicas do toque no Vin; depois o resto */
+  var provaveis=[
+    "Família! Cheguei. Me arrasta pra onde quiser e toca em mim pra eu falar.",
+    "Voz de IA ativada, família. Agora eu falo tudo.",
+    "Agora eu só falo por balão. Silêncio, família.",
+    "Menu Iniciar aberto.","Menu Iniciar fechado.","Desejas broxar?",
+    "Ufa. Continua duro... digo, ligado. Boa escolha.",
+    "Função fantasma ligada. Rastro do cursor ativado.",
+    "Função fantasma desligada.",
+    "Mudei o HE. Ficou bom? Seja sincero, família.",
+    "Abrindo:","Fechou:","Papel de parede trocado:","Tocando:","Erro:",
+    "Lixeira","Penetris.sex","Pinto Chuter.sex","Pint.sex","Labipinto.sex",
+    "Piton.sex","CockClicker.sex","Faloguys.sex","Pintows Medio Player.sex",
+    "desenho0.penisge","Fechou Broxar.",
+    "Janela maximizada.","Janela restaurada.",
+    "Música pausada.","Música parada.","Essa faixa não carregou. Toca em outra.",
+    "Broxando. Fechando tudo, sem pressa. Aguenta firme. Ou não.",
+    "Agora você pode broxar o computador com segurança.",
+    "Tela azul! O sistema ficou excitado demais e precisou deitar um pouco.",
+    "Pronto, voltei. Foi só um sustinho, acontece com todo sistema."
+  ].concat(helperTips);
+  /* peças da hora que o relógio mostra agora (e do minuto seguinte)
+     na frente: pôr o cursor no relógio fala sem esperar baixar */
+  if(typeof clockMin==="number")
+    provaveis=vinHoraSegmentos(clockMin)
+      .concat(vinHoraSegmentos(clockMin+1),provaveis);
+  var paths=[];
+  provaveis.forEach(function(s){if(VIN_CLIPS[s])paths.push(VIN_CLIPS[s][0])});
+  Object.keys(VIN_CLIPS).forEach(function(s){paths.push(VIN_CLIPS[s][0])});
+  vinPreloadPaths(paths,false);
+}
+/* fala que ficou esperando gesto sai no primeiro toque — mas só se
+   nenhuma frase nova já assumiu; a pendente velha não corta a nova */
+function vinFlushPendente(){
+  if(!vinFalaPendente||!vinOn||vinModo!=="tudo")return;
+  var m=vinFalaPendente;vinFalaPendente=null;
+  if(!vinOcupado)vinFala(m);
+}
+/* o que a voz lê (o balão mostra o texto original) */
+function vinTextoFalado(msg){
+  return String(msg)
+    .replace(/Pintows69/g,"Pintows sessenta e nove")
+    .replace(/\.sex\b/g," ponto sex")
+    .replace(/\.penisge\b/g," ponto penisge")
+    .replace(/\.mp3\b/g," ponto eme pê três")
+    .replace(/TESAO\.VXD/g,"tesão ponto V X D")
+    .replace(/[♪⏸▶⏹⛔]/g,"")
+    .replace(/\s+/g," ").trim();
+}
+function vinLimpaTimers(){vinTimers.forEach(function(t){clearTimeout(t);clearInterval(t)});vinTimers=[]}
+function vinPosicionaBalao(){
+  var r=vinEl.getBoundingClientRect(),cx=r.left+r.width/2;
+  vinBalao.classList.toggle("embaixo",r.top<200);
+  vinBalao.classList.toggle("esq",cx<140);
+  vinBalao.classList.toggle("dir",cx>window.innerWidth-140);
+}
+function vinParaDeFalar(){
+  vinFalaId++;vinLimpaTimers();
+  clearTimeout(vinSegTimer);clearTimeout(vinGapTimer);
+  vinOcupado=false;vinMsgAtual=null;vinFilaMsg=null;
+  vinEl.classList.remove("falando");vinBalao.classList.remove("on");
+  vinFalaPendente=null;
+  if(auVin){auVin._wantPlay=false;auVin.onended=null;
+    auVin.onplaying=null;auVin.onwaiting=null;auVin.onstalled=null;
+    try{auVin.pause()}catch(e){}}
+  if(vinSynth&&(vinSynth.speaking||vinSynth.pending))
+    try{vinSynth.cancel()}catch(e){}
+}
+function vinFala(msg,opts){
+  if(!vinOn||vinModo==="off"||!msg)return;
+  if(vinOcupado){
+    if(msg===vinMsgAtual)return; /* mesma frase: não repete nem corta */
+    if(opts&&opts.fila){
+      /* narração espera a frase atual terminar; se outra chegar
+         enquanto espera, só a mais nova fica na fila */
+      vinFilaMsg=msg;vinPreloadMsg(msg);return;
+    }
+    /* prioridade (toque no Vin, BROXAR, VOZ, tela azul): troca limpa */
+  }
+  vinParaDeFalar();
+  vinComecaFala(msg,opts);
+}
+/* opts.semBalao: ele FALA sem balão escrito (cursor no BROXAR:
+   "Desejas broxar?" só na voz, nada escrito na tela) */
+function vinComecaFala(msg,opts){
+  var meuId=++vinFalaId,terminado=false;
+  var semBalao=!!(opts&&opts.semBalao);
+  vinOcupado=true;vinMsgAtual=msg;
+  vinPreloadTudo();
+  vinPosicionaBalao();
+  vinTexto.textContent="";
+  if(!semBalao)vinBalao.classList.add("on");
+  var comVoz=vinModo==="tudo"||semBalao;
+  var segs=comVoz?vinSegmentos(msg):null;
+  var totalDur=0,segOffset=0,audioTocando=false,inicioFala=Date.now();
+  if(segs)segs.forEach(function(seg){totalDur+=VIN_CLIPS[seg][1]+.1});
+  else totalDur=Math.max(.9,msg.length*.042);
+  /* um timer leve só: boquinha cortada + balão, sincronizados ao
+     áudio real. Esperando buffer, boca fechada e texto parado. */
+  var relogio=setInterval(function(){
+    if(meuId!==vinFalaId||terminado)return;
+    if(audioTocando)vinEl.classList.toggle("falando");
+    else vinEl.classList.remove("falando");
+    var prog=segs?segOffset+(auVin?auVin.currentTime||0:0)
+                 :(Date.now()-inicioFala)/1000;
+    var n=Math.min(msg.length,Math.floor(prog/totalDur*msg.length));
+    if(vinTexto.textContent.length!==n)
+      vinTexto.textContent=msg.slice(0,n);
+  },150);
+  vinTimers.push(relogio);
+  function termina(){
+    if(meuId!==vinFalaId||terminado)return;
+    terminado=true;
+    clearInterval(relogio);
+    vinTexto.textContent=msg;
+    vinEl.classList.remove("falando");
+    clearTimeout(vinSegTimer);
+    if(auVin){auVin._wantPlay=false;auVin.onended=null;
+      auVin.onplaying=null;auVin.onwaiting=null;auVin.onstalled=null;
+      try{auVin.pause()}catch(e){}}
+    vinOcupado=false;vinMsgAtual=null;
+    if(vinFilaMsg&&vinOn&&vinModo!=="off"){
+      /* frase da fila entra depois de uma respiradinha, inteira */
+      var prox=vinFilaMsg;vinFilaMsg=null;
+      vinGapTimer=setTimeout(function(){
+        if(vinOn&&vinModo!=="off"&&!vinOcupado)vinComecaFala(prox);
+      },220);
+    }else{
+      vinTimers.push(setTimeout(function(){
+        if(meuId===vinFalaId)vinBalao.classList.remove("on")},3000));
+    }
+  }
+  if(!comVoz){
+    /* só balão: a boca mexe enquanto o texto sai, sem som nenhum */
+    audioTocando=true;
+    vinTimers.push(setTimeout(termina,totalDur*1000));
+    return;
+  }
+  if(segs){
+    /* voz embarcada pelo <audio> nativo: um arquivo por frase, em
+       sequência, já pré-carregado na memória. Avança pelo ended;
+       a segurança conta do playing (início real) com folga larga,
+       então buffer atrasado nunca mais corta a palavra no meio. */
+    vinPreloadMsg(msg);
+    var idx=0;
+    (function tocaTrecho(tentativa){
+      if(meuId!==vinFalaId||terminado)return;
+      if(idx>=segs.length){termina();return}
+      tentativa=tentativa||0;
+      var c=VIN_CLIPS[segs[idx]],avancou=false,comecou=false;
+      function avanca(){
+        if(avancou||meuId!==vinFalaId||terminado)return;
+        avancou=true;clearTimeout(vinSegTimer);
+        segOffset+=c[1]+.1;idx++;audioTocando=false;
+        vinEl.classList.remove("falando");
+        tocaTrecho(0);
+      }
+      if(idx+1<segs.length)
+        vinPreloadPaths([VIN_CLIPS[segs[idx+1]][0]],true);
+      auVin._wantPlay=true;
+      auVin.onended=avanca;
+      auVin.onplaying=function(){
+        if(meuId!==vinFalaId||terminado||avancou)return;
+        comecou=true;audioTocando=true;
+        clearTimeout(vinSegTimer);
+        var restante=Math.max(.4,
+          (auVin.duration||c[1]+.1)-(auVin.currentTime||0));
+        vinSegTimer=setTimeout(avanca,(restante+2.5)*1000);
+      };
+      auVin.onwaiting=auVin.onstalled=function(){
+        if(meuId!==vinFalaId||terminado)return;
+        audioTocando=false;vinEl.classList.remove("falando");
+      };
+      if(tentativa===0){
+        var src=vinBlob[c[0]]||c[0];
+        if(auVin._vinSrc!==src){auVin._vinSrc=src;auVin.src=src}
+        else{try{auVin.currentTime=0}catch(e){}}
+        /* sem load(): trocar o src já carrega; load() aqui só
+           reiniciava o download e picotava a entrada da frase */
+      }
+      var pr=tocaEl(auVin);
+      if(pr&&pr.catch)pr.catch(function(){
+        if(meuId!==vinFalaId||terminado||avancou||comecou)return;
+        if(!auVin.paused)return; /* já tocando: retry nunca reinicia */
+        if(tentativa<2){
+          clearTimeout(vinSegTimer);
+          vinSegTimer=setTimeout(function(){tocaTrecho(tentativa+1)},550);
+        }else{vinFalaPendente=msg;termina()}
+      });
+      /* se nunca começar (sem gesto/arquivo travado), guarda a
+         frase pro próximo toque em vez de ficar travado nela */
+      clearTimeout(vinSegTimer);
+      vinSegTimer=setTimeout(function(){
+        if(comecou||avancou||meuId!==vinFalaId||terminado)return;
+        if(!auVin.paused&&auVin.currentTime>0)return;
+        vinFalaPendente=msg;termina();
+      },6000);
+    })(0);
+    /* rede de segurança final, bem larga: balão e boca encerram e
+       a fila anda mesmo se algum evento se perder no caminho */
+    vinTimers.push(setTimeout(termina,(totalDur+10)*1000));
+  }else if(vinSynth){
+    /* frase fora do roteiro: speechSynthesis direto e síncrono,
+       sem prime mudo, sem cancel colado, sem setTimeout */
+    var u=new SpeechSynthesisUtterance(vinTextoFalado(msg));
+    u.lang="pt-BR";u.pitch=.8;u.rate=.95;u.volume=1;
+    vinUtteranceAtual=u;
+    u.onstart=function(){if(meuId===vinFalaId)audioTocando=true};
+    u.onend=termina;u.onerror=termina;
+    try{vinSynth.speak(u)}catch(e){termina()}
+    vinTimers.push(setTimeout(termina,4000+msg.length*160));
+  }else{
+    audioTocando=true;
+    vinTimers.push(setTimeout(termina,totalDur*1000));
+  }
+}
+/* narração das ações do sistema (abrir programa, erro, broxar...):
+   entra na fila e deixa a frase atual terminar; fala em FALAR
+   TUDO, aparece no balão em SÓ BALÃO, some no DESATIVADO */
+function vinNarra(msg){vinFala(msg,{fila:true})}
+function vinFraseAleatoria(){
+  var n;do{n=Math.floor(Math.random()*helperTips.length)}while(n===vinUltima);
+  vinUltima=n;return helperTips[n];
+}
+function syncVozState(){
+  var b=ctxMenu.querySelector('[data-ctx="voz"]');if(!b)return;
+  var rotulo=vinModo==="tudo"?"VOZ: FALAR TUDO":
+             vinModo==="balao"?"VOZ: SÓ BALÃO":"VOZ: DESATIVADO";
+  b.textContent=rotulo;
+  b.classList.toggle("pressed",vinModo==="tudo");
+  b.setAttribute("aria-pressed",vinModo==="tudo"?"true":"false");
+  b.setAttribute("aria-label","Voz do "+HELPERS[helperQuem].nome+": "+
+    rotulo.slice(5).toLowerCase()+". Toque para mudar o modo.");
+}
+function vinLiga(ligar,msg){
+  vinOn=!!ligar&&vinModo!=="off";
+  vinEl.classList.toggle("on",vinOn);
+  if(!vinOn)vinParaDeFalar();
+  syncVozState();
+  if(vinOn&&msg)vinFala(msg);
+}
+function vinDefineModo(modo){
+  vinModo=modo;syncVozState();
+  if(modo==="off"){
+    vinOn=false;vinEl.classList.remove("on");
+    vinParaDeFalar();beep(440,.09);return;
+  }
+  vinOn=true;vinEl.classList.add("on");
+  vinFala(modo==="tudo"?"Voz de IA ativada, família. Agora eu falo tudo.":
+                        "Agora eu só falo por balão. Silêncio, família.");
+}
+function vinCiclaModo(){
+  vinDefineModo(vinModo==="tudo"?"balao":vinModo==="balao"?"off":"tudo");
+}
+function openHelper(msg){if(vinModo==="off")return;vinLiga(true,msg)}
+syncVozState();syncHelperState();
+tornaArrastavel(vinEl,function(){vinPosicionaBalao()});
+vinEl.addEventListener("click",function(){
+  if(Date.now()<(+(vinEl.dataset.arrastouAte||0)))return; /* soltou do arrasto: não fala */
+  vinFala(vinFraseAleatoria());
+});
+vinEl.addEventListener("keydown",function(e){
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();vinFala(vinFraseAleatoria())}
+});
+
+/* ---------- MENU INICIAR + BROXAR ---------- */
+var menu=$("#startMenu");
+/* fotos de exibição clássicas reais do MSN (DefaultDPs, 96x96,
+   baixa resolução pixelada como são): cada clique na foto gira
+   pra próxima. Começa no bonequinho cinza padrão do print, depois
+   as que ele citou (cara do skate, coqueiro, cachorro, bola) e o
+   resto do pacote. O ícone BROXAR (assets/broxar-icon.png) é
+   redesenhado pixel a pixel: quadrado vermelho arredondado com o
+   símbolo fálico de power em vermelho escuro, igual à referência. */
+var AVATARES=[
+ {src:ASSET_MAP["assets/avatar-bonequinho.png"],nome:"bonequinho"},
+ {src:ASSET_MAP["assets/avatar-skate.png"],nome:"cara do skate"},
+ {src:ASSET_MAP["assets/avatar-coqueiro.png"],nome:"coqueiro"},
+ {src:ASSET_MAP["assets/avatar-cachorro.png"],nome:"cachorro"},
+ {src:ASSET_MAP["assets/avatar-bola.png"],nome:"bola de futebol"},
+ {src:ASSET_MAP["assets/avatar-patinho.png"],nome:"patinho de borracha"},
+ {src:ASSET_MAP["assets/avatar-margarida.png"],nome:"margarida laranja"},
+ {src:ASSET_MAP["assets/avatar-praia.png"],nome:"cadeiras de praia"},
+ {src:ASSET_MAP["assets/avatar-foguete.png"],nome:"foguete"},
+ {src:ASSET_MAP["assets/avatar-moto.png"],nome:"moto de trilha"},
+ {src:ASSET_MAP["assets/avatar-cavalos.png"],nome:"cavalos"},
+ {src:ASSET_MAP["assets/avatar-xadrez.png"],nome:"peças de xadrez"}];
+var avatarN=0;
+menu.innerHTML=
+ '<div class="menuUser">'+
+   '<button id="avatarBtn" type="button" data-act="avatar" '+
+     'aria-label="Foto do usuário: bonequinho. Toque para trocar a foto." '+
+     'title="Trocar a foto"><img id="avatarImg" src="'+AVATARES[0].src+'" alt=""></button>'+
+   '<input id="userName" type="text" value="MAMADOR" maxlength="14" '+
+     'aria-label="Nome do usuário. Toque para trocar." autocomplete="off" '+
+     'autocapitalize="characters" spellcheck="false">'+
+ '</div>'+
+ '<div class="menuApps">'+
+ APPS.filter(function(a){return !a.hidden}).map(function(a){
+   return '<button class="item" data-app="'+a.id+'">'+svgIcon(a.art)+
+     '<span>'+a.label.replace(/<br>/g," ")+'</span></button>'}).join("")+
+ '<hr><button class="item" data-act="error">'+svgIcon("broxar")+'<span>Gerar erro aleatório</span></button>'+
+ '<button class="item" data-act="bsod">'+svgIcon("tetris")+'<span>Tela azul (coragem)</span></button>'+
+ '</div>'+
+ '<button class="item" id="broxarItem" data-act="broxar">'+
+   '<img data-asset-src=ASSET_MAP["assets/broxar-icon.png"] alt=""><span>BROXAR</span></button>';
+/* nome do usuário editável: começa MAMADOR, troca tocando nele */
+(function(){
+  var nome=$("#userName");
+  nome.addEventListener("click",function(e){e.stopPropagation();this.select()});
+  nome.addEventListener("keydown",function(e){
+    e.stopPropagation();
+    if(e.key==="Enter")this.blur();
+    if(e.key==="Escape"){this.value=this.dataset.antes||"MAMADOR";this.blur()}
+  });
+  nome.addEventListener("focus",function(){this.dataset.antes=this.value});
+  nome.addEventListener("blur",function(){
+    this.value=(this.value.trim()||"MAMADOR").toUpperCase();
+  });
+})();
+/* cursor em cima do BROXAR: o Vin FALA "Desejas broxar?" — sem
+   balão escrito, só a voz (e a boquinha mexendo) */
+(function(){
+  var bx=$("#broxarItem");
+  function pergunta(){
+    if(vinModo==="off")return; /* voz desativada: ele não fala nada */
+    if(!vinOn)vinLiga(true); /* menu aberto rapidinho: ele aparece pra falar */
+    vinFala("Desejas broxar?",{semBalao:true});
+  }
+  bx.addEventListener("pointerenter",pergunta);
+  bx.addEventListener("focus",pergunta);
+})();
+/* símbolo do INICIAR igual ao print do Rodrigo (2026-12-19): três
+   formas pretas pixeladas separadas, em Y deitado — forma grande
+   inclinada descendo do canto superior esquerdo até a pontinha no
+   meio embaixo, forma menor no canto superior direito com a
+   pontinha virada pra esquerda, e forma grande quadrada embaixo
+   dela, à direita. Grade 24x17 extraída pixel a pixel do print.
+   O azul da imagem é só o cursor por cima, não faz parte do botão. */
+(function(){
+  var mapa=[
+   ".####.............#####.",
+   "#######..........#######",
+   "########........########",
+   "#########.......########",
+   "###########.....########",
+   "#############..########.",
+   "..############..######..",
+   "...############.#####...",
+   "....###########.###.....",
+   ".....##########....##...",
+   ".........#####.....###..",
+   "..........###...#######.",
+   "...........##..########.",
+   "...............########.",
+   "...............########.",
+   "...............########.",
+   "................#######."];
+  var rects="";
+  mapa.forEach(function(linha,y){
+    var x=0;
+    while(x<linha.length){
+      if(linha[x]!=="#"){x++;continue}
+      var x0=x;while(x<linha.length&&linha[x]==="#")x++;
+      rects+='<rect x="'+x0+'" y="'+y+'" width="'+(x-x0)+'" height="1"/>';
+    }
+  });
+  $("#startBtn").innerHTML=
+   '<svg viewBox="0 0 24 17" aria-hidden="true" fill="#262626">'+rects+'</svg>INICIAR';
+})();
+$("#startBtn").addEventListener("click",function(e){
+  e.stopPropagation();menu.classList.toggle("on");
+  this.classList.toggle("pressed",menu.classList.contains("on"));beep(800,.05);
+  vinNarra(menu.classList.contains("on")?"Menu Iniciar aberto.":"Menu Iniciar fechado.")});
+document.addEventListener("click",function(e){
+  if(!menu.contains(e.target)){menu.classList.remove("on");$("#startBtn").classList.remove("pressed")}});
+menu.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.act==="avatar"){ /* gira a foto do MSN, menu continua aberto */
+    avatarN=(avatarN+1)%AVATARES.length;
+    $("#avatarImg").src=AVATARES[avatarN].src;
+    b.setAttribute("aria-label","Foto do usuário: "+AVATARES[avatarN].nome+
+      ". Toque para trocar a foto.");
+    beep(1000,.05);
+    return;
+  }
+  menu.classList.remove("on");$("#startBtn").classList.remove("pressed");
+  if(b.dataset.app)openApp(b.dataset.app);
+  else if(b.dataset.act==="error")spawnError();
+  else if(b.dataset.act==="bsod")bsod();
+  else if(b.dataset.act==="broxar")confirmBroxar();
+});
+function confirmBroxar(){
+  beep(660,.1);
+  var w=makeWin("broxarDlg","Broxar",
+   '<div style="display:flex;gap:14px;align-items:center">'+
+   '<span style="width:52px;height:52px;flex:none;display:grid;place-items:center;background:#000080;color:#fff;'+
+   'font-family:\'Press Start 2P\',monospace;font-size:24px">?</span>'+
+   '<p style="margin:0;font-size:26px">Desejas broxar?</p></div>'+
+   '<p style="display:flex;gap:10px;justify-content:center;margin:16px 0 2px">'+
+   '<button class="btn bevel" id="broxarSim" style="min-width:96px">Sim</button>'+
+   '<button class="btn bevel" id="broxarNao" style="min-width:96px">Não</button></p>',340);
+  focusWin(w);
+  vinFala("Desejas broxar?");
+  var sim=w.querySelector("#broxarSim"),nao=w.querySelector("#broxarNao");
+  if(sim&&!sim.dataset.bound){sim.dataset.bound=1;nao.dataset.bound=1;
+    sim.addEventListener("click",function(){closeWin("broxarDlg");doBroxar()});
+    nao.addEventListener("click",function(){closeWin("broxarDlg");
+      openHelper("Ufa. Continua duro... digo, ligado. Boa escolha.")});
+  }
+}
+var broxarStage=0;
+var BROXAR_MSGS=[
+ "O sistema broxou com sucesso. Acontece com todo mundo, relaxa.",
+ "Desligando... ele deu tudo de si. Literalmente tudo.",
+ "Pintows69 entrando em repouso. Nem Viagra resolve agora.",
+ "Foi bom pra você? Pro sistema foi. Até a próxima, safado.",
+ "Encerrando os trabalhos: o tesão acabou, o sono venceu.",
+ "O sistema pede um cigarrinho e cinco minutinhos.",
+ "Broxando sem vergonha nenhuma. Amanhã ele acorda duro de novo.",
+ "Salvando as preliminares... pronto, pode ir dormir."
+];
+function doBroxar(){
+  broxarStage=1;
+  if(typeof mpAudio!=="undefined")mpAudio.pause();
+  document.body.classList.remove("system-on"); /* sistema desligando: some o mouse */
+  var bx=$("#broxando");
+  bx.className="on wait";
+  $("#broxandoFilete").style.display="none";
+  $("#broxandoCenter").innerHTML='<div><div class="big">Broxando...</div><br>'+
+    '<small>fechando tudo, sem pressa. aguenta firme. ou não.</small></div>';
+  somDesligar();
+  vinNarra("Broxando. Fechando tudo, sem pressa. Aguenta firme. Ou não.");
+  /* espera um pouquinho, depois a animação com a mesma imagem do loading */
+  setTimeout(function(){
+    if(broxarStage!==1)return;
+    broxarStage=2;
+    bx.className="on win95img";
+    $("#broxandoFilete").style.display="block";
+    var msg=BROXAR_MSGS[Math.floor(Math.random()*BROXAR_MSGS.length)];
+    $("#broxandoCenter").innerHTML='<div class="msgBox"><div class="t">Pintows69</div><p>'+msg+'</p></div>';
+    vinNarra(msg);
+    setTimeout(function(){
+      if(broxarStage!==2)return;
+      broxarStage=3;
+      bx.className="on off";
+      $("#broxandoFilete").style.display="none";
+      $("#broxandoCenter").innerHTML='<div><div class="big">Agora você pode<br>broxar o computador<br>com segurança.</div><br>'+
+        '<small>(toca aqui pra ligar de novo, safado)</small></div>';
+      vinNarra("Agora você pode broxar o computador com segurança.");
+    },4800);
+  },3000);
+}
+$("#broxando").addEventListener("click",function(){
+  if(broxarStage===3)location.reload();
+});
+/* relógio igual ao vídeo: 3:40, 26/5/21 — anda de verdade a partir daí.
+   Pôr o cursor em cima da hora (ou tocar nela) faz o Vin falar a hora
+   que o relógio mostra: "São três e quarenta.", balão junto, nas
+   peças gravadas. Respeita o modo VOZ (falar tudo / só balão /
+   desativado) igual ao resto da narração. */
+var clockMin=3*60+40;
+function tickClock(){
+  var h=Math.floor(clockMin/60)%24,m=clockMin%60;
+  var el=$("#clock");
+  el.innerHTML=h+":"+(m<10?"0":"")+m+"<br>26/5/21";
+  el.setAttribute("aria-label","Relógio: "+h+":"+(m<10?"0":"")+m+
+    ". Toque pra ouvir a hora.");
+  /* peças do minuto que vem já pré-carregadas, sem competir com a
+     entrada: só depois que o pré-carregamento geral começou */
+  if(typeof vinPreloadComecou!=="undefined"&&vinPreloadComecou)
+    vinPreloadPaths(vinHoraSegmentos(clockMin+1)
+      .map(function(s){return VIN_CLIPS[s][0]}),true);
+}
+tickClock();
+setInterval(function(){clockMin++;tickClock()},60000);
+var ultimaFalaHora=0,ultimoMinFalado=-1;
+function falaHora(){
+  var agora=Date.now();
+  /* toque dispara pointerenter + click no mesmo gesto: fala uma vez.
+     Cursor saindo e voltando depois de falar, fala de novo. */
+  if(clockMin===ultimoMinFalado&&agora-ultimaFalaHora<1500)return;
+  ultimaFalaHora=agora;ultimoMinFalado=clockMin;
+  vinFala(vinHoraTexto(clockMin));
+}
+(function(){
+  var el=$("#clock");
+  el.addEventListener("pointerenter",falaHora);
+  el.addEventListener("click",falaHora);
+  el.addEventListener("keydown",function(e){
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();falaHora()}});
+})();
+
+/* ---------- PROGRAMAS ---------- */
+function openApp(id){
+  var nomes={trash:"Lixeira",penetris:"Penetris.sex",chuter:"Pinto Chuter.sex",
+    pint:"Pint.sex",labipinto:"Labipinto.sex",piton:"Piton.sex",
+    clicker:"CockClicker.sex",faloguys:"Faloguys.sex",
+    media:"Pintows Medio Player.sex"};
+  if(nomes[id])vinNarra("Abrindo "+nomes[id]+".");
+  if(id==="trash")return appTrash();
+  if(id==="clicker")return appClicker();
+  if(id==="penetris")return appPenetris();
+  if(id==="pint")return appPint();
+  if(id==="media")return appMedia();
+  if(id==="faloguys")return appFalo();
+  if(id==="chuter")return appChuter();
+  if(id==="piton")return appPiton();
+  if(id==="labipinto")return appLabi();
+}
+function appTrash(){
+  var w=makeWin("trash","Lixeira",
+   '<p>Conteúdo da lixeira:</p><ul style="margin:6px 0;padding-left:22px">'+
+   '<li>vergonha_na_cara.txt</li><li>historico_do_navegador.log</li>'+
+   '<li>desenho1.penisge</li><li>ex-namorada.jpg (apagada com raiva)</li></ul>'+
+   '<p style="text-align:center"><button class="btn bevel" id="emptyTrash">Esvaziar lixeira</button></p>',340);
+  var b=w.querySelector("#emptyTrash");
+  if(b&&!b.dataset.bound){b.dataset.bound=1;b.addEventListener("click",function(){
+    spawnError("Não deu","A vergonha na cara não pode ser apagada. Ela volta sozinha.")})}
+}
+/* CockClicker — fiel ao vídeo/print: janela vermelha "CockClicker",
+   fundo vinho, "COCKS CLICKED: N" branco pixelado no topo centro,
+   cookie fálico laranja com gotas pretas (redesenhado HD 8 bits a
+   partir do print) no centro, crescendo e pulsando com o contorno
+   laranja expandindo a cada clique, cabeça do Vin à direita e o
+   cursor fora da frente do cookie (some dentro da arena). O leite
+   cinza sobe do fundo conforme clica; quando cobre a tela, nos 400
+   cliques, ganha — tela de vitória e tocar joga de novo. Clique
+   rápido conta todos: conta no pointerdown, sem trava. */
+var clicks=0;
+function appClicker(){
+  var w=makeWin("clicker","CockClicker",
+   '<canvas class="game" id="ckCv" width="640" height="460"></canvas>',
+   660,"pitonWin clickerWin");
+  if(w.dataset.bound){if(w._ckResume)w._ckResume();return}
+  w.dataset.bound=1;
+  var cv=w.querySelector("#ckCv"),ctx=cv.getContext("2d");
+  var W=640,H=460,META=400;
+  var cookie=new Image();cookie.data-asset-src=ASSET_MAP["assets/cookie-clicker.png"];
+  var vin=new Image();vin.data-asset-src=ASSET_MAP["assets/vin-fechada.png"];
+  var silhueta=null;
+  cookie.onload=function(){
+    silhueta=document.createElement("canvas");
+    silhueta.width=cookie.naturalWidth;silhueta.height=cookie.naturalHeight;
+    var g=silhueta.getContext("2d");
+    g.drawImage(cookie,0,0);
+    g.globalCompositeOperation="source-in";
+    g.fillStyle="#ff8c1a";g.fillRect(0,0,silhueta.width,silhueta.height);
+  };
+  if(clicks>=META)clicks=0;
+  var pulso=0,ganhou=false,raf=null,ultimoBeep=0;
+  function texto(t,x,y,size,cor){
+    ctx.font=size+"px 'Press Start 2P',monospace";
+    ctx.textAlign="center";ctx.fillStyle=cor||"#fff";
+    ctx.fillText(t,x,y);
+  }
+  function desenha(agora){
+    ctx.imageSmoothingEnabled=false;
+    ctx.fillStyle="#4d0006";ctx.fillRect(0,0,W,H);
+    var prog=Math.min(1,clicks/META);
+    /* cookie no centro, crescendo conforme clica, pulsando no clique */
+    var ch=(150+prog*195)*(1+.10*pulso),cw=ch*532/616;
+    var cx=268,cy=268+Math.sin(agora/420)*3;
+    if(cookie.complete&&cookie.naturalWidth){
+      if(silhueta&&pulso>0.02){
+        /* contorno laranja expandindo e sumindo, igual aos frames */
+        var esc=1.03+.17*(1-pulso);
+        ctx.save();ctx.globalAlpha=.8*pulso;
+        ctx.drawImage(silhueta,cx-cw*esc/2,cy-ch*esc/2,cw*esc,ch*esc);
+        ctx.restore();
+      }
+      ctx.drawImage(cookie,cx-cw/2,cy-ch/2,cw,ch);
+    }
+    /* cabeça do Vin à direita, igual ao print */
+    if(vin.complete&&vin.naturalWidth){
+      var vh=152,vw=vh*vin.naturalWidth/vin.naturalHeight;
+      ctx.drawImage(vin,548-vw/2,cy-vh/2,vw,vh);
+    }
+    /* o leite cinza sobe do fundo conforme clica */
+    if(prog>0){
+      var topo=H-prog*H;
+      ctx.fillStyle="#b9b1b5";ctx.beginPath();
+      ctx.moveTo(0,H);
+      for(var x=0;x<=W;x+=16)
+        ctx.lineTo(x,topo+Math.round(Math.sin(x/38+agora/300)*3/3)*3);
+      ctx.lineTo(W,H);ctx.closePath();ctx.fill();
+      ctx.fillStyle="#d8d2d6";
+      for(var x2=0;x2<W;x2+=16)
+        ctx.fillRect(x2,topo+Math.round(Math.sin(x2/38+agora/300)*3/3)*3,16,4);
+    }
+    texto("COCKS CLICKED: "+clicks,W/2,46,17,ganhou?"#4d0006":"#fff");
+    if(ganhou){
+      texto("VOCE VENCEU!",W/2,196,30,"#a80000");
+      texto("O LEITE COBRIU TUDO",W/2,238,14,"#4d0006");
+      texto("TOCA PRA JOGAR DE NOVO",W/2,292,12,"#4d0006");
+    }
+  }
+  function loop(agora){
+    if(!document.body.contains(w)){raf=null;return}
+    pulso=Math.max(0,pulso-.055);
+    desenha(agora);
+    raf=requestAnimationFrame(loop);
+  }
+  function comeca(){
+    cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(loop);
+  }
+  /* cursor não fica na frente do cookie: some dentro da arena */
+  function cursorArena(e){
+    var r=cv.getBoundingClientRect();
+    var dentro=openWins.clicker===w&&
+      e.clientX>=r.left&&e.clientX<=r.right&&
+      e.clientY>=r.top&&e.clientY<=r.bottom&&e.target===cv;
+    document.body.classList.toggle("piton-arena",!!dentro);
+  }
+  document.addEventListener("pointerdown",cursorArena,true);
+  document.addEventListener("pointermove",cursorArena,{capture:true,passive:true});
+  document.addEventListener("pointerup",cursorArena,true);
+  document.addEventListener("pointercancel",cursorArena,true);
+  w.querySelector('[data-a="close"]').addEventListener("click",function(){
+    document.body.classList.remove("piton-arena")});
+  /* conta no pointerdown: clique rápido conta TODOS, sem trava */
+  cv.addEventListener("pointerdown",function(e){
+    e.preventDefault();
+    if(ganhou){clicks=0;ganhou=false;pulso=0;beep(880,.12);return}
+    clicks++;pulso=1;
+    var agora=performance.now();
+    if(agora-ultimoBeep>45){ultimoBeep=agora;beep(320+Math.random()*420,.05)}
+    if(clicks>=META){
+      ganhou=true;
+      beep(880,.15);
+      setTimeout(function(){beep(1174,.2)},160);
+      setTimeout(function(){beep(1568,.35)},330);
+    }
+  });
+  w._ckResume=function(){if(!raf)comeca()};
+  comeca();
+}
+/* Penetris.sex — recriado do vídeo/print: janela vermelha título
+   "Penetris", arena branca larga com borda de bolinhas laranjas e
+   peças ciano pixeladas TODAS em forma de pinto (em pé, deitado,
+   torto, comprido, curtinho, duplo), caindo e empilhando. A peça
+   segue o cursor/dedo pros lados, onde ele quer que ela caia —
+   aqui o cursor fica VISÍVEL, diferente do Piton —, tocar gira e
+   arrastar pra baixo acelera a queda. Linha completa some e soma
+   VIAGRAS; game over com PRESS A TO RESTART (tocar na arena
+   também joga de novo). */
+var penetrisBest=0;
+function appPenetris(){
+  var w=makeWin("penetris","Penetris",
+   '<canvas class="game" id="ptCv" width="512" height="336"></canvas>',
+   560,"pitonWin penetrisWin");
+  if(w.dataset.bound){if(w._penetrisResume)w._penetrisResume();return}
+  w.dataset.bound=1;
+  var cv=w.querySelector("#ptCv"),ctx=cv.getContext("2d");
+  var COLS=30,ROWS=19,CELL=16,OX=16,OY=16,W=512,H=336;
+  var PECAS=[
+    [[0,1,0],[0,1,0],[1,1,1]],           /* em pé, o clássico do vídeo */
+    [[0,1,0],[0,1,0],[0,1,0],[1,1,1]],   /* comprido */
+    [[0,1,0],[1,1,1]],                   /* curtinho */
+    [[0,1,0],[0,1,0],[1,1,0]],           /* torto pra esquerda */
+    [[0,1,0],[0,1,0],[0,1,1]],           /* torto pra direita */
+    [[1,0,0],[1,1,1],[1,0,0]],           /* deitado */
+    [[1,0,1],[1,0,1],[1,1,1]]            /* duplo */
+  ];
+  var grid,cur,score,lines,over,timer=null,lastStep=0,lockAt=0,
+      soft=false,alvoX=null,drag=null;
+  function speed(){return Math.max(180,640-lines*30)}
+  function hit(x,y,s){
+    for(var j=0;j<s.length;j++)for(var i=0;i<s[j].length;i++){
+      if(!s[j][i])continue;
+      var gx=x+i,gy=y+j;
+      if(gx<0||gx>=COLS||gy>=ROWS)return true;
+      if(gy>=0&&grid[gy][gx])return true;
+    }
+    return false;
+  }
+  /* a peça segue o cursor/dedo pros lados, até onde der */
+  function segue(clientX){
+    if(!cur||over)return;
+    var r=cv.getBoundingClientRect();
+    if(!r.width)return;
+    var gx=(clientX-r.left)/r.width*W;
+    var alvo=Math.round((gx-OX)/CELL-cur.s[0].length/2);
+    alvo=Math.max(0,Math.min(COLS-cur.s[0].length,alvo));
+    var antes=cur.x;
+    while(cur.x<alvo&&!hit(cur.x+1,cur.y,cur.s))cur.x++;
+    while(cur.x>alvo&&!hit(cur.x-1,cur.y,cur.s))cur.x--;
+    if(cur.x!==antes)lockAt=0;   /* deslizou no chão: ganha um tempinho */
+  }
+  function gira(){
+    if(!cur||over)return;
+    var r=cur.s[0].map(function(_,i){
+      return cur.s.map(function(row){return row[i]}).reverse()});
+    var kicks=[0,-1,1,-2,2];
+    for(var k=0;k<kicks.length;k++){
+      if(!hit(cur.x+kicks[k],cur.y,r)){
+        cur.x+=kicks[k];cur.s=r;lockAt=0;beep(740,.05);return;
+      }
+    }
+    if(!hit(cur.x,cur.y-1,r)){cur.y--;cur.s=r;lockAt=0;beep(740,.05)}
+  }
+  function spawn(){
+    var s=PECAS[Math.floor(Math.random()*PECAS.length)]
+      .map(function(r){return r.slice()});
+    cur={s:s,x:Math.floor((COLS-s[0].length)/2),y:-s.length+1};
+    lockAt=0;
+    if(alvoX!==null)segue(alvoX);
+    if(hit(cur.x,cur.y,cur.s))gameOver();
+  }
+  function reset(){
+    grid=[];
+    for(var y=0;y<ROWS;y++)grid.push(new Array(COLS).fill(0));
+    score=0;lines=0;over=false;soft=false;drag=null;
+    spawn();draw();
+  }
+  function lock(){
+    var estourou=false;
+    for(var j=0;j<cur.s.length;j++)for(var i=0;i<cur.s[j].length;i++){
+      if(!cur.s[j][i])continue;
+      if(cur.y+j<0)estourou=true;
+      else grid[cur.y+j][cur.x+i]=1;
+    }
+    score++;                              /* um Viagra por pinto encaixado */
+    var cleared=0;
+    for(var y=ROWS-1;y>=0;y--){
+      if(grid[y].every(function(v){return v})){
+        grid.splice(y,1);
+        grid.unshift(new Array(COLS).fill(0));
+        cleared++;y++;
+      }
+    }
+    if(cleared){
+      lines+=cleared;
+      score+=cleared*cleared*10;
+      beep(990,.16);
+    }else beep(420,.06);
+    if(estourou){gameOver();draw();return}
+    spawn();
+    lastStep=Date.now();
+    draw();
+  }
+  function gameOver(){
+    over=true;soft=false;stop();
+    penetrisBest=Math.max(penetrisBest,score);
+    beep(160,.4,"sawtooth");
+  }
+  function tick(){
+    if(!document.body.contains(w)){stop();return}
+    if(over||!cur)return;
+    var now=Date.now();
+    if(!hit(cur.x,cur.y+1,cur.s)){
+      lockAt=0;
+      if(now-lastStep>=(soft?42:speed())){
+        cur.y++;lastStep=now;draw();
+      }
+    }else{
+      if(!lockAt)lockAt=now;
+      if(now-lockAt>=(soft?70:380))lock();
+    }
+  }
+  function stop(){clearInterval(timer);timer=null}
+  function start(){
+    stop();reset();lastStep=Date.now();
+    timer=setInterval(tick,30);
+  }
+  /* ---------- desenho ---------- */
+  function rr(x,y,wd,ht,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);ctx.arcTo(x+wd,y,x+wd,y+ht,r);
+    ctx.arcTo(x+wd,y+ht,x,y+ht,r);ctx.arcTo(x,y+ht,x,y,r);
+    ctx.arcTo(x,y,x+wd,y,r);ctx.closePath();
+  }
+  function borda(){
+    ctx.fillStyle="#ff8c1a";
+    var x,y;
+    for(x=4;x<W-4;x+=8){
+      rr(x,1,7,7,2);ctx.fill();rr(x,9,7,7,2);ctx.fill();
+      rr(x,H-16,7,7,2);ctx.fill();rr(x,H-8,7,7,2);ctx.fill();
+    }
+    for(y=4;y<H-4;y+=8){
+      rr(1,y,7,7,2);ctx.fill();rr(9,y,7,7,2);ctx.fill();
+      rr(W-16,y,7,7,2);ctx.fill();rr(W-8,y,7,7,2);ctx.fill();
+    }
+  }
+  function celula(gx,gy){
+    if(gy<0)return;
+    var x=OX+gx*CELL,y=OY+gy*CELL;
+    ctx.fillStyle="#22d3ee";ctx.fillRect(x+1,y+1,CELL-2,CELL-2);
+    ctx.strokeStyle="#0b1e6e";ctx.lineWidth=2;
+    ctx.strokeRect(x+2,y+2,CELL-4,CELL-4);
+    ctx.fillStyle="#fff";ctx.fillRect(x+3,y+3,4,4);
+    ctx.fillStyle="#8f0000";ctx.fillRect(x+CELL-5,y+CELL-5,3,3);
+  }
+  function texto(t,y,size,cor){
+    ctx.font=size+"px 'Press Start 2P',monospace";
+    ctx.textAlign="center";ctx.fillStyle=cor;
+    ctx.fillText(t,W/2,y);ctx.textAlign="left";
+  }
+  function draw(){
+    ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);
+    borda();
+    texto("VIAGRAS: "+score,H/2+6,16,"rgba(224,0,0,.14)");
+    for(var y=0;y<ROWS;y++)
+      for(var x=0;x<COLS;x++)if(grid[y][x])celula(x,y);
+    if(cur&&!over)
+      for(var j=0;j<cur.s.length;j++)
+        for(var i=0;i<cur.s[j].length;i++)
+          if(cur.s[j][i])celula(cur.x+i,cur.y+j);
+    if(over){
+      ctx.fillStyle="rgba(255,255,255,.8)";
+      ctx.fillRect(OX,OY,W-OX*2,H-OY*2);
+      texto("GAME OVER",112,16,"#000");
+      texto("HIGHSCORE: "+penetrisBest,146,12,"#000");
+      texto("VIAGRAS: "+score,198,30,"#e00000");
+      texto("PRESS A TO RESTART",236,11,"#000");
+    }
+  }
+  /* ---------- controle: segue o cursor/dedo, tocar gira,
+     arrastar pra baixo acelera ---------- */
+  cv.addEventListener("pointerdown",function(e){
+    if(over){start();return}
+    drag={x:e.clientX,y:e.clientY,t:Date.now(),moved:0};
+    alvoX=e.clientX;segue(e.clientX);draw();
+    try{cv.setPointerCapture(e.pointerId)}catch(err){}
+  });
+  cv.addEventListener("pointermove",function(e){
+    if(over)return;
+    if(!drag){
+      if(e.pointerType==="mouse"){alvoX=e.clientX;segue(e.clientX);draw()}
+      return;
+    }
+    alvoX=e.clientX;segue(e.clientX);
+    soft=(e.clientY-drag.y>28);
+    drag.moved=Math.max(drag.moved,
+      Math.hypot(e.clientX-drag.x,e.clientY-drag.y));
+    draw();
+  });
+  function solta(e,giraSeToque){
+    if(!drag)return;
+    var toque=drag.moved<12&&Date.now()-drag.t<400;
+    drag=null;soft=false;
+    if(toque&&giraSeToque&&!over){gira();draw()}
+  }
+  cv.addEventListener("pointerup",function(e){solta(e,true)});
+  cv.addEventListener("pointercancel",function(e){solta(e,false)});
+  document.addEventListener("keydown",function(e){
+    if(openWins.penetris!==w||+w.style.zIndex!==zTop)return;
+    var k=e.key.toLowerCase();
+    if(over){if(k==="a"||k==="r")start();return}
+    if(!cur)return;
+    if(k==="arrowleft"||k==="a"){
+      e.preventDefault();
+      if(!hit(cur.x-1,cur.y,cur.s)){cur.x--;lockAt=0;draw()}
+    }else if(k==="arrowright"||k==="d"){
+      e.preventDefault();
+      if(!hit(cur.x+1,cur.y,cur.s)){cur.x++;lockAt=0;draw()}
+    }else if(k==="arrowdown"||k==="s"){e.preventDefault();soft=true}
+    else if(k==="arrowup"||k==="w"||k===" "){
+      e.preventDefault();gira();draw();
+    }
+  });
+  document.addEventListener("keyup",function(e){
+    var k=e.key.toLowerCase();
+    if(k==="arrowdown"||k==="s")soft=false;
+  });
+  /* reabrir a janela com a partida parada retoma o jogo */
+  w._penetrisResume=function(){if(over||!timer)start()};
+  start();
+}
+/* Pint.sex — "Pint - Se pinta com meu pinto", recriado da gravação do
+   Rodrigo: título ciano, salvar (azul) / maximizar (laranja) /
+   fechar (vermelho) no topo direito, barra lateral cinza com
+   slider de espessura em cima, lápis e borracha em forma de pinto
+   e a grade de cores embaixo. Salvar cria desenho0.penisge,
+   desenho1.penisge... na área de trabalho, com miniatura do
+   desenho; tocar no ícone reabre o desenho no Pint. */
+var pintSalvos=[];
+function appPint(abrirSalvo){
+  var w=makeWin("pint","Pint - Se pinta com meu pinto",
+   '<div class="pintSide">'+
+     '<div class="pintSlider" role="slider" tabindex="0" aria-label="Espessura do traço"'+
+       ' aria-valuemin="1" aria-valuemax="10" aria-valuenow="4">'+
+       '<div class="pintTrack"></div><div class="pintThumb"></div></div>'+
+     '<button class="pintTool sel" data-tool="lapis" aria-label="Lápis" aria-pressed="true">'+
+       '<span class="toolArt"><img data-asset-src=ASSET_MAP["assets/pint-cursor.png"] alt="" draggable="false"></span></button>'+
+     '<button class="pintTool" data-tool="borracha" aria-label="Borracha" aria-pressed="false">'+
+       '<span class="toolArt"><img data-asset-src=ASSET_MAP["assets/pint-borracha.png"] alt="" draggable="false"></span></button>'+
+     '<div class="pintColors"></div>'+
+   '</div>'+
+   '<div class="pintCanvasWrap"><canvas id="pintCanvas" width="1000" height="760"'+
+     ' aria-label="Folha de desenho do Pint"></canvas></div>',
+   720,"cyan pintWin");
+  if(w.dataset.bound){
+    if(typeof abrirSalvo==="number"&&w._carregaSalvo)w._carregaSalvo(abrirSalvo);
+    return;
+  }
+  w.dataset.bound=1;
+  w.style.top="14px";
+  /* botão de salvar azul com disquete, antes do maximizar laranja
+     e do fechar vermelho — igual ao topo da gravação */
+  var titulo=w.querySelector(".title");
+  var btnSalvar=document.createElement("button");
+  btnSalvar.className="pintSaveBtn";btnSalvar.type="button";
+  btnSalvar.setAttribute("aria-label","Salvar desenho");
+  btnSalvar.title="Salvar desenho";
+  btnSalvar.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true">'+
+    '<path d="M3 2h11l3 3v13H3z" fill="#dfe9ff" stroke="#000" stroke-width="1.6"/>'+
+    '<rect x="6" y="2" width="7" height="6" fill="#2456e0" stroke="#000" stroke-width="1.2"/>'+
+    '<rect x="10" y="3.4" width="2.4" height="3.4" fill="#fff"/>'+
+    '<rect x="5.4" y="11" width="9.2" height="7" fill="#fff" stroke="#000" stroke-width="1.2"/></svg>';
+  titulo.insertBefore(btnSalvar,titulo.querySelector('[data-a="max"]'));
+
+  var cv=w.querySelector("#pintCanvas"),ctx=cv.getContext("2d");
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.lineCap="round";ctx.lineJoin="round";
+  var ferramenta="lapis",cor="#000000",espessura=12,desenhando=false,ultimo=null;
+
+  /* grade de cores da gravação, duas por linha:
+     branco/preto, cinza/vermelho, laranja/amarelo,
+     verde/azul, roxo/rosa */
+  var cores=[["#ffffff","branco"],["#000000","preto"],["#808080","cinza"],
+    ["#e00000","vermelho"],["#ff7f00","laranja"],["#ffe600","amarelo"],
+    ["#00a000","verde"],["#0000e0","azul"],["#7d00a8","roxo"],["#ff00c8","rosa"]];
+  var grade=w.querySelector(".pintColors");
+  cores.forEach(function(par){
+    var b=document.createElement("button");b.type="button";
+    b.style.background=par[0];b.setAttribute("aria-label","Cor "+par[1]);
+    if(par[0]===cor)b.className="sel";
+    b.addEventListener("click",function(){
+      cor=par[0];ferramenta="lapis";syncFerramentas();
+      grade.querySelectorAll("button").forEach(function(x){x.classList.remove("sel")});
+      b.classList.add("sel");beep(1000,.04);
+    });
+    grade.appendChild(b);
+  });
+
+  /* lápis e borracha, os dois em forma de pinto */
+  var botoesFerr=w.querySelectorAll(".pintTool");
+  function syncFerramentas(){
+    botoesFerr.forEach(function(b){
+      var ativa=b.dataset.tool===ferramenta;
+      b.classList.toggle("sel",ativa);
+      b.setAttribute("aria-pressed",ativa?"true":"false");
+    });
+    cursorPintAtualiza();
+  }
+  botoesFerr.forEach(function(b){
+    b.addEventListener("click",function(){
+      ferramenta=b.dataset.tool;syncFerramentas();beep(900,.04);
+    });
+  });
+
+  /* slider de espessura: arrasta o botãozinho branco na trilha;
+     pra baixo engrossa, pra cima afina */
+  var slider=w.querySelector(".pintSlider"),thumb=slider.querySelector(".pintThumb");
+  var ESP_MIN=3,ESP_MAX=34;
+  function syncSlider(){
+    var f=(espessura-ESP_MIN)/(ESP_MAX-ESP_MIN);
+    thumb.style.top=(8+f*(122-16))+"px";
+    slider.setAttribute("aria-valuenow",String(Math.round(1+f*9)));
+  }
+  function sliderPos(e){
+    var r=slider.getBoundingClientRect();
+    var f=Math.min(1,Math.max(0,(e.clientY-r.top-8)/(r.height-16)));
+    espessura=Math.round(ESP_MIN+f*(ESP_MAX-ESP_MIN));syncSlider();
+  }
+  var arrastandoSlider=false;
+  slider.addEventListener("pointerdown",function(e){
+    arrastandoSlider=true;sliderPos(e);
+    try{slider.setPointerCapture(e.pointerId)}catch(err){}
+    e.preventDefault();
+  });
+  slider.addEventListener("pointermove",function(e){if(arrastandoSlider)sliderPos(e)});
+  slider.addEventListener("pointerup",function(){arrastandoSlider=false});
+  slider.addEventListener("pointercancel",function(){arrastandoSlider=false});
+  slider.addEventListener("keydown",function(e){
+    if(e.key==="ArrowDown"||e.key==="ArrowRight"){espessura=Math.min(ESP_MAX,espessura+2)}
+    else if(e.key==="ArrowUp"||e.key==="ArrowLeft"){espessura=Math.max(ESP_MIN,espessura-2)}
+    else return;
+    e.preventDefault();syncSlider();
+  });
+  syncSlider();
+
+  /* cursor do Pint: troca o cursor vermelho do sistema pelo pinto
+     ciano (rosa na borracha) enquanto o ponteiro está na folha.
+     Em pé no modo normal; desenhando, inclinado com a ponta no
+     traço e o circulozinho do tamanho da espessura. */
+  var pinCur=$("#pinCursor"),pinImg=pinCur.querySelector(".pinIn img"),
+      pinTip=pinCur.querySelector(".pinTip");
+  function cursorPintAtualiza(){
+    if(!pinCur.classList.contains("pintMode"))return;
+    pinImg.src=ferramenta==="borracha"?ASSET_MAP["assets/pint-borracha.png"]:ASSET_MAP["assets/pint-cursor.png"];
+    var d=ferramenta==="borracha"?espessura*1.8:espessura;
+    pinTip.style.width=Math.max(6,d)+"px";pinTip.style.height=Math.max(6,d)+"px";
+  }
+  function cursorPintEntra(){
+    pinCur.classList.add("pintMode");cursorPintAtualiza();
+  }
+  function cursorPintSai(){
+    pinCur.classList.remove("pintMode","drawing");
+    pinImg.data-asset-src=ASSET_MAP["assets/cursor-base.png"];
+  }
+  titulo.querySelector('[data-a="close"]').addEventListener("click",cursorPintSai);
+
+  function pos(e){var r=cv.getBoundingClientRect();
+    return{x:(e.clientX-r.left)*cv.width/r.width,
+           y:(e.clientY-r.top)*cv.height/r.height,
+           escala:cv.width/r.width}}
+  function traco(a,b){
+    ctx.strokeStyle=ferramenta==="borracha"?"#ffffff":cor;
+    ctx.lineWidth=(ferramenta==="borracha"?espessura*1.8:espessura)*b.escala;
+    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+  }
+  cv.addEventListener("pointerenter",cursorPintEntra);
+  cv.addEventListener("pointerleave",function(){if(!desenhando)cursorPintSai()});
+  cv.addEventListener("pointerdown",function(e){
+    if(e.pointerType==="mouse"&&e.button!==0)return;
+    cursorPintEntra();
+    desenhando=true;ultimo=pos(e);
+    pinCur.classList.add("drawing");cursorPintAtualiza();
+    traco(ultimo,ultimo); /* toque parado também marca o ponto */
+    try{cv.setPointerCapture(e.pointerId)}catch(err){}
+    e.preventDefault();
+  });
+  cv.addEventListener("pointermove",function(e){
+    if(e.pointerType==="mouse")cursorPintEntra();
+    if(!desenhando)return;
+    var p=pos(e);traco(ultimo,p);ultimo=p;
+  });
+  function fimTraco(e){
+    if(!desenhando)return;
+    desenhando=false;ultimo=null;
+    pinCur.classList.remove("drawing");
+    /* no dedo, soltou = volta o cursor normal do sistema;
+       no mouse ele fica em pé sobre a folha, igual ao vídeo */
+    if(e&&e.pointerType!=="mouse")cursorPintSai();
+  }
+  cv.addEventListener("pointerup",fimTraco);
+  cv.addEventListener("pointercancel",fimTraco);
+
+  /* salvar: cria desenhoN.penisge na área de trabalho com a
+     miniatura do desenho; tocar no ícone reabre aqui no Pint */
+  function carregaSalvo(i){
+    var salvo=pintSalvos[i];if(!salvo)return;
+    var img=new Image();
+    img.onload=function(){
+      ctx.fillStyle="#fff";ctx.fillRect(0,0,cv.width,cv.height);
+      ctx.drawImage(img,0,0,cv.width,cv.height);
+    };
+    img.src=salvo.cheio;
+  }
+  w._carregaSalvo=carregaSalvo;
+  btnSalvar.addEventListener("click",function(e){
+    e.stopPropagation();
+    var n=pintSalvos.length,nome="desenho"+n+".penisge";
+    var mini=document.createElement("canvas");mini.width=184;mini.height=140;
+    var mctx=mini.getContext("2d");
+    mctx.fillStyle="#fff";mctx.fillRect(0,0,184,140);
+    mctx.drawImage(cv,0,0,184,140);
+    pintSalvos.push({nome:nome,cheio:cv.toDataURL("image/png")});
+    var lugares=[[66,27],[80,27],[52,27],[66,45],[80,45],[52,45],[66,9],[52,9]];
+    var lugar=lugares[n%lugares.length];
+    var b=document.createElement("button");b.className="icon novo";
+    b.style.left=lugar[0]+"%";b.style.top=(lugar[1]+Math.floor(n/lugares.length)*4)+"%";
+    b.innerHTML='<span class="art"><img class="thumb" src="'+mini.toDataURL("image/png")+
+      '" alt="" draggable="false"></span><span class="lbl">'+nome+'</span>';
+    tornaArrastavel(b);
+    b.addEventListener("click",function(){
+      if(Date.now()<(+(b.dataset.arrastouAte||0)))return;
+      beep(1200,.05);vinNarra("Abrindo "+nome+".");appPint(n);
+    });
+    iconsEl.appendChild(b);
+    setTimeout(function(){b.classList.remove("novo")},1600);
+    beep(880,.12);
+    vinNarra("Salvo! "+nome+" salvo na área de trabalho. Obra de arte, sem dúvida.");
+  });
+
+  if(typeof abrirSalvo==="number")carregaSalvo(abrirSalvo);
+}
+/* Pintows Medio Player.sex — músicas de verdade, chiptune/8-bit da
+   época, CC0 do OpenGameArt, embarcadas em assets/ e tocadas por
+   <audio> num toque só (play direto no gesto, como o iPhone pede) */
+var tracks=[
+ {t:"pintows69 theme — 8Bit Title Screen.mp3",d:"0:22",src:ASSET_MAP["assets/musica-title.mp3"]},
+ {t:"lunar moth (a mariposa do sistema).mp3",d:"0:55",src:ASSET_MAP["assets/musica-lunar.mp3"]},
+ {t:"re-sow — semeando de novo.mp3",d:"1:42",src:ASSET_MAP["assets/musica-resow.mp3"]},
+ {t:"cunning plan (plano safado).mp3",d:"0:11",src:ASSET_MAP["assets/musica-cunning.mp3"]}
+];
+var mpSel=0; /* mpAudio = #auPlayer, elemento nativo do DOM */
+function fmtT(sec){if(!isFinite(sec))return "0:00";
+  var m=Math.floor(sec/60),s=Math.floor(sec%60);
+  return m+":"+(s<10?"0":"")+s}
+function appMedia(){
+  var w=makeWin("media","Pintows Medio Player.sex",
+   '<div class="viz sunken">'+new Array(18).fill("<i></i>").join("")+'</div>'+
+   '<p id="nowPlaying" style="text-align:center;margin:8px 0">Toca numa música que ela toca. Um toque só.</p>'+
+   '<div id="progWrap" class="sunken" role="slider" aria-label="Progresso da música"><div id="prog"></div></div>'+
+   '<p style="text-align:center;margin:4px 0"><span id="mpTime">0:00 / 0:00</span></p>'+
+   '<p style="text-align:center"><button class="btn bevel" id="mpPlay">▶ Tocar</button> '+
+   '<button class="btn bevel" id="mpStop">⏹ Parar</button></p>'+
+   '<div id="trackList"></div>'+
+   '<p style="font-size:16px;text-align:center;margin:10px 0 0;color:#333">Chiptunes CC0 do OpenGameArt: '+
+   'Joth, Locomule, Chasersgaming e congusbongus.</p>',400,"cyan");
+  if(w.dataset.bound)return;
+  w.dataset.bound=1;
+  var list=w.querySelector("#trackList");
+  tracks.forEach(function(tr,i){var b=document.createElement("button");
+    b.className="track sunken"+(i===mpSel?" sel":"");
+    b.innerHTML="<span>♪ "+tr.t+"</span><span>"+tr.d+"</span>";
+    b.addEventListener("click",function(){playTrack(i)});
+    list.appendChild(b)});
+  function syncMp(){
+    var playing=!mpAudio.paused&&!mpAudio.ended;
+    w.classList.toggle("playing",playing);
+    w.querySelector("#mpPlay").textContent=playing?"⏸ Pausar":"▶ Tocar";
+    list.querySelectorAll(".track").forEach(function(x,i){
+      x.classList.toggle("sel",i===mpSel)});
+    if(mpAudio.src)
+      w.querySelector("#nowPlaying").textContent=
+        (playing?"♪ Tocando: ":"⏸ Pausado: ")+tracks[mpSel].t;
+    var dur=mpAudio.duration||0;
+    w.querySelector("#prog").style.width=
+      (dur?Math.min(100,mpAudio.currentTime/dur*100):0)+"%";
+    w.querySelector("#mpTime").textContent=
+      fmtT(mpAudio.currentTime)+" / "+fmtT(dur);
+  }
+  function playTrack(i){
+    if(i===mpSel&&mpAudio.src&&!mpAudio.ended){
+      /* mesma faixa: retoma de onde pausou */
+      mpAudio._wantPlay=true;mpAudio.muted=false;
+      var pr0=mpAudio.play();
+      if(pr0&&pr0.catch)pr0.catch(function(){syncMp()});
+      syncMp();vinNarra("Tocando "+tracks[mpSel].t+".");return;
+    }
+    mpSel=i;
+    mpAudio._wantPlay=true;mpAudio.muted=false;
+    mpAudio.src=tracks[i].src;mpAudio.volume=1;
+    var pr=mpAudio.play(); /* direto no toque: o iPhone libera */
+    if(pr&&pr.catch)pr.catch(function(){
+      w.querySelector("#nowPlaying").textContent=
+        "O navegador segurou o som. Toca ▶ Tocar de novo.";
+      syncMp();
+    });
+    syncMp();vinNarra("Tocando "+tracks[i].t+".");
+  }
+  mpAudio.ontimeupdate=syncMp;
+  mpAudio.onloadedmetadata=syncMp;
+  mpAudio.onplay=syncMp;
+  mpAudio.onpause=syncMp;
+  mpAudio.onended=function(){playTrack((mpSel+1)%tracks.length)};
+  mpAudio.onerror=function(){
+    w.querySelector("#nowPlaying").textContent=
+      "Essa faixa não carregou. Toca em outra.";
+    syncMp();vinNarra("Essa faixa não carregou. Toca em outra.");
+  };
+  w.querySelector("#mpPlay").addEventListener("click",function(){
+    if(!mpAudio.paused&&!mpAudio.ended){mpAudio.pause();syncMp();
+      vinNarra("Música pausada.")}
+    else playTrack(mpSel);
+  });
+  w.querySelector("#mpStop").addEventListener("click",function(){
+    mpAudio.pause();
+    try{mpAudio.currentTime=0}catch(e){}
+    syncMp();
+    w.querySelector("#nowPlaying").textContent=
+      "Parou. O silêncio também é música.";
+    vinNarra("Música parada.");
+  });
+  w.querySelector("#progWrap").addEventListener("click",function(e){
+    if(!mpAudio.duration)return;
+    var r=this.getBoundingClientRect();
+    mpAudio.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*mpAudio.duration;
+    syncMp();
+  });
+  syncMp();
+}
+/* Faloguys.sex — labirinto rosa com bonequinhos e nomes, igual ao vídeo */
+var MAZE=[
+ "################",
+ "#....#......#..#",
+ "#.##.#.####.#.##",
+ "#.#....#....#..#",
+ "#.#.######.###.#",
+ "#.#......#...#.#",
+ "#.######.#.#.#.#",
+ "#......#.#.#...#",
+ "######.#.#.#####",
+ "#....#...#.....#",
+ "#.##.#####.###.#",
+ "#.#......#...#.#",
+ "#.#.####.###.#.#",
+ "#...#......#...#",
+ "###.##########.#",
+ "#..............E"];
+function drawMaze(ctx,S,player,npcs){
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,16*S,16*S);
+  for(var y=0;y<16;y++)for(var x=0;x<16;x++){
+    if(MAZE[y][x]==="#"){ctx.fillStyle="#e91e63";ctx.fillRect(x*S,y*S,S,S)}
+    if(MAZE[y][x]==="E"){ctx.fillStyle="#69f0ae";ctx.fillRect(x*S+2,y*S+2,S-4,S-4);
+      ctx.fillStyle="#000";ctx.font="bold 11px VT323";ctx.fillText("SAÍ",x*S-1,y*S+14)}}
+  function bean(p,color,name){
+    ctx.fillStyle=color;
+    ctx.fillRect(p.x*S+4,p.y*S+3,S-8,S-6);
+    ctx.fillStyle="#fff";ctx.fillRect(p.x*S+6,p.y*S+5,S-12,7);
+    ctx.fillStyle="#111";ctx.fillRect(p.x*S+8,p.y*S+7,3,3);ctx.fillRect(p.x*S+S-11,p.y*S+7,3,3);
+    if(name){ctx.fillStyle=color;ctx.font="bold 13px VT323";ctx.textAlign="center";
+      ctx.fillText(name,p.x*S+S/2,p.y*S-2);ctx.textAlign="left"}}
+  (npcs||[]).forEach(function(n){bean(n,n.c,n.name)});
+  if(player)bean(player,"#7b1fa2","você");
+}
+function mazeMove(p,dx,dy){
+  var nx=p.x+dx,ny=p.y+dy;
+  if(MAZE[ny]&&MAZE[ny][nx]!=="#"){p.x=nx;p.y=ny;return true}return false;
+}
+function appFalo(){
+  var w=makeWin("faloguys","Faloguys.sex",
+   '<p style="text-align:center;margin:0 0 8px">Corre no labirinto rosa com a galera. Chega na saída!</p>'+
+   '<canvas class="game sunken" id="fgCv" width="320" height="320"></canvas>'+
+   '<div class="pad"><span></span><button class="bevel" data-d="0,-1">▲</button><span></span>'+
+   '<button class="bevel" data-d="-1,0">◀</button><button class="bevel" data-d="0,1">▼</button>'+
+   '<button class="bevel" data-d="1,0">▶</button></div>',380);
+  if(w.dataset.bound)return;w.dataset.bound=1;
+  var cv=w.querySelector("#fgCv"),ctx=cv.getContext("2d");
+  var player={x:1,y:1};
+  var npcs=[{x:5,y:1,c:"#e00000",name:"me"},{x:9,y:3,c:"#0a8a3c",name:"fixer0"},
+            {x:3,y:9,c:"#1a2fb0",name:"sombrayz"},{x:12,y:9,c:"#ff7a1a",name:"fi"},
+            {x:7,y:13,c:"#c2185b",name:"pr"}];
+  function draw(){drawMaze(ctx,20,player,npcs)}
+  w.querySelectorAll(".pad button").forEach(function(b){
+    b.addEventListener("click",function(){
+      var d=b.dataset.d.split(",").map(Number);
+      if(mazeMove(player,d[0],d[1])){beep(800,.04);
+        npcs.forEach(function(n){
+          var dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+          var r=dirs[Math.floor(Math.random()*4)];mazeMove(n,r[0],r[1])});
+        draw();
+        if(MAZE[player.y][player.x]==="E"){
+          beep(880,.15);setTimeout(function(){beep(1174,.25)},150);
+          spawnError("Você chegou!","Primeiro lugar no Faloguys. A coroa é sua, feijãozinho.");
+          player={x:1,y:1};draw();
+        }
+      }})});
+  draw();
+}
+/* Pinto Chuter — duelo você x máquina, fiel ao vídeo: janela
+   vermelha, fundo vinho escuro, 3 linhas vermelhas numeradas
+   1/2/3 dos dois lados, bonequinho fálico de arminha de ponta
+   vermelha (sprite do print, balançando), inimigo espelhado em
+   cor aleatória verde/amarela — nunca vermelho, sempre
+   diferente do seu azul — nomes + 3 corações pixelados embaixo e a
+   cabeça do Vin no centro. Arrasta pra cima/baixo (ou setas)
+   pra trocar de linha, uma por gesto; toca/clica (ou espaço)
+   pra atirar a bolinha branca. A máquina é rápida e esperta:
+   alinha, atira e desvia dos seus tiros. Cada acerto derruba
+   um coração; quem zerar os 3 do outro ganha. */
+function appChuter(){
+  var w=makeWin("chuter","Pinto Chuter",
+   '<canvas id="chCv" width="640" height="460"></canvas>',660,"pitonWin chuterWin");
+  if(w.dataset.bound){if(w._chResume)w._chResume();return}
+  w.dataset.bound=1;
+  var cv=w.querySelector("#chCv"),ctx=cv.getContext("2d");
+  /* proporções dos frames: vazio grande em cima (~26%), 3 faixas
+     baixinhas entre 4 linhas vermelhas grossas, e embaixo uma
+     área alta com nomes/corações e o Vin grande cortado no fim */
+  var W=640,H=460,LINES=[118,166,214,262];
+  var nomeEl=document.querySelector("#userName");
+  var meuNome=((nomeEl&&nomeEl.value)||"VOCE").toUpperCase().slice(0,14);
+  var CORES=[{B:"#0b62d6",D:"#1b1b6b"},{B:"#0da33a",D:"#074d1c"},
+             {B:"#f2c400",D:"#8a6400"}];
+  /* sprite do print: domo, faixa escura, olhinhos brancos,
+     arminha cinza de ponta vermelha, mãozinha vermelha e as
+     duas bolinhas embaixo */
+  var SPR=[
+  "............BBBBBBBB................",
+  "..........BBBBBBBBBBBB..............",
+  ".........BBBBBBBBBBBBBB.............",
+  "........BBBBBBBBBBBBBBBB............",
+  "........DDDDDDDDDDDDDDDD............",
+  ".......BBBBBBBBBBBBBBBBBB...........",
+  ".......BBDDDDDDDDDDDDDDBB...........",
+  ".......BBDDDWWDDWWDDDDDBB...........",
+  ".......BBDDDWWDDWWDDDDDBB...........",
+  ".......BBDDDDDDBBDDDDDDBB...........",
+  "......BBBBBBBBBBBBBBBBBBBB..........",
+  "......BBBBBBBBBBBBBBBBBB............",
+  "........BBBBBBBBBBBBBB..............",
+  ".....BBBBBBBBBBBBBBBBBBBB...........",
+  "...BBBBBBBBBBBBBBBBGGGGGGGGGGGGGRR..",
+  ".BBBBBBBBBBBBBBBBBGGGGGGGGGGGGGGRR..",
+  "BBBBBBBBBBBBBBBBBGGGGGGGGGGGGGG.....",
+  "BBBBBBBBBBBRRRRRRRBBgggGGGGGG.......",
+  "BBBBBBBBBBRRRRRRRRRBB...............",
+  "BBBBBBBBBBBRRRRRRBBBB...............",
+  "BBBBBBBBBBBBBBBBBBBBBBBBB...........",
+  ".BBBBBBBBBBBBBBBBBBBBBBBBB..........",
+  ".BBBBBBBBBBBBB.BBBBBBBBBBB..........",
+  "..BBBBBBBBBBB...BBBBBBBBB...........",
+  "..BBBBBBBBBB.....BBBBBBBB...........",
+  "...BBBBBBBB.......BBBBBB............",
+  "....BBBBBB.........BBBB............."];
+  var HEART=[".XX.XX.","XXXXXXX","XXXXXXX",".XXXXX.","..XXX..","...X..."];
+  function spriteCanvas(cor){
+    var c=document.createElement("canvas");
+    c.width=SPR[0].length;c.height=SPR.length;
+    var g=c.getContext("2d");
+    var pal={B:cor.B,D:cor.D,W:"#fff",G:"#3d3d3d",g:"#1e1e1e",R:"#e02020"};
+    SPR.forEach(function(row,y){for(var x=0;x<row.length;x++){
+      if(pal[row[x]]){g.fillStyle=pal[row[x]];g.fillRect(x,y,1,1)}}});
+    return c;
+  }
+  var vinFechada=new Image(),vinAberta=new Image();
+  vinFechada.data-asset-src=ASSET_MAP["assets/vin-fechada.png"];
+  vinAberta.data-asset-src=ASSET_MAP["assets/vin-aberta.png"];
+  var eu,ele,tiros,efeitos,estado,fimTexto,raf=null,ultimo=0,vinBocaAte=0;
+  function lutador(x,corIdx){
+    return {x:x,lane:1,y:0,deY:0,paraY:0,movendo:0,cor:corIdx,
+      img:spriteCanvas(CORES[corIdx]),vidas:3,coolAte:0,invulnAte:0,
+      flashAte:0,recuoAte:0,morto:0};
+  }
+  function laneY(l){return LINES[l+1]-4} /* pés na linha de baixo da faixa */
+  function reset(){
+    /* você é o azul do print; a máquina sorteia verde ou amarelo
+       (nunca vermelho, sempre diferente de você) */
+    eu=lutador(84,0);ele=lutador(W-84,1+Math.floor(Math.random()*2));
+    eu.y=ele.y=laneY(1);
+    tiros=[];efeitos=[];estado="prepara";fimTexto="";
+    setTimeout(function(){if(estado==="prepara")estado="luta"},900);
+  }
+  function mover(l,dir){
+    var novo=Math.max(0,Math.min(2,l.lane+dir));
+    if(novo===l.lane||l.morto)return false;
+    l.lane=novo;l.deY=l.y;l.paraY=laneY(novo);l.movendo=performance.now();
+    return true;
+  }
+  function atirar(l,dir,agora){
+    if(l.morto||agora<l.coolAte)return false;
+    l.coolAte=agora+(l===eu?420:640);
+    l.recuoAte=agora+130;
+    tiros.push({x:l.x+dir*30,y:l.y-18,dir:dir,lane:l.lane,dono:l});
+    beep(l===eu?1500:1100,.05);
+    return true;
+  }
+  /* ----- a máquina: pensa rápido, alinha, atira e desvia ----- */
+  var proximoPensar=0,atiraEm=0;
+  function ia(agora){
+    if(estado!=="luta"||ele.morto)return;
+    /* desvia: UMA decisão por tiro meu, com tempo de reação e
+       chance real de falhar — rápida e esperta, não invencível */
+    for(var i=0;i<tiros.length;i++){
+      var t=tiros[i];
+      if(t.dono!==eu)continue;
+      var dist=ele.x-t.x;
+      if(!t.reagiu&&dist>0&&dist<320){
+        t.reagiu=1;
+        if(Math.random()<.7)t.desviaEm=agora+130+Math.random()*190;
+      }
+      if(t.desviaEm&&agora>=t.desviaEm&&t.lane===ele.lane){
+        t.desviaEm=0;
+        var opcoes=[0,1,2].filter(function(l){return l!==t.lane});
+        /* prefere a linha que já alinha comigo, pra revidar */
+        opcoes.sort(function(p,q){
+          return Math.abs(p-eu.lane)-Math.abs(q-eu.lane)});
+        var alvo=Math.random()<.75?opcoes[0]:opcoes[1];
+        if(mover(ele,alvo-ele.lane)){atiraEm=0;return}
+      }
+    }
+    if(agora<proximoPensar)return;
+    proximoPensar=agora+70;
+    if(ele.lane===eu.lane){
+      /* alinhado: mira rapidinho e atira (se eu não sair da linha) */
+      if(!atiraEm)atiraEm=agora+90+Math.random()*160;
+      if(agora>=atiraEm){atiraEm=0;atirar(ele,-1,agora)}
+    }else{
+      atiraEm=0;
+      /* corre pra minha linha; de vez em quando finge que foge */
+      if(Math.random()<.12)mover(ele,ele.lane<eu.lane?-1:1);
+      else mover(ele,ele.lane<eu.lane?1:-1);
+    }
+  }
+  function acerta(vitima,agora){
+    vitima.vidas--;vitima.flashAte=agora+260;vitima.invulnAte=agora+650;
+    vinBocaAte=agora+550;
+    beep(220,.2,"sawtooth");
+    if(vitima.vidas<=0){
+      vitima.morto=agora;estado="fim";
+      fimTexto=vitima===ele?meuNome:"MAQUINA";
+      if(vitima===ele){beep(880,.15);
+        setTimeout(function(){beep(1174,.2)},160);
+        setTimeout(function(){beep(1568,.3)},330);}
+      else{beep(392,.2);
+        setTimeout(function(){beep(262,.35)},200);}
+    }
+  }
+  function passo(agora){
+    var dt=Math.min(50,agora-ultimo)/1000;ultimo=agora;
+    [eu,ele].forEach(function(l){
+      if(l.movendo){
+        var p=Math.min(1,(agora-l.movendo)/110);
+        l.y=l.deY+(l.paraY-l.deY)*p;
+        if(p>=1)l.movendo=0;
+      }
+    });
+    ia(agora);
+    tiros.forEach(function(t){t.x+=t.dir*620*dt});
+    /* bolinhas se encontrando na mesma linha COLIDEM e se anulam:
+       nenhuma atravessa — estoura o efeitinho no meio */
+    for(var i=0;i<tiros.length;i++)for(var j=i+1;j<tiros.length;j++){
+      var a=tiros[i],b=tiros[j];
+      if(a.morta||b.morta||a.dono===b.dono||a.lane!==b.lane)continue;
+      if(Math.abs(a.x-b.x)<=15){
+        a.morta=b.morta=true;
+        efeitos.push({x:(a.x+b.x)/2,y:a.y,ate:agora+280});
+        beep(980,.07,"square");
+      }
+    }
+    tiros=tiros.filter(function(t){
+      if(t.morta)return false;
+      var alvo=t.dono===eu?ele:eu;
+      if(!alvo.morto&&t.lane===alvo.lane&&agora>=alvo.invulnAte&&
+         Math.abs(t.x-alvo.x)<26){acerta(alvo,agora);return false}
+      return t.x>-20&&t.x<W+20;
+    });
+    efeitos=efeitos.filter(function(e){return agora<e.ate});
+  }
+  function texto(s,x,y,size,align){
+    ctx.font=size+"px 'Press Start 2P',monospace";
+    ctx.textAlign=align||"center";ctx.fillStyle="#fff";
+    ctx.fillText(s,x,y);
+  }
+  function coracao(x,y){
+    var s=4;
+    HEART.forEach(function(row,ry){for(var rx=0;rx<row.length;rx++){
+      if(row[rx]!=="X")continue;
+      ctx.fillStyle=rx>=4?"#b8001c":"#e60023";
+      ctx.fillRect(x+rx*s,y+ry*s,s,s)}});
+    ctx.fillStyle="#fff";ctx.fillRect(x+s+1,y+s+1,3,3);
+  }
+  /* só os corações que restam, sobrepostos um no outro igual
+     aos frames (nada de coração apagado de fundo) */
+  function coracoes(cx,y,vidas){
+    var larg=28+(Math.max(1,vidas)-1)*17;
+    for(var i=0;i<vidas;i++)coracao(cx-larg/2+i*17,y);
+  }
+  function desenhaLutador(l,espelhado,agora){
+    var bob=l.morto?0:Math.abs(Math.sin(agora/170+(espelhado?1.4:0)))*-2.5;
+    var recuo=agora<l.recuoAte?(espelhado?4:-4):0;
+    var sw=54,sh=41; /* sprite pequeno dentro da faixa, igual ao frame */
+    ctx.save();
+    ctx.translate(l.x+recuo,l.y+bob);
+    if(l.morto){
+      var p=Math.min(1,(agora-l.morto)/450);
+      ctx.rotate((espelhado?1:-1)*p*Math.PI/2);
+      ctx.globalAlpha=1-p*.25;
+    }
+    if(espelhado)ctx.scale(-1,1);
+    if(agora<l.flashAte&&Math.floor(agora/60)%2===0)
+      ctx.filter="brightness(3)";
+    ctx.drawImage(l.img,-sw/2,-sh,sw,sh);
+    ctx.restore();
+    ctx.filter="none";
+  }
+  function desenhaVin(agora){
+    var vin=agora<vinBocaAte?vinAberta:vinFechada;
+    if(vin.complete&&vin.naturalWidth){
+      /* cabeça grande no centro, cortada pela borda de baixo */
+      var vh=196,vw=vh*vin.naturalWidth/vin.naturalHeight;
+      ctx.drawImage(vin,W/2-vw/2,LINES[3]+32,vw,vh);
+    }
+  }
+  function desenha(agora){
+    ctx.imageSmoothingEnabled=false;
+    ctx.fillStyle="#16000b";ctx.fillRect(0,0,W,H);
+    /* 4 linhas vermelhas grossas de ponta a ponta formando as
+       3 faixas, numeradas 1/2/3 nas duas pontas de cada faixa */
+    ctx.fillStyle="#e60012";
+    LINES.forEach(function(y){ctx.fillRect(0,y,W,5)});
+    for(var l=0;l<3;l++){
+      var ny=LINES[l]+32;
+      texto(String(l+1),24,ny,14);
+      texto(String(l+1),W-24,ny,14);
+    }
+    /* nome de cada jogador ACIMA do sprite, colado na linha de
+       cima da faixa dele e acompanhando quando ele troca de faixa */
+    texto(meuNome,eu.x,eu.y-47,11);
+    texto("MAQUINA",ele.x,ele.y-47,11);
+    desenhaLutador(eu,false,agora);
+    desenhaLutador(ele,true,agora);
+    /* tiro: bolinha branca com rastro de bolinhas vermelhas */
+    tiros.forEach(function(t){
+      for(var k=3;k>=1;k--){
+        ctx.fillStyle="#d4000f";ctx.beginPath();
+        ctx.arc(t.x-t.dir*k*17,t.y,6-k,0,Math.PI*2);ctx.fill();
+      }
+      ctx.fillStyle="#fff";ctx.beginPath();
+      ctx.arc(t.x,t.y,6,0,Math.PI*2);ctx.fill();
+    });
+    /* efeito da colisão: estrelinha pixelada expandindo */
+    efeitos.forEach(function(e){
+      var p=1-(e.ate-agora)/280,r=4+p*16;
+      ctx.fillStyle="#fff";
+      [[0,-1],[0,1],[-1,0],[1,0],[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(d){
+        ctx.fillRect(e.x+d[0]*r-2,e.y+d[1]*r-2,5,5)});
+      ctx.fillStyle="#e02020";ctx.fillRect(e.x-3,e.y-3,7,7);
+    });
+    /* embaixo: nome + corações sobrepostos de cada lado */
+    texto(meuNome,140,LINES[3]+38,12);
+    texto("MAQUINA",W-140,LINES[3]+38,12);
+    coracoes(140,LINES[3]+50,eu.vidas);
+    coracoes(W-140,LINES[3]+50,ele.vidas);
+    desenhaVin(agora);
+    if(estado==="fim"){
+      /* fim igual ao frame: cena escurece, o Vin continua claro,
+         VENCEDOR: + nome gigante pixelado + PRESS R TO RESTART */
+      ctx.fillStyle="rgba(0,0,0,.55)";ctx.fillRect(0,0,W,H);
+      desenhaVin(agora);
+      texto("VENCEDOR:",W/2,LINES[1]-8,15);
+      var tam=36;
+      ctx.font=tam+"px 'Press Start 2P',monospace";
+      var largNome=ctx.measureText(fimTexto).width;
+      if(largNome>W-36)tam=Math.floor(tam*(W-36)/largNome);
+      texto(fimTexto,W/2,LINES[2]+28,tam);
+      texto("PRESS R TO RESTART",W/2,LINES[3]+16,13);
+    }
+  }
+  function loop(agora){
+    if(!document.body.contains(w)){raf=null;return}
+    passo(agora);desenha(agora);
+    raf=requestAnimationFrame(loop);
+  }
+  function comeca(){
+    cancelAnimationFrame(raf);reset();ultimo=performance.now();
+    raf=requestAnimationFrame(loop);
+  }
+  /* ----- controle: arrasta pra cima/baixo troca de linha (uma
+     por gesto, dá pra emendar), toque/clique atira ----- */
+  var drag=null;
+  function cursorArena(e){
+    var r=cv.getBoundingClientRect();
+    var dentro=openWins.chuter===w&&
+      e.clientX>=r.left&&e.clientX<=r.right&&
+      e.clientY>=r.top&&e.clientY<=r.bottom&&
+      (drag||e.target===cv);
+    document.body.classList.toggle("piton-arena",!!dentro);
+  }
+  document.addEventListener("pointerdown",cursorArena,true);
+  document.addEventListener("pointermove",cursorArena,{capture:true,passive:true});
+  document.addEventListener("pointerup",cursorArena,true);
+  document.addEventListener("pointercancel",cursorArena,true);
+  w.querySelector('[data-a="close"]').addEventListener("click",function(){
+    document.body.classList.remove("piton-arena")});
+  cv.addEventListener("pointerdown",function(e){
+    e.preventDefault();
+    if(estado==="fim"){comeca();return}
+    drag={y:e.clientY,moveu:false};
+    try{cv.setPointerCapture(e.pointerId)}catch(err){}
+  });
+  cv.addEventListener("pointermove",function(e){
+    if(!drag||estado!=="luta")return;
+    if(drag.moveu)return; /* uma linha por gesto */
+    var dy=e.clientY-drag.y;
+    if(Math.abs(dy)<26)return;
+    mover(eu,dy>0?1:-1);drag.moveu=true;
+  });
+  cv.addEventListener("pointerup",function(){
+    if(drag&&!drag.moveu&&estado==="luta")atirar(eu,1,performance.now());
+    drag=null;
+  });
+  cv.addEventListener("pointercancel",function(){drag=null});
+  document.addEventListener("keydown",function(e){
+    if(openWins.chuter!==w)return;
+    var k=e.key.toLowerCase();
+    if(estado==="fim"&&(k==="r"||k===" ")){e.preventDefault();comeca();return}
+    if(estado!=="luta")return;
+    if(k==="arrowup"||k==="w"){e.preventDefault();mover(eu,-1)}
+    else if(k==="arrowdown"||k==="s"){e.preventDefault();mover(eu,1)}
+    else if(k===" "){e.preventDefault();atirar(eu,1,performance.now())}
+  });
+  w._chResume=function(){if(!raf)comeca()};
+  comeca();
+}
+/* Piton.sex — recriado fiel da gravação: janela vermelha "Piton",
+   arena vinho escuro com borda de bolinhas laranjas, VIAGRAS: N
+   branco pixelado no centro e o Viagra azulzinho. A cobrinha é um
+   pinto: a primeira parte é a cabecinha, a última são as bolinhas
+   e o que cresce a cada Viagra é o meio — e a cada Viagra ela
+   fica mais rápida. Controla arrastando o dedo pra direção (e
+   setas/WASD). Quando morre, o corpo inteiro vira foguinhos e
+   aparece GAME OVER / HIGHSCORE / VIAGRAS / PRESS R TO RESTART
+   (tocar na arena também joga de novo). */
+var pitonBest=0;
+function appPiton(){
+  var w=makeWin("piton","Piton",
+   '<canvas class="game" id="snCv" width="480" height="352"></canvas>',540,"pitonWin");
+  if(w.dataset.bound){if(w._pitonResume)w._pitonResume();return}
+  w.dataset.bound=1;
+  var cv=w.querySelector("#snCv"),ctx=cv.getContext("2d");
+  var COLS=28,ROWS=20,CELL=16,OX=16,OY=16,W=480,H=352;
+  var snake,dir,queue,food,score,over,timer=null,flameTimer=null,flameTick=0;
+  function speed(){return Math.max(68,195-score*7)}
+  function place(){
+    while(true){
+      food={x:Math.floor(Math.random()*COLS),y:Math.floor(Math.random()*ROWS)};
+      if(!snake.some(function(p){return p.x===food.x&&p.y===food.y}))return;
+    }
+  }
+  function reset(){
+    snake=[{x:9,y:10},{x:8,y:10},{x:7,y:10}];
+    dir={x:1,y:0};queue=[];score=0;over=false;place();draw();
+  }
+  function start(){
+    clearTimeout(timer);clearInterval(flameTimer);flameTimer=null;
+    reset();timer=setTimeout(step,speed());
+  }
+  function setDir(x,y){
+    var last=queue.length?queue[queue.length-1]:dir;
+    if(last.x===-x&&last.y===-y)return;          /* não vira pra trás */
+    if(last.x===x&&last.y===y)return;
+    if(queue.length<3)queue.push({x:x,y:y});
+  }
+  function step(){
+    if(!document.body.contains(w)){timer=null;return}
+    if(queue.length)dir=queue.shift();
+    var h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+    var comeu=(h.x===food.x&&h.y===food.y);
+    var corpo=comeu?snake:snake.slice(0,-1);
+    if(h.x<0||h.y<0||h.x>=COLS||h.y>=ROWS||
+       corpo.some(function(p){return p.x===h.x&&p.y===h.y})){die();return}
+    snake.unshift(h);
+    if(comeu){score++;place();beep(990,.08)}else snake.pop();
+    draw();
+    timer=setTimeout(step,speed());
+  }
+  function die(){
+    over=true;clearTimeout(timer);timer=null;
+    pitonBest=Math.max(pitonBest,score);
+    beep(160,.4,"sawtooth");
+    draw();
+    flameTimer=setInterval(function(){
+      if(!document.body.contains(w)){clearInterval(flameTimer);flameTimer=null;return}
+      flameTick++;draw();
+    },170);
+  }
+  /* ---------- desenho ---------- */
+  function cx(p){return OX+p.x*CELL+CELL/2}
+  function cy(p){return OY+p.y*CELL+CELL/2}
+  function rr(x,y,wd,ht,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);ctx.arcTo(x+wd,y,x+wd,y+ht,r);ctx.arcTo(x+wd,y+ht,x,y+ht,r);
+    ctx.arcTo(x,y+ht,x,y,r);ctx.arcTo(x,y,x+wd,y,r);ctx.closePath();
+  }
+  function borda(){
+    ctx.fillStyle=over?"#5e4210":"#ff8c1a";
+    var x,y;
+    for(x=4;x<W-4;x+=8){rr(x,1,7,7,2);ctx.fill();rr(x,9,7,7,2);ctx.fill();
+      rr(x,H-16,7,7,2);ctx.fill();rr(x,H-8,7,7,2);ctx.fill()}
+    for(y=4;y<H-4;y+=8){rr(1,y,7,7,2);ctx.fill();rr(9,y,7,7,2);ctx.fill();
+      rr(W-16,y,7,7,2);ctx.fill();rr(W-8,y,7,7,2);ctx.fill()}
+  }
+  function viagra(){
+    var x=cx(food),y=cy(food);
+    ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);
+    ctx.fillStyle="#1565d8";rr(-5,-5,10,10,3);ctx.fill();
+    ctx.fillStyle="#2f9bff";rr(-3.5,-3.5,7,7,2);ctx.fill();
+    ctx.restore();
+    ctx.fillStyle="#bfe6ff";ctx.beginPath();ctx.arc(x-1,y-1,1.8,0,7);ctx.fill();
+  }
+  function meio(p){
+    ctx.fillStyle="#8f0000";rr(cx(p)-6.5,cy(p)-5.5,13,13,4);ctx.fill();
+    ctx.fillStyle="#e8110c";rr(cx(p)-6.5,cy(p)-6.5,13,12,4);ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.28)";rr(cx(p)-4.5,cy(p)-5,5,3,1.5);ctx.fill();
+  }
+  function cabecinha(){
+    var h=snake[0],n=snake[1]||{x:h.x-dir.x,y:h.y-dir.y};
+    var ang=Math.atan2(h.y-n.y,h.x-n.x);
+    ctx.save();ctx.translate(cx(h),cy(h));ctx.rotate(ang);
+    /* glande: ponta arredondada pra frente, base com a coroa */
+    ctx.fillStyle="#8f0000";
+    ctx.beginPath();ctx.moveTo(-7,-6);
+    ctx.quadraticCurveTo(2,-8.5,7,-3.5);ctx.quadraticCurveTo(9.5,0,7,3.5);
+    ctx.quadraticCurveTo(2,8.5,-7,6);ctx.quadraticCurveTo(-8.5,0,-7,-6);
+    ctx.fill();
+    ctx.fillStyle="#f01810";
+    ctx.beginPath();ctx.moveTo(-7,-6.5);
+    ctx.quadraticCurveTo(2,-9,7,-4);ctx.quadraticCurveTo(9.5,-.5,7,3);
+    ctx.quadraticCurveTo(2,8,-7,5.5);ctx.quadraticCurveTo(-8.5,-.5,-7,-6.5);
+    ctx.fill();
+    ctx.strokeStyle="#a80000";ctx.lineWidth=2;      /* coroa */
+    ctx.beginPath();ctx.moveTo(-4.5,-6.8);ctx.quadraticCurveTo(-2.5,0,-4.5,6.2);ctx.stroke();
+    ctx.strokeStyle="#7a0000";ctx.lineWidth=1.8;    /* o cortinho da ponta */
+    ctx.beginPath();ctx.moveTo(5.2,0);ctx.lineTo(8.4,0);ctx.stroke();
+    ctx.fillStyle="rgba(255,255,255,.35)";
+    ctx.beginPath();ctx.ellipse(1.5,-4,3.4,1.6,-.4,0,7);ctx.fill();
+    ctx.restore();
+  }
+  function bolinhas(){
+    var t=snake[snake.length-1],n=snake[snake.length-2]||t;
+    var dx=t.x-n.x,dy=t.y-n.y;
+    if(!dx&&!dy)dx=-1;
+    [-1,1].forEach(function(s){
+      var x=cx(t)+(-dy)*5*s+dx*1.5,y=cy(t)+(dx)*5*s+dy*1.5;
+      ctx.fillStyle="#8f0000";ctx.beginPath();ctx.arc(x,y+1,5.4,0,7);ctx.fill();
+      ctx.fillStyle="#e8110c";ctx.beginPath();ctx.arc(x,y,5.4,0,7);ctx.fill();
+      ctx.fillStyle="rgba(255,255,255,.35)";
+      ctx.beginPath();ctx.arc(x-1.6,y-1.8,1.7,0,7);ctx.fill();
+    });
+  }
+  function foguinho(p,i){
+    var x=cx(p),y=cy(p)+6,s=((i+flameTick)%2)?1.06:.92;
+    ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+    ctx.fillStyle="#ff8c1a";
+    ctx.beginPath();ctx.moveTo(0,-13);
+    ctx.quadraticCurveTo(6,-5,6.5,0);ctx.quadraticCurveTo(6.5,5,0,5.5);
+    ctx.quadraticCurveTo(-6.5,5,-6.5,0);ctx.quadraticCurveTo(-6,-5,0,-13);
+    ctx.fill();
+    ctx.fillStyle="#ffd21a";
+    ctx.beginPath();ctx.moveTo(0,-8);
+    ctx.quadraticCurveTo(4,-3,4.2,1);ctx.quadraticCurveTo(4.2,4.6,0,5);
+    ctx.quadraticCurveTo(-4.2,4.6,-4.2,1);ctx.quadraticCurveTo(-4,-3,0,-8);
+    ctx.fill();
+    ctx.fillStyle="#fff3b0";
+    ctx.beginPath();ctx.ellipse(0,2.4,2,2.8,0,0,7);ctx.fill();
+    ctx.restore();
+  }
+  function texto(t,y,size,alpha){
+    ctx.globalAlpha=(alpha==null?1:alpha);
+    ctx.font=size+"px 'Press Start 2P',monospace";ctx.textAlign="center";
+    ctx.fillStyle="#000";ctx.fillText(t,W/2+2,y+2);
+    ctx.fillStyle="#fff";ctx.fillText(t,W/2,y);
+    ctx.globalAlpha=1;ctx.textAlign="left";
+  }
+  function draw(){
+    ctx.fillStyle=over?"#2a000a":"#3d000e";ctx.fillRect(0,0,W,H);
+    borda();
+    texto("VIAGRAS: "+score,H/2+6,13,over?.32:1);
+    if(over){
+      snake.forEach(function(p,i){foguinho(p,i)});
+      texto("GAME OVER",112,13);
+      texto("HIGHSCORE: "+pitonBest,148,12);
+      texto("VIAGRAS: "+score,198,30);
+      texto("PRESS R TO RESTART",234,11);
+      return;
+    }
+    viagra();
+    for(var i=1;i<snake.length-1;i++)meio(snake[i]);
+    bolinhas();
+    cabecinha();
+  }
+  /* ---------- controle: arrasta pra direção ---------- */
+  var drag=null;
+  /* dentro da arena o cursor do sistema some por completo, pra não
+     interferir no arrastar pra cima/baixo/lados; volta ao sair da
+     arena (inclusive arrastando pra fora) ou ao fechar o jogo.
+     No dedo, soltar dentro da arena mantém ele escondido — só
+     reaparece no próximo toque fora dela. Captura no document pra
+     valer antes do cursor desenhar qualquer rastro. */
+  function cursorArena(e){
+    var r=cv.getBoundingClientRect();
+    var dentro=openWins.piton===w&&
+      e.clientX>=r.left&&e.clientX<=r.right&&
+      e.clientY>=r.top&&e.clientY<=r.bottom&&
+      (drag||e.target===cv);
+    document.body.classList.toggle("piton-arena",!!dentro);
+  }
+  document.addEventListener("pointerdown",cursorArena,true);
+  document.addEventListener("pointermove",cursorArena,{capture:true,passive:true});
+  document.addEventListener("pointerup",cursorArena,true);
+  document.addEventListener("pointercancel",cursorArena,true);
+  w.querySelector('[data-a="close"]').addEventListener("click",function(){
+    document.body.classList.remove("piton-arena")});
+  cv.addEventListener("pointerdown",function(e){
+    if(over){start();return}
+    drag={x:e.clientX,y:e.clientY};
+    try{cv.setPointerCapture(e.pointerId)}catch(err){}
+  });
+  cv.addEventListener("pointermove",function(e){
+    if(!drag||over)return;
+    var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(Math.max(Math.abs(dx),Math.abs(dy))<22)return;
+    if(Math.abs(dx)>Math.abs(dy))setDir(dx>0?1:-1,0);
+    else setDir(0,dy>0?1:-1);
+    drag={x:e.clientX,y:e.clientY};
+  });
+  function solta(){drag=null}
+  cv.addEventListener("pointerup",solta);
+  cv.addEventListener("pointercancel",solta);
+  document.addEventListener("keydown",function(e){
+    if(openWins.piton!==w)return;
+    var k=e.key.toLowerCase();
+    if(k==="r"&&over){start();return}
+    var d={"arrowup":[0,-1],"w":[0,-1],"arrowdown":[0,1],"s":[0,1],
+           "arrowleft":[-1,0],"a":[-1,0],"arrowright":[1,0],"d":[1,0]}[k];
+    if(d&&!over){e.preventDefault();setDir(d[0],d[1])}
+  });
+  /* reabrir a janela com a partida parada retoma o jogo */
+  w._pitonResume=function(){if(over||!timer)start()};
+  start();
+}
+/* Labipinto.sex — splash "labipinto..." e labirinto */
+function appLabi(){
+  $("#splash").classList.add("on");beep(300,.3,"sine");
+  setTimeout(function(){
+    $("#splash").classList.remove("on");
+    var w=makeWin("labipinto","Labipinto.sex",
+     '<p style="text-align:center;margin:0 0 8px">labipinto... acha a saída, se for capaz</p>'+
+     '<canvas class="game sunken" id="lbCv" width="320" height="320"></canvas>'+
+     '<div class="pad"><span></span><button class="bevel" data-d="0,-1">▲</button><span></span>'+
+     '<button class="bevel" data-d="-1,0">◀</button><button class="bevel" data-d="0,1">▼</button>'+
+     '<button class="bevel" data-d="1,0">▶</button></div>',380);
+    if(w.dataset.bound)return;w.dataset.bound=1;
+    var cv=w.querySelector("#lbCv"),ctx=cv.getContext("2d");
+    var player={x:1,y:1};
+    function draw(){drawMaze(ctx,20,player,[])}
+    w.querySelectorAll(".pad button").forEach(function(b){
+      b.addEventListener("click",function(){
+        var d=b.dataset.d.split(",").map(Number);
+        if(mazeMove(player,d[0],d[1])){beep(800,.04);draw();
+          if(MAZE[player.y][player.x]==="E"){
+            beep(880,.15);setTimeout(function(){beep(1174,.25)},150);
+            spawnError("Você saiu!","Achou a saída do labipinto. Poucos conseguem. Orgulho da família.");
+            player={x:1,y:1};draw();
+          }
+        }})});
+    draw();
+  },900);
+}
+
+/* ===== CURSOR PINTOWS69: a imagem do Rodrigo sem fundo. Normal é só
+   o negocinho vermelho com a sombra, SEM as três coisinhas de cima.
+   Ao clicar, as três coisinhas aparecem BRANCAS em cima — só isso,
+   nenhum efeito a mais. Rastro/borrão só com a função fantasma
+   ligada (segurar 1s na tela ou botão direito). ===== */
+(function(){
+  var cur=$("#pinCursor"),inner=cur.querySelector(".pinIn"),layer=$("#pinTrail");
+  var clickLayer=cur.querySelector(".pinClick"),clickTimer=0;
+  inner.innerHTML='<img data-asset-src=ASSET_MAP["assets/cursor-base.png"] alt="" draggable="false">';
+  clickLayer.innerHTML='<img data-asset-src=ASSET_MAP["assets/cursor-click.png"] alt="" draggable="false">';
+  var x=window.innerWidth*.8,y=window.innerHeight*.36;
+  function place(){
+    /* dentro do Pint a ponta do pinto ciano é o ponto exato do traço */
+    if(cur.classList.contains("pintMode"))
+      cur.style.transform="translate("+(x-17)+"px,"+(y-19)+"px)";
+    else cur.style.transform="translate("+(x-15)+"px,"+(y-3)+"px)";
+  }
+  place();
+
+  /* ===== FUNÇÃO FANTASMA: o borrão rosa que apaga atrás do cursor.
+     Começa DESLIGADA — só aparece quando liga nas configurações. */
+  var ctx=layer.getContext("2d"),ghostOn=false,smearing=false,rafId=0,lastDraw=0;
+  var px=null,py=null;
+  function sizeCanvas(){
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    layer.width=Math.round(window.innerWidth*dpr);
+    layer.height=Math.round(window.innerHeight*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  sizeCanvas();
+  window.addEventListener("resize",sizeCanvas);
+  function fade(){
+    rafId=0;
+    /* apaga um pouquinho a cada frame: o borrão some desbotando */
+    ctx.globalCompositeOperation="destination-out";
+    ctx.fillStyle="rgba(0,0,0,0.055)";
+    ctx.fillRect(0,0,window.innerWidth,window.innerHeight);
+    ctx.globalCompositeOperation="source-over";
+    if(Date.now()-lastDraw>2600){ /* resto invisível: limpa de vez */
+      ctx.clearRect(0,0,window.innerWidth,window.innerHeight);smearing=false;return}
+    rafId=requestAnimationFrame(fade);
+  }
+  function smear(x0,y0,x1,y1,speed){
+    if(!ghostOn)return; /* função fantasma desligada: nada de rastro */
+    /* grossura do borrão cresce com a velocidade, igual ao vídeo */
+    var w=Math.min(52,24+speed*.6);
+    ctx.lineCap="round";ctx.lineJoin="round";
+    ctx.shadowColor="rgba(255,115,140,.9)";ctx.shadowBlur=16;
+    var passes=[[w,"rgba(255,105,135,.5)"],
+                [w*.68,"rgba(255,135,155,.65)"],
+                [w*.4,"rgba(255,175,190,.7)"]];
+    for(var i=0;i<passes.length;i++){
+      ctx.strokeStyle=passes[i][1];ctx.lineWidth=passes[i][0];
+      ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();
+    }
+    ctx.shadowBlur=0;
+    lastDraw=Date.now();
+    if(!smearing){smearing=true;if(!rafId)rafId=requestAnimationFrame(fade)}
+  }
+  window.pintowsGhost={
+    isOn:function(){return ghostOn},
+    toggle:function(){
+      ghostOn=!ghostOn;beep(ghostOn?990:520,.07);
+      if(!ghostOn){ /* desligou: apaga o rastro na hora */
+        ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+        smearing=false;px=py=null;
+      }
+      return ghostOn;
+    }
+  };
+
+  document.addEventListener("pointermove",function(e){
+    if(!document.body.classList.contains("system-on")){px=py=null;return}
+    var nx=e.clientX,ny=e.clientY;
+    if(document.body.classList.contains("piton-arena")){
+      /* dentro da arena do Piton: sem cursor e sem rastro fantasma,
+         só acompanha a posição pra reaparecer no lugar certo */
+      px=py=null;x=nx;y=ny;place();return}
+    if(px!==null){
+      var dist=Math.hypot(nx-px,ny-py);
+      if(dist>1)smear(px,py+18,nx,ny+18,dist);
+    }
+    px=nx;py=ny;x=nx;y=ny;place();
+  },{passive:true});
+  document.addEventListener("pointerdown",function(e){
+    if(!document.body.classList.contains("system-on")){px=py=null;return}
+    x=e.clientX;y=e.clientY;px=x;py=y;place();
+    if(document.body.classList.contains("piton-arena")){px=py=null;return}
+    /* clicou: as três coisinhas aparecem brancas em cima, e somem */
+    cur.classList.add("clicked");
+    clearTimeout(clickTimer);
+    clickTimer=setTimeout(function(){cur.classList.remove("clicked")},380);
+    smear(x,y+18,x,y+18,26); /* bolinha de borrão onde tocou (só fantasma ligada) */
+  },{passive:true});
+  function up(){px=py=null}
+  document.addEventListener("pointerup",up,{passive:true});
+  document.addEventListener("pointercancel",up,{passive:true});
+  document.addEventListener("mouseleave",function(){px=py=null});
+})();
+</script>
+</body>
+</html>
